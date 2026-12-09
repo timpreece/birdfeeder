@@ -743,9 +743,9 @@ function renderJournalList() {
 
   var html =
     '<div class="j-head">' +
+      '<button class="back-btn" type="button" data-action="close" aria-label="Close the journal">‹ Back</button>' +
       '<div><div class="j-title">Bird Journal</div>' +
       '<div class="j-sub">All locations · ' + seen + ' of ' + BIRD_ORDER.length + ' species seen</div></div>' +
-      '<button class="j-close" type="button" data-action="close" aria-label="Close the journal">×</button>' +
     '</div>' +
     '<div class="j-progress"><i style="width:' + (seen / BIRD_ORDER.length * 100).toFixed(1) + '%"></i></div>' +
     '<div class="j-grid">';
@@ -790,7 +790,7 @@ function renderJournalDetail(kind) {
   var def = BIRDS[kind];
   var count = state.journal[kind] || 0;
   var tier = tierOf(count);
-  var html = '<button class="j-back" type="button" data-action="back">‹ All birds</button>';
+  var html = '<button class="back-btn" type="button" data-action="back" aria-label="Back to all birds">‹ Back</button>';
 
   if (count === 0) {
     html = html +
