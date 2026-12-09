@@ -22,7 +22,25 @@ A cosy match-3 birdwatching game set in UK gardens. Match food tiles to fill you
 
 ## Technical notes
 
-- The whole game is one file, `index.html`: HTML, CSS and plain JavaScript, with Tailwind CSS loaded from a CDN.
+Plain HTML, CSS and JavaScript with no build step: GitHub Pages serves the files as they are.
+
+```
+index.html            page markup; loads the files below in order
+css/base.css          reset and a few layout helpers (generated once from Tailwind)
+css/styles.css        all the game's styles
+js/bird-art.js        the bird drawings
+js/settings.js        tile types, tuning numbers, switches and scenery blocks
+js/regions/uk.js      UK edition: birds, locations, levels, map, store, wording
+js/regions/us.js      US edition placeholder (UK content with US labels)
+js/engine.js          region choice, game state and saving, the board, the HUD
+js/garden.js          seasons, feeders, birds, the event bird, binoculars
+js/play.js            matching, moves, hints, end screens, level set-up
+js/screens.js         splash, menu, map, store and options
+js/main.js            start-up
+tests/check.py        smoke test (see tests/README.md)
+```
+
+- **Regions:** add `?region=us` to the address to load the US edition. Each region keeps its own save, and a new edition is a new file in `js/regions/`.
 - Progress (journal, Feather Tokens, unlocks) is saved in each player's browser using `localStorage`.
 - **Options → Testing → Unlock all locations** opens every location for review.
-- The food-flight animation can be switched off by setting `FOOD_FLIGHT = false` near the top of the script.
+- The food-flight animation can be switched off by setting `FOOD_FLIGHT = false` in `js/settings.js`.

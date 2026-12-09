@@ -1,0 +1,423 @@
+/* Birdfeeder: menu screens
+   Splash, main menu, map, store, options and their buttons.
+*/
+'use strict';
+
+/* =========================================================
+   MENU SCREENS: splash → menu → map → garden
+   ========================================================= */
+var GAME_TITLE = REGION.gameTitle;
+
+
+function mapProject(lon, lat) {
+  var pr = REGION.map.projection;
+  return [(lon + pr.lonOffset) * pr.lonScale * pr.scale, (pr.latTop - lat) * pr.scale];
+}
+
+function coastPath(points) {
+  var d = '';
+  for (var i = 0; i < points.length; i++) {
+    var xy = mapProject(points[i][0], points[i][1]);
+    d = d + (i === 0 ? 'M' : 'L') + xy[0].toFixed(1) + ' ' + xy[1].toFixed(1) + ' ';
+  }
+  return d + 'Z';
+}
+
+// A little bird feeder on a pole, planted at the location.
+function feederPin(place, selected) {
+  var xy = mapProject(place.lon, place.lat);
+  var locked = !isUnlocked(place);
+  var pin =
+    '<g class="map-pin' + (locked ? ' locked' : ' open') + (selected ? ' selected' : '') + '" data-place="' + place.id + '" transform="translate(' + xy[0].toFixed(1) + ' ' + xy[1].toFixed(1) + ') scale(1.45)">' +
+      '<circle class="pin-hit" cx="0" cy="-10" r="13"/>' +
+      (selected ? '<ellipse class="pin-glow" cx="0" cy="0" rx="9" ry="3.2"/>' : '') +
+      '<ellipse cx="0" cy="0.4" rx="4.2" ry="1.4" fill="rgba(61,74,58,0.25)"/>' +
+      '<rect x="-0.7" y="-20" width="1.4" height="20" rx="0.6" class="pin-pole"/>' +
+      '<path d="M0 -19.5 L4.2 -19.5 L4.2 -18" class="pin-arm" fill="none" stroke-width="0.9"/>' +
+      '<rect x="2.2" y="-16.8" width="4" height="7.4" rx="1" class="pin-tube"/>' +
+      '<rect x="2.9" y="-13.6" width="2.6" height="3.6" rx="0.6" class="pin-seed"/>' +
+      '<path d="M1.6 -16.6 Q4.2 -19.6 6.8 -16.6 Z" class="pin-cap"/>' +
+      '<rect x="1.8" y="-9.6" width="4.8" height="1.1" rx="0.5" class="pin-cap"/>' +
+      (locked ? '<text x="-6.5" y="-12" class="pin-lock">🔒</text>' : '') +
+      '<text class="pin-label ' + place.labelSide + '" x="' + (place.labelSide === 'right' ? 9 : -6) + '" y="-3">' + place.short + '</text>' +
+    '</g>';
+  return pin;
+}
+
+
+function renderStore() {
+  byId('storeTokens').textContent = '🪶 ' + state.tokens;
+  var sections = [
+    { id: 'gear', title: 'Feeders & gear' },
+    { id: 'garden', title: 'Garden features' }
+  ];
+  var html = '<p class="store-intro">Spend your Feather Tokens on new feeders and garden features. The Store opens soon. For now, here\'s a look at what\'s coming.</p>';
+  for (var s = 0; s < sections.length; s++) {
+    html = html + '<div class="store-section">' + sections[s].title + '</div><div class="store-grid">';
+    for (var i = 0; i < STORE_ITEMS.length; i++) {
+      var item = STORE_ITEMS[i];
+      if (item.section !== sections[s].id) { continue; }
+      html = html +
+        '<div class="store-card" data-item="' + item.id + '">' +
+          '<span class="store-soon">Coming soon</span>' +
+          '<div class="store-art">' + item.svg + '</div>' +
+          '<div class="store-name">' + item.name + '</div>' +
+          '<div class="store-desc">' + item.desc + '</div>' +
+          '<div class="store-price"><span class="feather">🪶</span>' + formatNumber(item.price) + '</div>' +
+        '</div>';
+    }
+    html = html + '</div>';
+  }
+  byId('storeBody').innerHTML = html; // built from constants in this file
+  byId('storeBody').scrollTop = 0;
+}
+
+var screenEls = { splash: byId('screenSplash'), menu: byId('screenMenu'), map: byId('screenMap'), options: byId('screenOptions'), store: byId('screenStore') };
+var mapSvgEl = byId('mapSvg');
+var mapCardEl = byId('mapCard');
+var hudHomeEl = byId('hudHome');
+var gameStarted = false;
+var selectedPlace = START_LOCATION;
+
+function showScreen(name) {
+  for (var key in screenEls) {
+    if (Object.prototype.hasOwnProperty.call(screenEls, key)) {
+      screenEls[key].classList.toggle('hidden', key !== name);
+    }
+  }
+  if (name === 'menu') { renderMenu(); }
+  if (name === 'map') { renderMap(); }
+  if (name === 'options') { renderOptions(); }
+  if (name === 'store') { renderStore(); }
+}
+
+function renderOptions() {
+  var lv = currentLevel();
+  var loc = currentLocation();
+  byId('optSeason').textContent = loc.name + ' · ' + SEASON_ICONS[lv.season] + ' ' + SEASON_NAMES[lv.season];
+  var done = 0;
+  for (var i = 0; i < LOCATIONS.length; i++) { if (progressOf(LOCATIONS[i].id).done) { done = done + 1; } }
+  byId('optYears').textContent = done + ' of ' + LOCATIONS.length + ' locations';
+  byId('optUnlockAll').checked = state.unlockAll;
+  byId('optTokens').textContent = '🪶 ' + state.tokens;
+  byId('optJournal').textContent = speciesSeen() + ' of ' + BIRD_ORDER.length + ' species seen';
+}
+
+// Simple yes/no dialog. onConfirm runs only if the player presses the confirm button.
+var confirmEl = byId('confirm');
+var pendingConfirm = null;
+function askConfirm(icon, title, text, okLabel, danger, onConfirm) {
+  byId('confirmIcon').textContent = icon;
+  byId('confirmTitle').textContent = title;
+  byId('confirmText').textContent = text;
+  var ok = byId('confirmOk');
+  ok.textContent = okLabel;
+  ok.classList.toggle('danger', danger === true);
+  pendingConfirm = onConfirm;
+  confirmEl.classList.remove('hidden');
+}
+function closeConfirm() {
+  confirmEl.classList.add('hidden');
+  pendingConfirm = null;
+}
+byId('confirmCancel').addEventListener('click', closeConfirm);
+confirmEl.addEventListener('click', function (e) { if (e.target === confirmEl) { closeConfirm(); } });
+byId('confirmOk').addEventListener('click', function () {
+  var action = pendingConfirm;
+  closeConfirm();
+  if (action !== null) { action(); }
+});
+
+function showMenuNote(text) {
+  var note = byId('menuNote');
+  note.textContent = text;
+  pulse(note, 'show', 3200);
+}
+
+// Stops the current garden (timers, birds, binoculars) so the next Play starts a fresh level.
+function abandonGarden() {
+  state.session = state.session + 1;
+  for (var i = 0; i < state.timers.length; i++) { clearTimeout(state.timers[i]); }
+  state.timers = [];
+  clearHint();
+  state.ended = true;
+  gameStarted = false;
+}
+
+// New Game: back to Spring with no Feather Tokens. The Bird Journal (your life list) is kept.
+function newGame() {
+  abandonGarden();
+  state.progress = freshProgress();
+  state.locationId = START_LOCATION;
+  selectedPlace = START_LOCATION;
+  state.tokens = 0;
+  saveGame();
+  showScreen('menu');
+  showMenuNote('New game ready: Spring at the London Terrace. Your journal is safe.');
+}
+
+// Start afresh: wipes everything, including the Bird Journal.
+function clearEverything() {
+  abandonGarden();
+  state.progress = freshProgress();
+  state.locationId = START_LOCATION;
+  selectedPlace = START_LOCATION;
+  state.unlockAll = false;
+  state.tokens = 0;
+  state.journal = {};
+  state.firstFood = {};
+  state.firstSeason = {};
+  state.firstPlace = {};
+  state.unread = {};
+  try { window.localStorage.removeItem(SAVE_KEY); } catch (err) { /* storage unavailable */ }
+  saveGame();
+  updateJournalBadge();
+  showScreen('menu');
+  showMenuNote('Everything has been cleared. Fresh start!');
+}
+
+function enterGarden(placeId) {
+  var id = placeId || state.locationId;
+  if (gameStarted && id !== state.locationId) { abandonGarden(); }
+  if (id !== state.locationId) {
+    state.locationId = id;
+    saveGame();
+  }
+  showScreen(null);
+  if (!gameStarted) {
+    gameStarted = true;
+    startLevel();
+  }
+}
+
+function renderSplash() {
+  byId('splashTitle').textContent = GAME_TITLE;
+  byId('splashKicker').textContent = REGION.splashKicker;
+  var perched = '';
+  for (var sb = 0; sb < REGION.splashBirds.length; sb++) {
+    var sbDef = BIRDS[REGION.splashBirds[sb].id];
+    perched = perched + '<div class="splash-bird b' + (sb + 1) + '"><span class="art">' + sbDef.svg + '</span><span class="tag">' + REGION.splashBirds[sb].tag + '</span></div>';
+  }
+  byId('splashBirds').innerHTML = perched; // built-in drawings and names
+  var flakes = byId('splashSnow');
+  for (var i = 0; i < 26; i++) {
+    var flake = document.createElement('span');
+    flake.className = 'particle particle-snow';
+    var size = 0.5 + Math.random() * 1.1;
+    flake.style.width = size + 'cqw';
+    flake.style.height = size + 'cqw';
+    flake.style.left = (Math.random() * 100) + '%';
+    flake.style.animationDuration = (9 + Math.random() * 8) + 's';
+    flake.style.animationDelay = (-Math.random() * 17) + 's';
+    flake.style.setProperty('--drift', ((Math.random() - 0.5) * 30).toFixed(1) + 'cqw');
+    flakes.appendChild(flake);
+  }
+}
+
+// A random bird perches on the Play button: new species, spot and facing each visit to the menu.
+var lastPerchBird = null;
+var perchTimer = null;
+var perchState = null;
+
+// Little life loop: hop along in short bursts, pause, peck, turn round at the ends.
+function perchTick() {
+  perchTimer = null;
+  if (perchState === null || screenEls.menu.classList.contains('hidden')) { return; }   // stop once the player moves on
+  var ps = perchState;
+  var next = 700;
+  var roll = Math.random();
+
+  if (ps.hopsLeft > 0) {
+    var step = 4 + Math.random() * 4;            // % of the button width per hop
+    var target = ps.pos + ps.dir * step;
+    if (target < 10 || target > 90) {
+      turnPerch(ps);                              // reached an end: turn round
+      ps.hopsLeft = 0;
+      next = 450;
+    } else {
+      ps.pos = target;
+      ps.el.style.left = ps.pos.toFixed(1) + '%';
+      pulse(ps.hop, 'hopping', 300);
+      ps.hopsLeft = ps.hopsLeft - 1;
+      next = ps.hopsLeft > 0 ? 300 : 500 + Math.random() * 900;
+    }
+  } else if (roll < 0.55) {
+    ps.hopsLeft = 2 + Math.floor(Math.random() * 4);   // start a burst of hops
+    next = 120;
+  } else if (roll < 0.75) {
+    turnPerch(ps);
+    next = 500 + Math.random() * 700;
+  } else if (roll < 0.92) {
+    pulse(ps.hop, 'pecking', 700);                // peck at the button
+    next = 800 + Math.random() * 600;
+  } else {
+    next = 900 + Math.random() * 1200;            // just sit and look around
+  }
+  perchTimer = setTimeout(perchTick, next);
+}
+
+function turnPerch(ps) {
+  ps.dir = -ps.dir;
+  // Drawings face left (dir -1); mirror when heading right.
+  ps.body.style.transform = ps.dir === 1 ? 'scaleX(-1)' : 'none';
+  setPeckDirection(ps.hop, ps.dir);
+  pulse(ps.hop, 'turning', 220);
+}
+
+// Pecking tips the bird towards its beak, so the tilt follows the way it faces.
+function setPeckDirection(hopEl, dir) {
+  hopEl.style.setProperty('--peck', dir === 1 ? '18deg' : '-18deg');
+  hopEl.style.setProperty('--peck-small', dir === 1 ? '4deg' : '-4deg');
+}
+
+function perchMenuBird() {
+  var btn = byId('menuPlay');
+  var old = btn.querySelector('.menu-perch');
+  if (old !== null) { btn.removeChild(old); }
+  if (perchTimer !== null) { clearTimeout(perchTimer); perchTimer = null; }
+  var choices = [];
+  for (var i = 0; i < BIRD_ORDER.length; i++) {
+    if (BIRD_ORDER[i] !== lastPerchBird && BIRDS[BIRD_ORDER[i]].where !== 'event') { choices.push(BIRD_ORDER[i]); }
+  }
+  var kind = choices[Math.floor(Math.random() * choices.length)];
+  lastPerchBird = kind;
+  var def = BIRDS[kind];
+  var perch = document.createElement('span');
+  perch.className = 'menu-perch';
+  perch.setAttribute('aria-hidden', 'true');
+  var pos = 14 + Math.random() * 72;
+  var dir = Math.random() < 0.5 ? 1 : -1;
+  perch.style.left = pos.toFixed(1) + '%';
+  perch.style.fontSize = (14 * def.size).toFixed(2) + 'cqw';
+  var hop = document.createElement('span');
+  hop.className = 'menu-perch-hop';
+  var body = document.createElement('span');
+  body.className = 'menu-perch-body';
+  body.style.transform = dir === 1 ? 'scaleX(-1)' : 'none';   // drawings face left; mirror when facing right
+  body.innerHTML = def.svg; // built-in drawing
+  hop.appendChild(body);
+  perch.appendChild(hop);
+  btn.appendChild(perch);
+  setPeckDirection(hop, dir);
+  perchState = { el: perch, hop: hop, body: body, pos: pos, dir: dir, hopsLeft: 0 };
+  perchTimer = setTimeout(perchTick, 900);
+}
+
+function renderMenu() {
+  byId('menuTitle').textContent = GAME_TITLE;
+  byId('menuKicker').textContent = REGION.edition;
+  if (!screenEls.menu.classList.contains('hidden')) { perchMenuBird(); }
+  var lv = currentLevel();
+  byId('menuPlaySub').textContent = (gameStarted ? 'Continue: ' : '') + currentLocation().name + ' · ' +
+    SEASON_ICONS[lv.season] + ' ' + SEASON_NAMES[lv.season];
+  byId('menuJournalSub').textContent = speciesSeen() + ' of ' + BIRD_ORDER.length + ' species seen';
+  byId('menuTokens').textContent = '🪶 ' + state.tokens;
+}
+
+function placeById(id) { return LOCATION_BY_ID[id] || LOCATIONS[0]; }
+
+function renderMap() {
+  var map = REGION.map;
+  var seaRect = ' x="' + map.sea.x + '" y="' + map.sea.y + '" width="' + map.sea.width + '" height="' + map.sea.height + '"';
+  mapSvgEl.setAttribute('viewBox', map.viewBox);
+  mapSvgEl.setAttribute('aria-label', map.ariaLabel);
+  var svg =
+    '<defs>' +
+      '<pattern id="mapWaves" width="16" height="9" patternUnits="userSpaceOnUse">' +
+        '<path d="M0 6 Q4 3 8 6 T16 6" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.6"/>' +
+      '</pattern>' +
+    '</defs>' +
+    '<rect' + seaRect + ' fill="#cde4ec"/>' +
+    '<rect' + seaRect + ' fill="url(#mapWaves)"/>';
+  for (var bg = 0; bg < map.background.length; bg++) {
+    svg = svg + '<path d="' + coastPath(map.background[bg]) + '" class="map-ireland"/>';
+  }
+  for (var i = 0; i < map.land.length; i++) {
+    svg = svg + '<path d="' + coastPath(map.land[i]) + '" class="map-land"/>';
+  }
+  // Draw the selected pin last so it sits on top.
+  for (var p = 0; p < LOCATIONS.length; p++) {
+    if (LOCATIONS[p].id !== selectedPlace) { svg = svg + feederPin(LOCATIONS[p], false); }
+  }
+  svg = svg + feederPin(placeById(selectedPlace), true);
+  mapSvgEl.innerHTML = svg; // built from constants in this file
+  renderMapCard();
+}
+
+function renderMapCard() {
+  var place = placeById(selectedPlace);
+  var open = isUnlocked(place);
+  var prog = progressOf(place.id);
+  var lv = place.levels[prog.level];
+  var html =
+    '<div class="mc-head"><div>' +
+      '<div class="mc-name">' + place.fullName + '</div>' +
+      '<div class="mc-region">Year ' + place.year + ' · ' + place.region + '</div>' +
+    '</div>' + (open ? '<span class="mc-open">' + (prog.done ? '✓ Complete' : 'Open') + '</span>' : '<span class="mc-lock">🔒 Locked</span>') + '</div>' +
+    '<p class="mc-desc">' + place.desc + '</p>' +
+    '<div class="mc-row"><span>Look out for</span><b>' + place.birds + '</b></div>';
+  if (open) {
+    var playingHere = gameStarted && place.id === state.locationId;
+    html = html + '<button class="mc-btn" type="button" data-action="enter">' +
+      (playingHere ? 'Back to the garden' : 'Enter the garden') + ' · ' + SEASON_ICONS[lv.season] + ' ' + SEASON_NAMES[lv.season] + '</button>';
+  } else {
+    var rows = unlockRequirements(place);
+    html = html + '<div class="mc-need"><div class="mc-need-title">To unlock</div>';
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      html = html + '<div class="mc-req' + (row.met ? ' met' : '') + '"><span class="mc-tick">' + (row.met ? '✓' : '') + '</span>' +
+        '<span class="mc-req-text">' + row.text + '</span>' +
+        (typeof row.have === 'number' ? '<b>' + formatNumber(Math.min(row.have, row.need)) + ' / ' + formatNumber(row.need) + '</b>' : '') +
+      '</div>';
+    }
+    html = html + '</div>';
+  }
+  mapCardEl.innerHTML = html; // built from constants and numbers in this file
+}
+
+// Splash: tap anywhere (or press a key) to continue.
+screenEls.splash.addEventListener('click', function () { showScreen('menu'); });
+document.addEventListener('keydown', function (e) {
+  if (!screenEls.splash.classList.contains('hidden') && (e.key === 'Enter' || e.key === ' ')) { showScreen('menu'); }
+});
+
+byId('menuPlay').addEventListener('click', function () { showScreen('map'); });
+byId('menuJournal').addEventListener('click', function () { openJournal(true); });
+byId('mapBack').addEventListener('click', function () { showScreen('menu'); });
+byId('optionsBack').addEventListener('click', function () { showScreen('menu'); });
+byId('storeBack').addEventListener('click', function () { showScreen('menu'); });
+byId('menuStore').addEventListener('click', function () { showScreen('store'); });
+byId('menuOptions').addEventListener('click', function () { showScreen('options'); });
+byId('menuNewGame').addEventListener('click', function () {
+  askConfirm('🌱', 'Start a new game?',
+    'You\'ll go back to Spring at the London Terrace, every location resets and your Feather Tokens go back to 0. Your Bird Journal is kept.',
+    'New game', false, newGame);
+});
+byId('optReset').addEventListener('click', function () {
+  askConfirm('⚠️', 'Clear everything?',
+    'This deletes your Bird Journal, Feather Tokens and progress at every location. It can\'t be undone.',
+    'Clear all', true, clearEverything);
+});
+hudHomeEl.addEventListener('click', function () {
+  closeJournal();
+  selectedPlace = state.locationId;
+  showScreen('map');
+});
+byId('menuPlay').addEventListener('click', function () { selectedPlace = state.locationId; renderMap(); }, true);
+byId('optUnlockAll').addEventListener('change', function (e) {
+  state.unlockAll = e.target.checked === true;
+  if (!isUnlocked(currentLocation())) { abandonGarden(); state.locationId = START_LOCATION; }
+  saveGame();
+  renderOptions();
+});
+
+mapSvgEl.addEventListener('click', function (e) {
+  var pin = e.target.closest('[data-place]');
+  if (pin === null) { return; }
+  selectedPlace = pin.getAttribute('data-place');
+  renderMap();
+});
+mapCardEl.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-action="enter"]');
+  if (btn !== null) { enterGarden(selectedPlace); }
+});
