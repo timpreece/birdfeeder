@@ -193,25 +193,209 @@ function enterGarden(placeId) {
 function renderSplash() {
   byId('splashTitle').textContent = GAME_TITLE;
   byId('splashKicker').textContent = REGION.splashKicker;
-  var perched = '';
-  for (var sb = 0; sb < REGION.splashBirds.length; sb++) {
-    var sbDef = BIRDS[REGION.splashBirds[sb].id];
-    perched = perched + '<div class="splash-bird b' + (sb + 1) + '"><span class="art">' + sbDef.svg + '</span><span class="tag">' + REGION.splashBirds[sb].tag + '</span></div>';
+  splashSeason = seasonNow();
+  screenEls.splash.setAttribute('data-season', splashSeason);
+  startSplashBirds();
+  var w = SPLASH_WEATHER[splashSeason];
+  var sky = byId('splashWeather');
+  sky.innerHTML = '';
+  for (var i = 0; i < w.count; i++) {
+    var bit = document.createElement('span');
+    bit.className = 'particle particle-' + w.particle;
+    if (w.particle === 'leaf') { bit.textContent = Math.random() < 0.5 ? '🍂' : '🍁'; }
+    if (w.particle === 'snow' || w.particle === 'seed') {
+      var size = w.particle === 'snow' ? 0.5 + Math.random() * 1.1 : 1.2 + Math.random() * 1.2;
+      bit.style.width = size + 'cqw';
+      bit.style.height = size + 'cqw';
+    }
+    bit.style.left = (Math.random() * 100) + '%';
+    bit.style.animationDuration = (w.slowest - Math.random() * (w.slowest - w.fastest)) + 's';
+    bit.style.animationDelay = (-Math.random() * w.slowest) + 's';
+    bit.style.setProperty('--drift', ((Math.random() - 0.5) * w.drift).toFixed(1) + 'cqw');
+    sky.appendChild(bit);
   }
-  byId('splashBirds').innerHTML = perched; // built-in drawings and names
-  var flakes = byId('splashSnow');
-  for (var i = 0; i < 26; i++) {
-    var flake = document.createElement('span');
-    flake.className = 'particle particle-snow';
-    var size = 0.5 + Math.random() * 1.1;
-    flake.style.width = size + 'cqw';
-    flake.style.height = size + 'cqw';
-    flake.style.left = (Math.random() * 100) + '%';
-    flake.style.animationDuration = (9 + Math.random() * 8) + 's';
-    flake.style.animationDelay = (-Math.random() * 17) + 's';
-    flake.style.setProperty('--drift', ((Math.random() - 0.5) * 30).toFixed(1) + 'cqw');
-    flakes.appendChild(flake);
+}
+
+/* ---- Splash weather follows the player's real season ---- */
+// Meteorological seasons by month (northern hemisphere). ?season=summer in the URL previews another.
+var SEASON_BY_MONTH = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'];
+var SPLASH_WEATHER = {
+  spring: { particle: 'petal', count: 18, fastest: 11, slowest: 18, drift: 36 },   // blossom drifting down
+  summer: { particle: 'seed',  count: 16, fastest: 14, slowest: 22, drift: 40 },   // thistledown floating up
+  autumn: { particle: 'leaf',  count: 12, fastest: 10, slowest: 16, drift: 34 },   // leaves tumbling down
+  winter: { particle: 'snow',  count: 26, fastest: 9,  slowest: 17, drift: 30 }    // snow
+};
+var splashSeason = 'winter';
+
+function seasonNow() {
+  var asked = null;
+  try { asked = new URLSearchParams(window.location.search).get('season'); } catch (e) { asked = null; }
+  if (asked && SPLASH_WEATHER[asked.toLowerCase()]) { return asked.toLowerCase(); }
+  return SEASON_BY_MONTH[new Date().getMonth()];
+}
+
+// Birds for the splash branch: ones you could see in the current season.
+function splashSeasonBirds() {
+  var list = [];
+  for (var i = 0; i < BIRD_ORDER.length; i++) {
+    var d = BIRDS[BIRD_ORDER[i]];
+    if (d.where !== 'event' && d.seasons.indexOf(splashSeason) !== -1) { list.push(BIRD_ORDER[i]); }
   }
+  return list;
+}
+
+/* ---- Splash branch: two birds hop along it, turn round when they meet,
+        and when one hops off the end a different species hops in. ---- */
+var SPLASH_START_X = [30, 70];       // % across the screen
+var SPLASH_MIN_GAP = 21;             // closest two birds get before both turn round
+var SPLASH_OFF = 16;                 // beyond 0–100 by this much = off screen
+var splashBirds = [];
+
+// Name tags fade out while two of them would overlap, and back in once clear.
+function watchSplashTags() {
+  if (!splashVisible()) { return; }
+  var a = splashBirds[0], b = splashBirds[1];
+  var clash = false;
+  if (a && b) {
+    var ra = a.el.querySelector('.tag').getBoundingClientRect();
+    var rb = b.el.querySelector('.tag').getBoundingClientRect();
+    clash = ra.left < rb.right + 4 && rb.left < ra.right + 4;
+  }
+  for (var i = 0; i < splashBirds.length; i++) { splashBirds[i].el.classList.toggle('tag-off', clash); }
+  requestAnimationFrame(watchSplashTags);
+}
+
+function startSplashBirds() {
+  var host = byId('splashBirds');
+  host.innerHTML = '';
+  splashBirds = [];
+  // The region's featured birds first, if they're about this season; then others that are.
+  var starters = [];
+  for (var i = 0; i < REGION.splashBirds.length; i++) {
+    if (BIRDS[REGION.splashBirds[i].id].seasons.indexOf(splashSeason) !== -1) { starters.push(REGION.splashBirds[i]); }
+  }
+  var pool = splashSeasonBirds();
+  while (starters.length < 2 && pool.length > 0) {
+    var k = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    if (!starters.some(function (s) { return s.id === k; })) { starters.push({ id: k, tag: BIRDS[k].name }); }
+  }
+  for (var n = 0; n < 2 && n < starters.length; n++) {
+    addSplashBird(starters[n].id, starters[n].tag, SPLASH_START_X[n], n === 0 ? 1 : -1, false);
+  }
+  requestAnimationFrame(watchSplashTags);
+}
+
+function splashVisible() { return !screenEls.splash.classList.contains('hidden'); }
+
+function addSplashBird(kind, tag, x, dir, entering) {
+  var def = BIRDS[kind];
+  var el = document.createElement('div');
+  el.className = 'sp-bird';
+  el.setAttribute('aria-hidden', 'true');
+  el.style.fontSize = (22 * def.size).toFixed(2) + 'cqw';
+  var hop = document.createElement('span');
+  hop.className = 'sp-hop';
+  var body = document.createElement('span');
+  body.className = 'sp-body';
+  body.innerHTML = def.svg; // built-in drawing
+  hop.appendChild(body);
+  var label = document.createElement('span');
+  label.className = 'tag';
+  label.textContent = tag;
+  el.appendChild(hop);
+  el.appendChild(label);
+  var b = { kind: kind, el: el, hop: hop, body: body, x: x, dir: dir, hopsLeft: entering ? 99 : 0, entering: entering, timer: null };
+  placeSplashBird(b, false);
+  faceSplashBird(b);
+  byId('splashBirds').appendChild(el);
+  splashBirds.push(b);
+  b.timer = setTimeout(function () { splashTick(b); }, entering ? 60 : 900 + Math.random() * 900);
+  return b;
+}
+
+// The branch tilts up to the right, so birds sit a little higher as they go right.
+function placeSplashBird(b, animate) {
+  b.el.style.transition = animate ? '' : 'none';
+  b.el.style.left = b.x.toFixed(1) + '%';
+  b.el.style.setProperty('--rise', ((b.x - 50) * 0.035).toFixed(2) + 'cqw');
+  if (!animate) { void b.el.offsetWidth; b.el.style.transition = ''; }
+}
+
+function faceSplashBird(b) {
+  b.body.style.transform = b.dir === 1 ? 'scaleX(-1)' : 'none';   // drawings face left
+  setPeckDirection(b.hop, b.dir);
+}
+
+function turnSplashBird(b) {
+  b.dir = -b.dir;
+  faceSplashBird(b);
+  pulse(b.hop, 'turning', 220);
+}
+
+function otherSplashBird(b) {
+  for (var i = 0; i < splashBirds.length; i++) { if (splashBirds[i] !== b) { return splashBirds[i]; } }
+  return null;
+}
+
+function splashTick(b) {
+  b.timer = null;
+  if (splashBirds.indexOf(b) === -1 || !splashVisible()) { return; }
+  var next = 700;
+  var roll = Math.random();
+  var other = otherSplashBird(b);
+
+  if (b.hopsLeft > 0) {
+    var target = b.x + b.dir * (4 + Math.random() * 4);
+    if (!b.entering && (target < 6 || target > 94) && b.x >= 6 && b.x <= 94 && Math.random() < 0.6) {
+      turnSplashBird(b);                                // usually think better of it at the end of the branch
+      b.hopsLeft = 0;
+      b.timer = setTimeout(function () { splashTick(b); }, 600 + Math.random() * 600);
+      return;
+    }
+    // Meeting the other bird head-on (or catching it up): both turn round.
+    if (other !== null && !other.entering && Math.abs(other.x - target) < SPLASH_MIN_GAP && (other.x - b.x) * b.dir > 0) {
+      turnSplashBird(b);
+      if (other.dir === -b.dir) { /* already heading away */ } else { turnSplashBird(other); }
+      b.hopsLeft = 0;
+      next = 500 + Math.random() * 500;
+    } else {
+      b.x = target;
+      placeSplashBird(b, true);
+      pulse(b.hop, 'hopping', 300);
+      b.hopsLeft = b.hopsLeft - 1;
+      if (b.entering && b.x > 8 && b.x < 92) { b.entering = false; b.hopsLeft = Math.min(b.hopsLeft, 1 + Math.floor(Math.random() * 3)); }
+      if (b.x < -SPLASH_OFF || b.x > 100 + SPLASH_OFF) { replaceSplashBird(b); return; }
+      next = b.hopsLeft > 0 ? 300 : 500 + Math.random() * 900;
+    }
+  } else if (roll < 0.55) {
+    b.hopsLeft = 2 + Math.floor(Math.random() * 5);   // a burst of hops; no stopping at the ends, so birds can hop away
+    next = 120;
+  } else if (roll < 0.72) {
+    turnSplashBird(b);
+    next = 500 + Math.random() * 700;
+  } else if (roll < 0.9) {
+    pulse(b.hop, 'pecking', 700);                      // peck at the branch
+    next = 800 + Math.random() * 600;
+  } else {
+    next = 900 + Math.random() * 1200;
+  }
+  b.timer = setTimeout(function () { splashTick(b); }, next);
+}
+
+// A bird has hopped off one end: a different species hops in from either end.
+function replaceSplashBird(gone) {
+  splashBirds.splice(splashBirds.indexOf(gone), 1);
+  gone.el.parentNode.removeChild(gone.el);
+  var other = splashBirds[0] || null;
+  var choices = splashSeasonBirds().filter(function (k) { return k !== gone.kind && (other === null || k !== other.kind); });
+  var kind = choices[Math.floor(Math.random() * choices.length)];
+  var fromLeft = Math.random() < 0.5;
+  // Don't hop in right on top of the bird that's still here.
+  if (other !== null && (fromLeft ? other.x < 35 : other.x > 65)) { fromLeft = !fromLeft; }
+  setTimeout(function () {
+    if (!splashVisible()) { return; }
+    addSplashBird(kind, BIRDS[kind].name, fromLeft ? -SPLASH_OFF + 1 : 100 + SPLASH_OFF - 1, fromLeft ? 1 : -1, true);
+  }, 600 + Math.random() * 1400);
 }
 
 // A random bird perches on the Play button: new species, spot and facing each visit to the menu.
