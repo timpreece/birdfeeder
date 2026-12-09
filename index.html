@@ -702,18 +702,8 @@
   .j-locked { color: var(--ink-soft); }
 
   /* ---------- Location scenery ---------- */
-  .loc { position: absolute; inset: 0; display: none; pointer-events: none; }
-  .scene[data-location="london"] .loc-london,
-  .scene[data-location="norfolk"] .loc-norfolk,
-  .scene[data-location="wales"] .loc-wales,
-  .scene[data-location="somerset"] .loc-somerset,
-  .scene[data-location="glen"] .loc-glen { display: block; }
-
-  /* Distant backdrop colour per location */
-  .scene[data-location="norfolk"]  { --city: #c3cdb9; }
-  .scene[data-location="wales"]    { --city: #9fb8a3; }
-  .scene[data-location="somerset"] { --city: #b8c4a6; }
-  .scene[data-location="glen"]     { --city: #b3b1c8; }
+  /* Each location lists the blocks it uses (SCENERY_BLOCKS in the script); they are built into #scenery. */
+  .loc { position: absolute; inset: 0; pointer-events: none; }
 
   /* ---- Norfolk: oak canopy, lavender hedge, broad lawn, flint wall ---- */
   .scene { --oak1: #8fbb6c; --oak2: #79a85a; --lav: #a995d6; --lavleaf1: #9db59a; --lavleaf2: #86a083; }
@@ -752,18 +742,18 @@
       #d8d2c4;
   }
   .scene[data-season="winter"] .flint-wall { box-shadow: 0 -1.6cqw 0 -0.4cqw #ffffff; }
-  .loc-norfolk .lawn { bottom: 0; height: 26%; border-radius: 0; }
+  .lawn.lawn-broad { bottom: 0; height: 26%; border-radius: 0; }
 
   /* ---- Wales: fern bank, mossy floor, tumbling stream, mossy rocks, oak trunks ---- */
-  .loc-wales .hedge { --h1: #5f8a55; --h2: #6f9a60; }
-  .scene[data-season="autumn"] .loc-wales .hedge { --h1: #b9773e; --h2: #9c8a4a; }
-  .scene[data-season="winter"] .loc-wales .hedge { --h1: #6a7d63; --h2: #77896d; }
-  .loc-wales .lawn {
+  .hedge.hedge-fern { --h1: #5f8a55; --h2: #6f9a60; }
+  .scene[data-season="autumn"] .hedge.hedge-fern { --h1: #b9773e; --h2: #9c8a4a; }
+  .scene[data-season="winter"] .hedge.hedge-fern { --h1: #6a7d63; --h2: #77896d; }
+  .lawn.lawn-moss {
     background:
       radial-gradient(circle 0.4cqw, rgba(255, 255, 255, 0.18) 90%, transparent 100%) 0 0 / 4cqw 3cqw,
       linear-gradient(180deg, #8fb36f, #6f9a55);
   }
-  .scene[data-season="winter"] .loc-wales .lawn { background: linear-gradient(180deg, #dfe8e0, #c9d6cb); }
+  .scene[data-season="winter"] .lawn.lawn-moss { background: linear-gradient(180deg, #dfe8e0, #c9d6cb); }
   .ferns { position: absolute; left: 6%; right: 6%; bottom: 19%; display: flex; justify-content: space-between; font-size: 5cqw; line-height: 1; }
   .ferns span:nth-child(even) { transform: scaleX(-1) translateY(12%); }
   .scene[data-season="autumn"] .ferns { filter: sepia(0.8) saturate(1.6) hue-rotate(-15deg); }
@@ -807,9 +797,9 @@
     -webkit-mask: radial-gradient(circle 9cqw at 50% 55%, #000 97%, transparent 100%) 0 0 / 21.6cqw 100% repeat-x;
     mask: radial-gradient(circle 9cqw at 50% 55%, #000 97%, transparent 100%) 0 0 / 21.6cqw 100% repeat-x;
   }
-  .loc-somerset .lawn { background: linear-gradient(180deg, #b7d58e, #9cc272); }
-  .scene[data-season="autumn"] .loc-somerset .lawn { background: linear-gradient(180deg, #c9cf8b, #b0b96f); }
-  .scene[data-season="winter"] .loc-somerset .lawn { background: linear-gradient(180deg, #eef3f2, #dbe5e2); }
+  .lawn.lawn-meadow { background: linear-gradient(180deg, #b7d58e, #9cc272); }
+  .scene[data-season="autumn"] .lawn.lawn-meadow { background: linear-gradient(180deg, #c9cf8b, #b0b96f); }
+  .scene[data-season="winter"] .lawn.lawn-meadow { background: linear-gradient(180deg, #eef3f2, #dbe5e2); }
   .mown-path {
     position: absolute; left: 38%; width: 24%; bottom: 0; height: 26%;
     background: linear-gradient(180deg, #d9dcaa, #c9cd93); opacity: 0.85;
@@ -832,16 +822,16 @@
   .bramble.b-right { right: -4%; bottom: 22%; width: 12%; height: 11%; }
 
   /* ---- Scottish Glen: heather mounds, moorland, granite outcrops, timber hide ---- */
-  .loc-glen .hedge { --h1: #6f7458; --h2: #7c7f62; }
-  .scene[data-season="summer"] .loc-glen .hedge, .scene[data-season="autumn"] .loc-glen .hedge { --h1: #8b5f9a; --h2: #9a70a8; }
-  .scene[data-season="winter"] .loc-glen .hedge { --h1: #6d5f55; --h2: #7a6a5f; }
-  .loc-glen .lawn {
+  .hedge.hedge-heather { --h1: #6f7458; --h2: #7c7f62; }
+  .scene[data-season="summer"] .hedge.hedge-heather, .scene[data-season="autumn"] .hedge.hedge-heather { --h1: #8b5f9a; --h2: #9a70a8; }
+  .scene[data-season="winter"] .hedge.hedge-heather { --h1: #6d5f55; --h2: #7a6a5f; }
+  .lawn.lawn-moor {
     background:
       radial-gradient(circle 0.45cqw, #9d6fb0 90%, transparent 100%) 0 0 / 3.4cqw 2.6cqw,
       linear-gradient(180deg, #9aa47a, #7f8a62);
   }
-  .scene[data-season="spring"] .loc-glen .lawn { background: linear-gradient(180deg, #a3ab80, #87915f); }
-  .scene[data-season="winter"] .loc-glen .lawn { background: linear-gradient(180deg, #eef1f3, #dbe2e6); }
+  .scene[data-season="spring"] .lawn.lawn-moor { background: linear-gradient(180deg, #a3ab80, #87915f); }
+  .scene[data-season="winter"] .lawn.lawn-moor { background: linear-gradient(180deg, #eef1f3, #dbe2e6); }
   .granite { position: absolute; background: linear-gradient(135deg, #b5b6ba, #8e9094 60%, #7d7f83); }
   .granite.g1 { left: 9%; bottom: 3%; width: 14%; height: 13%; clip-path: polygon(0 100%, 8% 40%, 30% 10%, 55% 0, 80% 25%, 100% 100%); }
   .granite.g2 { left: 44%; bottom: 2%; width: 9%; height: 8%; clip-path: polygon(0 100%, 15% 30%, 50% 0, 85% 35%, 100% 100%); }
@@ -855,7 +845,7 @@
   .hide-slot { left: 18%; right: 18%; top: 48%; height: 12%; background: #2b2018; border-radius: 1px; }
   .scene[data-season="winter"] .hide-roof { filter: drop-shadow(0 -0.7cqw 0 #ffffff); }
 
-  /* ---- Sparrowhawk fly-over (Scottish Glen) ---- */
+  /* ---- Event-bird fly-over (UK: the Sparrowhawk) ---- */
   .hawk { position: absolute; top: 18%; left: 0; z-index: 22; font-size: 13cqw; line-height: 0; pointer-events: none; }
   .hawk .robin-icon { display: block; }
   .hawk-shadow { position: absolute; bottom: 6%; left: 0; z-index: 21; width: 26%; height: 9%; border-radius: 50%; background: rgba(20, 24, 22, 0.35); filter: blur(3px); pointer-events: none; }
@@ -1061,6 +1051,46 @@
   .opt-toggle input:checked + i::after { transform: translateX(4.6cqw); }
   .opt-toggle input:focus-visible + i { outline: 2px solid var(--moss-deep); outline-offset: 2px; }
 
+  /* Bird perched on the Play button */
+  #menuPlay { position: relative; overflow: visible; }
+  .menu-perch { position: absolute; bottom: calc(100% - 1.1cqw); line-height: 0; translate: -50% 0; pointer-events: none; z-index: 2; animation: perch-land 0.55s cubic-bezier(.3,.8,.3,1.3) both; }
+  .menu-perch { transition: left 0.28s linear; }
+  .menu-perch-hop { display: block; transform-origin: 50% 100%; }
+  .menu-perch-hop.hopping { animation: perch-hop 0.28s ease-out; }
+  .menu-perch-hop.pecking { animation: perch-peck 0.7s ease-in-out; }
+  .menu-perch-hop.turning { animation: perch-turn 0.22s ease-out; }
+  .menu-perch-body { display: block; transition: transform 0.12s ease; }
+  .menu-perch-body .robin-icon { display: block; }
+  @keyframes perch-hop { 0% { transform: translateY(0) scale(1, 0.92); } 45% { transform: translateY(-34%) scale(0.96, 1.04); } 85% { transform: translateY(0) scale(1.04, 0.92); } 100% { transform: none; } }
+  @keyframes perch-peck { 0%, 100% { transform: rotate(0); } 25%, 65% { transform: rotate(var(--peck, -18deg)) translateY(4%); } 45% { transform: rotate(var(--peck-small, -4deg)); } }
+  @keyframes perch-turn { 0% { transform: scale(1, 1); } 50% { transform: translateY(-10%) scale(1.02, 0.95); } 100% { transform: none; } }
+  @keyframes perch-land { 0% { transform: translateY(-60%) scale(0.85); opacity: 0; } 70% { transform: translateY(4%); opacity: 1; } 100% { transform: none; opacity: 1; } }
+
+  /* Store */
+  .menu-hero { margin-top: 10cqh; }
+  .menu-buttons { margin-top: 8cqh; gap: 3.4cqw; }
+  .store { background: #f3eedf; }
+  .store-balance { margin-left: auto; }
+  .store-body { flex: 1; overflow-y: auto; padding: 1cqw 5cqw 8cqw; }
+  .store-intro { margin: 0 0 3cqw; font-size: 3.1cqw; line-height: 1.45; font-weight: 600; color: var(--ink-soft); }
+  .store-section { margin: 4cqw 0 2.4cqw; font-family: Georgia, "Times New Roman", serif; font-size: 4.6cqw; font-weight: 700; color: var(--ink); }
+  .store-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3cqw; }
+  .store-card {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 3.4cqw 2.6cqw 3cqw; border-radius: 20px; background: #fffdf7;
+    box-shadow: 0 2px 0 rgba(61, 74, 58, 0.08), inset 0 0 0 1.5px #efe7d6;
+  }
+  .store-art { height: 17cqw; display: flex; align-items: center; justify-content: center; color: #d3ccba; }
+  .store-art svg { display: block; width: 16cqw; height: 16cqw; }
+  .store-name { margin-top: 1.6cqw; font-size: 3.1cqw; font-weight: 800; line-height: 1.2; color: var(--ink); min-height: 2.4em; display: flex; align-items: center; }
+  .store-desc { margin-top: 1cqw; font-size: 2.45cqw; line-height: 1.4; font-weight: 600; color: var(--ink-soft); flex: 1; }
+  .store-price {
+    margin-top: 2.4cqw; display: inline-flex; align-items: center; gap: 1cqw; padding: 1cqw 3cqw; border-radius: 999px;
+    background: #efeadf; color: #a8a090; font-size: 3.2cqw; font-weight: 900;
+  }
+  .store-price .feather { filter: grayscale(1); opacity: 0.55; }
+  .store-soon { position: absolute; top: 2.2cqw; right: 2.2cqw; font-size: 2cqw; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: #b0a890; background: #f3eee2; padding: 0.4cqw 1.4cqw; border-radius: 999px; }
+
   /* Journal opened from the menu covers the whole screen */
   .journal.full { top: 0; z-index: 90; }
   .journal.full .journal-sheet { border-radius: 0; }
@@ -1096,45 +1126,8 @@
         <div class="cloud cloud-a"></div>
         <div class="cloud cloud-b"></div>
         <div class="backdrop" id="backdrop" aria-hidden="true"></div>
-        <!-- Location scenery: only the current location's group is shown -->
-        <div class="loc loc-london" aria-hidden="true">
-          <div class="fence"></div>
-          <div class="brick-wall"></div>
-          <div class="patio"></div>
-          <div class="wheelie-bin"><i class="bin-lid"></i><i class="bin-body"></i><i class="bin-wheel"></i></div>
-        </div>
-        <div class="loc loc-norfolk" aria-hidden="true">
-          <div class="oak-canopy"></div>
-          <div class="lavender-hedge"></div>
-          <div class="lawn"></div>
-          <div class="flint-wall"></div>
-        </div>
-        <div class="loc loc-wales" aria-hidden="true">
-          <div class="hedge"></div>
-          <div class="lawn"></div>
-          <div class="ferns"><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span></div>
-          <div class="stream"></div>
-          <div class="mossy-rock r1"></div>
-          <div class="mossy-rock r2"></div>
-          <div class="trunk t-left"></div>
-          <div class="trunk t-right"></div>
-        </div>
-        <div class="loc loc-somerset" aria-hidden="true">
-          <div class="orchard-trunks"></div>
-          <div class="orchard"></div>
-          <div class="lawn"></div>
-          <div class="mown-path"></div>
-          <div class="tall-grass"></div>
-          <div class="bramble b-left"></div>
-          <div class="bramble b-right"></div>
-        </div>
-        <div class="loc loc-glen" aria-hidden="true">
-          <div class="hedge"></div>
-          <div class="lawn"></div>
-          <div class="hide"><i class="hide-roof"></i><i class="hide-body"></i><i class="hide-slot"></i></div>
-          <div class="granite g1"></div>
-          <div class="granite g2"></div>
-        </div>
+        <!-- Location scenery: built from the location's list of SCENERY_BLOCKS -->
+        <div class="loc" id="scenery" aria-hidden="true"></div>
         <div class="frost" aria-hidden="true"></div>
         <div class="water-dish" id="waterDish" aria-hidden="true"><i></i></div>
         <div class="branch">
@@ -1270,8 +1263,8 @@
   <section class="screen splash" id="screenSplash" aria-label="Title screen">
     <div class="splash-snow" id="splashSnow" aria-hidden="true"></div>
     <div class="splash-title-wrap">
-      <div class="splash-kicker">A cosy UK birdwatching puzzle</div>
-      <h1 class="splash-title" id="splashTitle">Test Game</h1>
+      <div class="splash-kicker" id="splashKicker"></div>
+      <h1 class="splash-title" id="splashTitle">Birdfeeder</h1>
     </div>
     <div class="splash-perch">
       <div class="splash-birds" id="splashBirds"></div>
@@ -1287,8 +1280,8 @@
   <section class="screen menu hidden" id="screenMenu" aria-label="Main menu">
     <div class="menu-top"><span class="pill pill-token" id="menuTokens">🪶 0</span></div>
     <div class="menu-hero">
-      <div class="menu-kicker">BirdFeeder Match-3 · UK</div>
-      <h1 class="menu-title" id="menuTitle">Test Game</h1>
+      <div class="menu-kicker" id="menuKicker"></div>
+      <h1 class="menu-title" id="menuTitle">Birdfeeder</h1>
     </div>
     <div class="menu-buttons">
       <button class="menu-btn primary" id="menuPlay" type="button">
@@ -1298,6 +1291,10 @@
       <button class="menu-btn" id="menuJournal" type="button">
         <span class="mb-icon">📖</span>
         <span class="mb-text"><b>Bird Journal</b><small id="menuJournalSub"></small></span>
+      </button>
+      <button class="menu-btn" id="menuStore" type="button">
+        <span class="mb-icon">🛒</span>
+        <span class="mb-text"><b>Store</b><small>Feeders and garden features</small></span>
       </button>
       <div class="menu-row">
         <button class="menu-btn small" id="menuNewGame" type="button"><span class="mb-icon">🌱</span><span class="mb-text"><b>New Game</b></span></button>
@@ -1335,13 +1332,22 @@
     </div>
   </section>
 
+  <section class="screen store hidden" id="screenStore" aria-label="Store">
+    <div class="map-head">
+      <button class="map-back" id="storeBack" type="button">‹ Menu</button>
+      <div class="map-title">Store</div>
+      <span class="pill pill-token store-balance" id="storeTokens">🪶 0</span>
+    </div>
+    <div class="store-body" id="storeBody"></div>
+  </section>
+
   <section class="screen map hidden" id="screenMap" aria-label="Location map">
     <div class="map-head">
       <button class="map-back" id="mapBack" type="button">‹ Menu</button>
       <div class="map-title">Choose a location</div>
     </div>
     <div class="map-wrap">
-      <svg id="mapSvg" viewBox="-4 0 262 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the UK with five locations"></svg>
+      <svg id="mapSvg" preserveAspectRatio="xMidYMid meet" role="img"></svg>
     </div>
     <div class="map-card" id="mapCard"></div>
   </section>
@@ -1989,10 +1995,59 @@
   // Journal tier names, shown on the profile page and in notifications. Rename the third here.
   // Birding terms: a Lifer is a species seen for the first time ever.
   var TIER_NAMES = ['Lifer', 'Visitor', 'Resident'];
-  var SAVE_KEY = 'birdfeeder-match3-uk-save-v1';
+  var SAVE_KEY_PREFIX = 'birdfeeder-match3-';   // + region id + '-save-v1' (UK: unchanged from before)
   var SEASON_ICONS = { spring: '🌱', summer: '☀️', autumn: '🍂', winter: '❄️' };
-  var SEASON_NAMES = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' };
   var ALL_SEASONS = ['spring', 'summer', 'autumn', 'winter'];
+
+
+  /* =========================================================
+     SCENERY BLOCKS: reusable garden pieces. A location lists the
+     ones it wants, back to front. Shared by every region.
+     ========================================================= */
+  var SCENERY_BLOCKS = {
+    'fence':          '<div class="fence"></div>',
+    'brick-wall':     '<div class="brick-wall"></div>',
+    'patio':          '<div class="patio"></div>',
+    'wheelie-bin':    '<div class="wheelie-bin"><i class="bin-lid"></i><i class="bin-body"></i><i class="bin-wheel"></i></div>',
+    'oak-canopy':     '<div class="oak-canopy"></div>',
+    'lavender-hedge': '<div class="lavender-hedge"></div>',
+    'flint-wall':     '<div class="flint-wall"></div>',
+    'hedge':          '<div class="hedge"></div>',
+    'hedge-fern':     '<div class="hedge hedge-fern"></div>',
+    'hedge-heather':  '<div class="hedge hedge-heather"></div>',
+    'lawn':           '<div class="lawn"></div>',
+    'lawn-broad':     '<div class="lawn lawn-broad"></div>',
+    'lawn-moss':      '<div class="lawn lawn-moss"></div>',
+    'lawn-meadow':    '<div class="lawn lawn-meadow"></div>',
+    'lawn-moor':      '<div class="lawn lawn-moor"></div>',
+    'ferns':          '<div class="ferns"><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span></div>',
+    'stream':         '<div class="stream"></div>',
+    'mossy-rocks':    '<div class="mossy-rock r1"></div><div class="mossy-rock r2"></div>',
+    'mossy-trunks':   '<div class="trunk t-left"></div><div class="trunk t-right"></div>',
+    'orchard':        '<div class="orchard-trunks"></div><div class="orchard"></div>',
+    'mown-path':      '<div class="mown-path"></div>',
+    'tall-grass':     '<div class="tall-grass"></div>',
+    'brambles':       '<div class="bramble b-left"></div><div class="bramble b-right"></div>',
+    'hide':           '<div class="hide"><i class="hide-roof"></i><i class="hide-body"></i><i class="hide-slot"></i></div>',
+    'granite':        '<div class="granite g1"></div><div class="granite g2"></div>'
+  };
+
+  function buildScenery(names) {
+    var html = '';
+    for (var i = 0; i < names.length; i++) {
+      if (SCENERY_BLOCKS[names[i]] === undefined) { console.warn('Unknown scenery block: ' + names[i]); continue; }
+      html = html + SCENERY_BLOCKS[names[i]];
+    }
+    return html;
+  }
+
+  /* #########################################################
+     REGION PACK: UK
+     Everything specific to the UK edition lives between here and
+     'END OF REGION PACK': birds, locations, levels, map, store,
+     wording. A new edition (e.g. the US) is a second block like this,
+     registered in REGIONS below. The engine reads only REGION.
+     ######################################################### */
 
   // Each location has its own distant backdrop.
   var LONDON_SKYLINE_SVG =
@@ -2056,9 +2111,12 @@
 
   // The five locations (design doc §6). Each spends one year (four seasons, one level each) in its garden.
   // unlock: thresholds only; nothing is spent. 'after' = the location whose year must be completed first.
-  var LOCATIONS = [
+  // scenery: SCENERY_BLOCKS names, back to front. backdropColour: tint of the distant backdrop (null = changes with the season).
+  // eventBird: optional rare fly-over species (its bird has where: 'event').
+  var UK_LOCATIONS = [
     { id: 'london', name: 'London Terrace', fullName: 'The London Terrace', short: 'London', region: 'Urban South-East England',
-      lon: -0.12, lat: 51.5, labelSide: 'left', backdrop: LONDON_SKYLINE_SVG,
+      lon: -0.12, lat: 51.5, labelSide: 'left', backdrop: LONDON_SKYLINE_SVG, backdropColour: null,
+      scenery: ['fence', 'brick-wall', 'patio', 'wheelie-bin'],
       desc: 'A tidy concrete patio hemmed in by timber fences, brick walls and a nearby bin.',
       birds: 'Sparrows, doves, starlings and London\'s parakeets',
       unlock: null,
@@ -2073,7 +2131,8 @@
           weights: { suet: 15, seed: 10, peanut: 10, water: 10, apple: 10, berry: 10 } }
       ] },
     { id: 'norfolk', name: 'Norfolk Cottage Garden', fullName: 'The Norfolk Cottage Garden', short: 'Norfolk', region: 'Lowland East Anglia',
-      lon: 1.0, lat: 52.68, labelSide: 'left', backdrop: NORFOLK_BACKDROP_SVG,
+      lon: 1.0, lat: 52.68, labelSide: 'left', backdrop: NORFOLK_BACKDROP_SVG, backdropColour: '#c3cdb9',
+      scenery: ['oak-canopy', 'lavender-hedge', 'lawn-broad', 'flint-wall'],
       desc: 'Broad lawns lined with lavender hedges, old flint walls and an overhead oak canopy.',
       birds: 'Dunnocks, greenfinches, chaffinches and doves',
       unlock: { tokens: 500, discoveries: 8, after: 'london' },
@@ -2088,7 +2147,8 @@
           weights: { suet: 15, nyjer: 10, seed: 10, water: 10, apple: 10, berry: 10 } }
       ] },
     { id: 'wales', name: 'Celtic Rainforest', fullName: 'The Celtic Rainforest', short: 'Celtic Rainforest', region: 'Oceanic Western Wales',
-      lon: -3.85, lat: 52.55, labelSide: 'left', backdrop: WALES_BACKDROP_SVG,
+      lon: -3.85, lat: 52.55, labelSide: 'left', backdrop: WALES_BACKDROP_SVG, backdropColour: '#9fb8a3',
+      scenery: ['hedge-fern', 'lawn-moss', 'ferns', 'stream', 'mossy-rocks', 'mossy-trunks'],
       desc: 'A damp sessile oak valley thick with hanging ferns, lichens and tumbling rock streams.',
       birds: 'Nuthatches, woodpeckers, goldcrests and treecreepers',
       unlock: { tokens: 2500, after: 'norfolk' },
@@ -2103,7 +2163,8 @@
           weights: { suet: 15, nyjer: 10, peanut: 10, water: 10, apple: 10, worm: 10 } }
       ] },
     { id: 'somerset', name: 'Somerset Orchard', fullName: 'The Somerset Orchard', short: 'Somerset', region: 'Agricultural West Country',
-      lon: -2.85, lat: 51.1, labelSide: 'left', backdrop: SOMERSET_BACKDROP_SVG,
+      lon: -2.85, lat: 51.1, labelSide: 'left', backdrop: SOMERSET_BACKDROP_SVG, backdropColour: '#b8c4a6',
+      scenery: ['orchard', 'lawn-meadow', 'mown-path', 'tall-grass', 'brambles'],
       desc: 'Rows of mossy cider apple trees, wild brambles and tall grass pathways.',
       birds: 'Fieldfares, redwings, waxwings and blackcaps',
       unlock: { tokens: 7500, discoveries: 20, after: 'wales' },
@@ -2118,11 +2179,12 @@
           weights: { suet: 15, peanut: 10, seed: 10, water: 10, apple: 14, berry: 10 } }
       ] },
     { id: 'glen', name: 'Scottish Glen', fullName: 'The Scottish Glen', short: 'Scottish Glen', region: 'Montane Highlands',
-      lon: -4.7, lat: 57.05, labelSide: 'right', backdrop: GLEN_BACKDROP_SVG,
+      lon: -4.7, lat: 57.05, labelSide: 'right', backdrop: GLEN_BACKDROP_SVG, backdropColour: '#b3b1c8',
+      scenery: ['hedge-heather', 'lawn-moor', 'hide', 'granite'],
       desc: 'Sweeping highland views of purple heather, granite outcrops and a rustic timber hide.',
       birds: 'Corvids, tree sparrows and the rare sparrowhawk',
       unlock: { tokens: 15000, residents: 5, after: 'somerset' },
-      sparrowhawk: true,
+      eventBird: 'sparrowhawk',      // rare fly-over that scatters the garden
       levels: [
         { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 26, feeders: ['seed', 'worm'], targets: [2, 2],
           weights: { seed: 10, worm: 13.5, nyjer: 10, water: 10, peanut: 10, berry: 10 } },
@@ -2134,11 +2196,6 @@
           weights: { nyjer: 10, suet: 15, seed: 10, water: 10, apple: 10, berry: 10 } }
       ] }
   ];
-  var LOCATION_BY_ID = {};
-  for (var locLoop = 0; locLoop < LOCATIONS.length; locLoop++) {
-    LOCATIONS[locLoop].year = locLoop + 1;
-    LOCATION_BY_ID[LOCATIONS[locLoop].id] = LOCATIONS[locLoop];
-  }
 
   /* =========================================================
      BIRDS: the Year 1 London roster (design doc §4)
@@ -2146,7 +2203,7 @@
      foods:   what it will eat, favourite first
      appetite: bites before it is full (ground birds only come to a pile holding at least this much)
      ========================================================= */
-  var BIRDS = {
+  var UK_BIRDS = {
     bluetit: {
       name: 'Blue Tit', latin: 'Cyanistes caeruleus', svg: BLUETIT_SVG, size: 1,
       where: 'feeder', foods: ['seed', 'peanut', 'suet'], seasons: ALL_SEASONS,
@@ -2267,7 +2324,7 @@
   };
 
   // ---- The rest of the 35-bird matrix (design doc §4) ----
-  function addBird(key, def) { BIRDS[key] = def; }
+  function addBird(key, def) { UK_BIRDS[key] = def; }
 
   addBird('chaffinch', { name: 'Chaffinch', latin: 'Fringilla coelebs', svg: CHAFFINCH_SVG, size: 1,
     where: 'ground', foods: ['seed', 'nyjer'], seasons: ALL_SEASONS, appetite: 5, biteMs: 800, reward: 55, weight: 10,
@@ -2359,7 +2416,7 @@
             'Red-listed after a dramatic decline on farmland since the 1970s.'] });
 
   // Where each species can turn up.
-  var BIRD_LOCATIONS = {
+  var UK_BIRD_LOCATIONS = {
     housesparrow: ['london', 'norfolk', 'somerset'],
     bluetit: ['london', 'norfolk', 'wales', 'somerset', 'glen'],
     starling: ['london', 'norfolk', 'somerset'],
@@ -2396,16 +2453,139 @@
     treesparrow: ['glen'],
     parakeet: ['london']
   };
-  for (var birdLocKey in BIRD_LOCATIONS) {
-    if (Object.prototype.hasOwnProperty.call(BIRD_LOCATIONS, birdLocKey)) { BIRDS[birdLocKey].locations = BIRD_LOCATIONS[birdLocKey]; }
-  }
 
   // Journal order follows the design doc's 35-bird table.
-  var BIRD_ORDER = ['housesparrow', 'bluetit', 'starling', 'woodpigeon', 'blackbird', 'goldfinch', 'greattit', 'robin',
+  var UK_BIRD_ORDER = ['housesparrow', 'bluetit', 'starling', 'woodpigeon', 'blackbird', 'goldfinch', 'greattit', 'robin',
                     'longtailedtit', 'magpie', 'chaffinch', 'dunnock', 'collareddove', 'coaltit', 'greenfinch', 'woodpecker',
                     'jay', 'songthrush', 'nuthatch', 'wren', 'goldcrest', 'bullfinch', 'siskin', 'treecreeper', 'blackcap',
                     'redwing', 'fieldfare', 'mistlethrush', 'piedwagtail', 'sparrowhawk', 'brambling', 'waxwing', 'marshtit',
                     'treesparrow', 'parakeet'];
+
+  // Simplified coastlines as [longitude, latitude] points, clockwise.
+  var UK_COAST_GB = [
+    [-3.37,58.67],[-3.02,58.64],[-3.09,58.44],[-3.65,58.12],[-3.77,57.86],[-4.22,57.48],[-3.87,57.59],[-3.28,57.72],
+    [-2.0,57.69],[-1.78,57.5],[-2.08,57.15],[-2.2,56.96],[-2.46,56.71],[-2.75,56.46],[-2.58,56.28],[-3.2,56.05],
+    [-2.5,56.0],[-2.0,55.77],[-1.71,55.6],[-1.42,55.02],[-1.2,54.69],[-0.61,54.49],[-0.08,54.12],[0.11,53.58],
+    [0.34,53.14],[0.2,52.85],[0.49,52.94],[1.3,52.93],[1.75,52.48],[1.35,51.96],[0.95,51.6],[0.5,51.47],
+    [1.45,51.38],[1.32,51.13],[0.98,50.91],[0.25,50.73],[-0.79,50.72],[-1.4,50.82],[-1.88,50.71],[-2.45,50.52],
+    [-2.95,50.72],[-3.4,50.61],[-3.64,50.22],[-4.14,50.36],[-5.2,49.96],[-5.71,50.07],[-5.48,50.21],[-5.08,50.41],
+    [-4.53,51.02],[-4.12,51.21],[-3.47,51.2],[-2.98,51.35],[-2.67,51.64],[-3.17,51.46],[-3.95,51.6],[-4.32,51.57],
+    [-4.7,51.67],[-4.94,51.6],[-5.3,51.9],[-5.0,52.0],[-4.67,52.1],[-4.08,52.41],[-4.05,52.72],[-4.41,52.89],
+    [-4.77,52.8],[-4.55,52.95],[-4.28,53.14],[-4.63,53.31],[-4.35,53.41],[-3.83,53.33],[-3.49,53.32],[-3.1,53.3],
+    [-3.05,53.42],[-3.0,53.65],[-3.05,53.82],[-2.85,54.07],[-3.23,54.11],[-3.64,54.49],[-3.57,54.64],[-3.2,54.92],
+    [-4.05,54.83],[-4.4,54.68],[-4.86,54.63],[-5.16,55.0],[-4.86,55.24],[-4.63,55.46],[-4.87,55.8],[-4.7,55.95],
+    [-5.3,55.9],[-5.8,55.3],[-5.7,55.6],[-5.5,56.0],[-5.47,56.41],[-6.23,56.73],[-5.83,57.0],[-5.72,57.28],
+    [-5.83,57.43],[-5.7,57.73],[-5.16,57.9],[-5.25,58.15],[-5.0,58.62],[-4.75,58.57],[-3.52,58.6]
+  ];
+  var UK_COAST_ISLANDS = [
+    [[-6.2,58.5],[-6.15,58.2],[-6.6,57.9],[-7.0,57.7],[-7.1,57.75],[-7.05,58.0],[-6.9,58.25],[-6.5,58.52]],       // Lewis & Harris
+    [[-7.2,57.65],[-7.25,57.1],[-7.45,57.02],[-7.5,57.6]],                                                        // Uists
+    [[-5.95,57.65],[-6.4,57.55],[-6.7,57.45],[-6.25,57.2],[-5.8,57.15],[-5.65,57.27]],                            // Skye
+    [[-5.7,56.57],[-6.3,56.55],[-6.35,56.3],[-5.75,56.35]],                                                       // Mull
+    [[-6.1,55.92],[-6.45,55.85],[-6.3,55.6],[-6.05,55.65]],                                                       // Islay
+    [[-3.4,59.1],[-2.9,59.15],[-2.75,58.95],[-3.2,58.9]],                                                         // Orkney
+    [[-4.35,54.42],[-4.8,54.12],[-4.65,54.06],[-4.33,54.25]],                                                     // Isle of Man
+    [[-1.55,50.71],[-1.1,50.75],[-1.15,50.6],[-1.3,50.58]]                                                        // Isle of Wight
+  ];
+  var UK_COAST_IRELAND = [
+    [-7.37,55.38],[-7.55,55.2],[-8.3,55.15],[-8.6,54.65],[-8.5,54.3],[-10.0,54.2],[-10.1,53.95],[-9.6,53.8],
+    [-10.2,53.4],[-9.05,53.27],[-9.93,52.56],[-9.95,52.4],[-10.45,52.13],[-9.8,51.45],[-8.5,51.7],[-7.1,52.15],
+    [-6.36,52.17],[-6.0,52.98],[-6.15,53.35],[-6.35,53.98],[-6.1,54.05],[-5.55,54.35],[-5.45,54.55],[-5.85,54.65],
+    [-5.8,54.85],[-6.06,55.2],[-6.65,55.2],[-7.0,55.15]
+  ];
+  // Northern Ireland (coast plus the land border), drawn over Ireland in the UK colour.
+  var UK_COAST_NI = [
+    [-6.15,55.22],[-6.65,55.2],[-7.0,55.15],[-7.3,55.0],[-7.5,54.8],[-8.0,54.6],[-8.15,54.45],[-7.6,54.15],
+    [-7.0,54.3],[-6.6,54.05],[-6.27,54.1],[-6.0,54.06],[-5.55,54.35],[-5.45,54.55],[-5.85,54.65],[-5.8,54.85],[-6.06,55.2]
+  ];
+
+  /* ---- Store catalogue (design doc §7). Prices shown; buying is not wired up yet. ---- */
+  function gearSvg(inner) {
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' + inner + '</g></svg>';
+  }
+  var UK_STORE_ITEMS = [
+    { id: 'birdtable', section: 'gear', name: 'Rustic Wooden Bird Table', price: 250,
+      desc: 'A tray feeder for ground thrushes and larger pigeons, with a 50% spillage grace buffer.',
+      svg: gearSvg('<path d="M11 23 L32 10 L53 23 Z" stroke-width="0"/><rect x="16" y="23" width="3" height="9" stroke-width="0"/><rect x="45" y="23" width="3" height="9" stroke-width="0"/><rect x="11" y="32" width="42" height="4.5" rx="1.5" stroke-width="0"/><rect x="30" y="36" width="4" height="20" stroke-width="0"/><rect x="21" y="55" width="22" height="3.5" rx="1.7" stroke-width="0"/>') },
+    { id: 'tubefeeder', section: 'gear', name: 'Polycarbonate Tube Feeder', price: 500,
+      desc: 'A hanging tube for small acrobatic tits that keeps sunflower hearts safe from big flocks.',
+      svg: gearSvg('<circle cx="32" cy="6" r="3" fill="none" stroke-width="2"/><path d="M21 17 Q32 6 43 17 Z" stroke-width="0"/><rect x="25" y="17" width="14" height="35" rx="2" stroke-width="0"/><rect x="16" y="43" width="32" height="2.6" rx="1.3" stroke-width="0"/><path d="M20 52 H44 L41 57 H23 Z" stroke-width="0"/>') },
+    { id: 'nyjerfeeder', section: 'gear', name: 'Micro-Port Nyjer Feeder', price: 1200,
+      desc: 'A fine mesh cylinder that brings in Goldfinches and Siskins, with 15% more Nyjer tiles.',
+      svg: gearSvg('<circle cx="32" cy="6" r="3" fill="none" stroke-width="2"/><path d="M21 17 Q32 6 43 17 Z" stroke-width="0"/><rect x="24" y="17" width="16" height="35" rx="2" fill="none" stroke-width="2.6"/><path d="M24 23 H40 M24 29 H40 M24 35 H40 M24 41 H40 M24 47 H40 M28.5 17 V52 M32 17 V52 M35.5 17 V52" stroke-width="1.3" fill="none"/><path d="M20 52 H44 L41 57 H23 Z" stroke-width="0"/>') },
+    { id: 'suetcage', section: 'gear', name: 'Heavy-Duty Steel Mesh Cage', price: 2000,
+      desc: 'Holds pure Suet Cakes, keeps corvids out and lets rare winter visitors feed 4 seconds longer.',
+      svg: gearSvg('<path d="M32 3 V12" stroke-width="2.2" fill="none"/><rect x="16" y="12" width="32" height="5" rx="1.5" stroke-width="0"/><rect x="17.5" y="17" width="29" height="33" fill="none" stroke-width="2.6"/><path d="M17.5 25 H46.5 M17.5 33.5 H46.5 M17.5 42 H46.5 M24.8 17 V50 M32 17 V50 M39.2 17 V50" stroke-width="1.6" fill="none"/><rect x="16" y="50" width="32" height="5" rx="1.5" stroke-width="0"/>') },
+    { id: 'waterdish', section: 'garden', name: 'Terracotta Water Dish', price: 300,
+      desc: 'A simple water dish that switches on Water Drop tiles on the board.',
+      svg: gearSvg('<path d="M7 33 H57 Q53 46 32 46 Q11 46 7 33 Z" stroke-width="0"/><rect x="26" y="45" width="12" height="7" stroke-width="0"/><rect x="19" y="51" width="26" height="4.5" rx="2.2" stroke-width="0"/>') },
+    { id: 'elderberry', section: 'garden', name: 'Elderberry Bushes', price: 850,
+      desc: '20% more Berry tiles at every location, and more chances to attract Blackcaps.',
+      svg: gearSvg('<circle cx="20" cy="38" r="13" stroke-width="0"/><circle cx="34" cy="31" r="15" stroke-width="0"/><circle cx="47" cy="40" r="11" stroke-width="0"/><rect x="8" y="44" width="48" height="12" rx="6" stroke-width="0"/>') },
+    { id: 'fountain', section: 'garden', name: 'Solar-Powered Stone Fountain', price: 1800,
+      desc: 'Moving water for Pied Wagtails and insect-eaters that clears one grid obstacle every 10 turns.',
+      svg: gearSvg('<path d="M5 45 H59 Q56 56 32 56 Q8 56 5 45 Z" stroke-width="0"/><rect x="29" y="27" width="6" height="19" stroke-width="0"/><path d="M17 27 H47 Q45 33 32 33 Q19 33 17 27 Z" stroke-width="0"/><path d="M32 23 Q27 12 20 22 M32 23 Q37 12 44 22" stroke-width="2.2" fill="none"/><rect x="45" y="6" width="13" height="7" rx="1" transform="rotate(-15 51 9)" stroke-width="0"/>') },
+    { id: 'heatedbath', section: 'garden', name: 'Heated Birdbath Upgrade', price: 3500,
+      desc: 'Keeps the water open in winter, so the Deep Frost can\'t freeze water slots.',
+      svg: gearSvg('<path d="M9 26 H55 Q52 37 32 37 Q12 37 9 26 Z" stroke-width="0"/><rect x="28" y="36" width="8" height="16" stroke-width="0"/><rect x="19" y="51" width="26" height="5" rx="2.4" stroke-width="0"/><path d="M24 20 Q21 16 24 12 Q27 8 24 4 M32 20 Q29 16 32 12 Q35 8 32 4 M40 20 Q37 16 40 12 Q43 8 40 4" stroke-width="2" fill="none"/>') }
+  ];
+
+  var UK_REGION = {
+    id: 'uk',                                   // also names the save slot
+    docTitle: 'BirdFeeder Match-3: UK Edition',
+    gameTitle: 'Birdfeeder',
+    edition: 'UK edition',
+    splashKicker: 'A cosy UK birdwatching puzzle',
+    locale: 'en-GB',                            // number formatting
+    seasonNames: { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' },
+    gameOverText: 'You ran out of moves before enough birds came to the feeders. Put the kettle on and have another go.',
+    birds: UK_BIRDS,
+    birdLocations: UK_BIRD_LOCATIONS,
+    birdOrder: UK_BIRD_ORDER,                   // Journal order
+    locations: UK_LOCATIONS,                    // first one is the starting location
+    store: UK_STORE_ITEMS,
+    splashBirds: [{ id: 'redwing', tag: 'Redwing' }, { id: 'bullfinch', tag: 'Bullfinch' }, { id: 'waxwing', tag: 'Waxwing' }],
+    introBird: 'bluetit',                       // silhouette on the level intro card
+    map: {
+      viewBox: '-4 0 262 330',
+      ariaLabel: 'Map of the UK with five locations',
+      sea: { x: -20, y: -20, width: 300, height: 370 },
+      background: [UK_COAST_IRELAND],           // neighbouring land, drawn faint
+      land: [UK_COAST_NI, UK_COAST_GB].concat(UK_COAST_ISLANDS),
+      projection: { lonOffset: 10.8, lonScale: 0.58, latTop: 59.4, scale: 34 }
+    }
+  };
+
+  /* ######################## END OF REGION PACK: UK ######################## */
+
+  /* =========================================================
+     REGION SELECTION: ?region=<id> in the URL, UK by default
+     ========================================================= */
+  var REGIONS = { uk: UK_REGION };
+  var REGION = (function () {
+    var wanted = null;
+    try { wanted = new URLSearchParams(window.location.search).get('region'); } catch (e) { wanted = null; }
+    return (wanted && Object.prototype.hasOwnProperty.call(REGIONS, wanted)) ? REGIONS[wanted] : UK_REGION;
+  })();
+
+  // The engine works from these names.
+  var BIRDS = REGION.birds;
+  var BIRD_ORDER = REGION.birdOrder;
+  var LOCATIONS = REGION.locations;
+  var STORE_ITEMS = REGION.store;
+  var START_LOCATION = LOCATIONS[0].id;
+  var SEASON_NAMES = REGION.seasonNames;
+  var SAVE_KEY = SAVE_KEY_PREFIX + REGION.id + '-save-v1';
+  var LOCATION_BY_ID = {};
+  for (var locLoop = 0; locLoop < LOCATIONS.length; locLoop++) {
+    LOCATIONS[locLoop].year = locLoop + 1;
+    LOCATION_BY_ID[LOCATIONS[locLoop].id] = LOCATIONS[locLoop];
+  }
+  for (var birdLocKey in REGION.birdLocations) {
+    if (Object.prototype.hasOwnProperty.call(REGION.birdLocations, birdLocKey)) { BIRDS[birdLocKey].locations = REGION.birdLocations[birdLocKey]; }
+  }
+  function formatNumber(n) { return n.toLocaleString(REGION.locale); }
+
 
   var FEEDER_SPOTS = ['feederA', 'feederB'];
   var PILE_SPOTS = ['pileA', 'pileB', 'pileFruit'];
@@ -2437,6 +2617,7 @@
   var sceneEl        = byId('scene');
   var worldEl        = byId('world');
   var backdropEl     = byId('backdrop');
+  var sceneryEl      = byId('scenery');
   var sunEl          = byId('sun');
   var skyWarmEl      = byId('skyWarm');
   var duskVeilEl     = byId('duskVeil');
@@ -2480,7 +2661,7 @@
   var state = {
     grid: [],
     tokens: 0,
-    locationId: 'london',      // the location currently being played
+    locationId: START_LOCATION, // the location currently being played
     progress: {},              // location id → { level: season index, done: year completed }
     unlockAll: false,          // testing switch from Options
     firstPlace: {},            // species → location where it was first seen (saved)
@@ -2568,7 +2749,7 @@
         }
         if (data.unread && data.unread[kind] === true) { state.unread[kind] = true; }
       }
-      if (!isUnlocked(LOCATION_BY_ID[state.locationId])) { state.locationId = 'london'; }
+      if (!isUnlocked(LOCATION_BY_ID[state.locationId])) { state.locationId = START_LOCATION; }
     } catch (err) { /* no saved game, or storage blocked */ }
   }
 
@@ -2609,7 +2790,7 @@
     var u = loc.unlock;
     rows.push({ text: 'Complete a year at the ' + LOCATION_BY_ID[u.after].name, met: progressOf(u.after).done });
     if (u.tokens) {
-      rows.push({ text: u.tokens.toLocaleString('en-GB') + ' 🪶 Feather Tokens', have: state.tokens, need: u.tokens, met: state.tokens >= u.tokens });
+      rows.push({ text: formatNumber(u.tokens) + ' 🪶 Feather Tokens', have: state.tokens, need: u.tokens, met: state.tokens >= u.tokens });
     }
     if (u.discoveries) {
       rows.push({ text: u.discoveries + ' species in the journal', have: speciesSeen(), need: u.discoveries, met: speciesSeen() >= u.discoveries });
@@ -3151,6 +3332,11 @@
     var loc = currentLocation();
     locationLabelEl.textContent = 'Year ' + loc.year + ': ' + loc.name;
     backdropEl.innerHTML = loc.backdrop; // constant drawing from this file
+    if (loc.backdropColour) { sceneEl.style.setProperty('--city', loc.backdropColour); } else { sceneEl.style.removeProperty('--city'); }
+    if (sceneryEl.getAttribute('data-for') !== loc.id) {
+      sceneryEl.innerHTML = buildScenery(loc.scenery); // built-in blocks
+      sceneryEl.setAttribute('data-for', loc.id);
+    }
 
     var decor = SEASON_DECOR[lv.season];
     for (var i = 0; i < leafEls.length; i++) { leafEls[i].textContent = decor.leaves[i]; }
@@ -3185,7 +3371,7 @@
     var tiles = '';
     for (var t = 0; t < 2; t++) { tiles = tiles + '<span class="mini t' + type + '"><span class="face">' + info.emoji + '</span></span>'; }
     var birds = '';
-    for (var b = 0; b < Math.min(lv.targets[i], 3); b++) { birds = birds + BLUETIT_SVG; }
+    for (var b = 0; b < Math.min(lv.targets[i], 3); b++) { birds = birds + BIRDS[REGION.introBird].svg; }
     return '<div class="in-row">' +
       '<div class="in-step"><span class="in-tiles">' + tiles + '</span><small>Match<br>' + info.name + '</small></div>' +
       '<span class="in-arrow">→</span>' +
@@ -3718,19 +3904,19 @@
   }
 
   /* =========================================================
-     SPARROWHAWK: a rare fly-over at locations that have one
+     EVENT BIRD: a rare fly-over (UK: the Sparrowhawk) at locations that name one
      ========================================================= */
-  function maybeSparrowhawk() {
+  function maybeEventBird() {
     var loc = currentLocation();
-    if (!loc.sparrowhawk || state.hawkThisLevel || state.ended) { return; }
+    if (!loc.eventBird || state.hawkThisLevel || state.ended) { return; }
     if (state.moves > currentLevel().moves - 4) { return; }     // not in the first few moves
     if (Math.random() >= 0.12) { return; }
     state.hawkThisLevel = true;
-    sparrowhawkFlyover();
+    eventBirdFlyover(loc.eventBird);
   }
 
-  function sparrowhawkFlyover() {
-    var def = BIRDS.sparrowhawk;
+  function eventBirdFlyover(kind) {
+    var def = BIRDS[kind];
     var W = sceneEl.clientWidth;
     var hawk = document.createElement('div');
     hawk.className = 'hawk';
@@ -3766,7 +3952,7 @@
     }, 650);
 
     setTimeout(function () {
-      recordSighting('sparrowhawk', null);
+      recordSighting(kind, null);
       state.tokens = state.tokens + def.reward;
       updateHUD();
       saveGame();
@@ -4221,7 +4407,7 @@
       state.busy = false;
       return;
     }
-    maybeSparrowhawk();
+    maybeEventBird();
 
     if (findPossibleMove() === null) {
       showToast('No moves left, so the seeds are being reshuffled!', '🔀');
@@ -4474,7 +4660,7 @@
       html =
         '<div class="overlay-emoji">🌧️</div>' +
         '<div class="overlay-title">Game Over</div>' +
-        '<div class="overlay-text">You ran out of moves before enough birds came to the feeders. Put the kettle on and have another go.</div>' +
+        '<div class="overlay-text">' + REGION.gameOverText + '</div>' +
         '<div class="overlay-stats">' +
           '<div class="stat"><div class="k">' + a.emoji + ' feeder</div><div class="v">🐦 ' + Math.min(state.attracted[0], lv.targets[0]) + '/' + lv.targets[0] + '</div></div>' +
           '<div class="stat"><div class="k">' + b.emoji + ' feeder</div><div class="v">🐦 ' + Math.min(state.attracted[1], lv.targets[1]) + '/' + lv.targets[1] + '</div></div>' +
@@ -4549,48 +4735,12 @@
   /* =========================================================
      MENU SCREENS: splash → menu → map → garden
      ========================================================= */
-  var GAME_TITLE = 'Test Game';
+  var GAME_TITLE = REGION.gameTitle;
 
-  // Simplified coastlines as [longitude, latitude] points, clockwise.
-  var COAST_GB = [
-    [-3.37,58.67],[-3.02,58.64],[-3.09,58.44],[-3.65,58.12],[-3.77,57.86],[-4.22,57.48],[-3.87,57.59],[-3.28,57.72],
-    [-2.0,57.69],[-1.78,57.5],[-2.08,57.15],[-2.2,56.96],[-2.46,56.71],[-2.75,56.46],[-2.58,56.28],[-3.2,56.05],
-    [-2.5,56.0],[-2.0,55.77],[-1.71,55.6],[-1.42,55.02],[-1.2,54.69],[-0.61,54.49],[-0.08,54.12],[0.11,53.58],
-    [0.34,53.14],[0.2,52.85],[0.49,52.94],[1.3,52.93],[1.75,52.48],[1.35,51.96],[0.95,51.6],[0.5,51.47],
-    [1.45,51.38],[1.32,51.13],[0.98,50.91],[0.25,50.73],[-0.79,50.72],[-1.4,50.82],[-1.88,50.71],[-2.45,50.52],
-    [-2.95,50.72],[-3.4,50.61],[-3.64,50.22],[-4.14,50.36],[-5.2,49.96],[-5.71,50.07],[-5.48,50.21],[-5.08,50.41],
-    [-4.53,51.02],[-4.12,51.21],[-3.47,51.2],[-2.98,51.35],[-2.67,51.64],[-3.17,51.46],[-3.95,51.6],[-4.32,51.57],
-    [-4.7,51.67],[-4.94,51.6],[-5.3,51.9],[-5.0,52.0],[-4.67,52.1],[-4.08,52.41],[-4.05,52.72],[-4.41,52.89],
-    [-4.77,52.8],[-4.55,52.95],[-4.28,53.14],[-4.63,53.31],[-4.35,53.41],[-3.83,53.33],[-3.49,53.32],[-3.1,53.3],
-    [-3.05,53.42],[-3.0,53.65],[-3.05,53.82],[-2.85,54.07],[-3.23,54.11],[-3.64,54.49],[-3.57,54.64],[-3.2,54.92],
-    [-4.05,54.83],[-4.4,54.68],[-4.86,54.63],[-5.16,55.0],[-4.86,55.24],[-4.63,55.46],[-4.87,55.8],[-4.7,55.95],
-    [-5.3,55.9],[-5.8,55.3],[-5.7,55.6],[-5.5,56.0],[-5.47,56.41],[-6.23,56.73],[-5.83,57.0],[-5.72,57.28],
-    [-5.83,57.43],[-5.7,57.73],[-5.16,57.9],[-5.25,58.15],[-5.0,58.62],[-4.75,58.57],[-3.52,58.6]
-  ];
-  var COAST_ISLANDS = [
-    [[-6.2,58.5],[-6.15,58.2],[-6.6,57.9],[-7.0,57.7],[-7.1,57.75],[-7.05,58.0],[-6.9,58.25],[-6.5,58.52]],       // Lewis & Harris
-    [[-7.2,57.65],[-7.25,57.1],[-7.45,57.02],[-7.5,57.6]],                                                        // Uists
-    [[-5.95,57.65],[-6.4,57.55],[-6.7,57.45],[-6.25,57.2],[-5.8,57.15],[-5.65,57.27]],                            // Skye
-    [[-5.7,56.57],[-6.3,56.55],[-6.35,56.3],[-5.75,56.35]],                                                       // Mull
-    [[-6.1,55.92],[-6.45,55.85],[-6.3,55.6],[-6.05,55.65]],                                                       // Islay
-    [[-3.4,59.1],[-2.9,59.15],[-2.75,58.95],[-3.2,58.9]],                                                         // Orkney
-    [[-4.35,54.42],[-4.8,54.12],[-4.65,54.06],[-4.33,54.25]],                                                     // Isle of Man
-    [[-1.55,50.71],[-1.1,50.75],[-1.15,50.6],[-1.3,50.58]]                                                        // Isle of Wight
-  ];
-  var COAST_IRELAND = [
-    [-7.37,55.38],[-7.55,55.2],[-8.3,55.15],[-8.6,54.65],[-8.5,54.3],[-10.0,54.2],[-10.1,53.95],[-9.6,53.8],
-    [-10.2,53.4],[-9.05,53.27],[-9.93,52.56],[-9.95,52.4],[-10.45,52.13],[-9.8,51.45],[-8.5,51.7],[-7.1,52.15],
-    [-6.36,52.17],[-6.0,52.98],[-6.15,53.35],[-6.35,53.98],[-6.1,54.05],[-5.55,54.35],[-5.45,54.55],[-5.85,54.65],
-    [-5.8,54.85],[-6.06,55.2],[-6.65,55.2],[-7.0,55.15]
-  ];
-  // Northern Ireland (coast plus the land border), drawn over Ireland in the UK colour.
-  var COAST_NI = [
-    [-6.15,55.22],[-6.65,55.2],[-7.0,55.15],[-7.3,55.0],[-7.5,54.8],[-8.0,54.6],[-8.15,54.45],[-7.6,54.15],
-    [-7.0,54.3],[-6.6,54.05],[-6.27,54.1],[-6.0,54.06],[-5.55,54.35],[-5.45,54.55],[-5.85,54.65],[-5.8,54.85],[-6.06,55.2]
-  ];
 
   function mapProject(lon, lat) {
-    return [(lon + 10.8) * 0.58 * 34, (59.4 - lat) * 34];
+    var pr = REGION.map.projection;
+    return [(lon + pr.lonOffset) * pr.lonScale * pr.scale, (pr.latTop - lat) * pr.scale];
   }
 
   function coastPath(points) {
@@ -4623,12 +4773,40 @@
     return pin;
   }
 
-  var screenEls = { splash: byId('screenSplash'), menu: byId('screenMenu'), map: byId('screenMap'), options: byId('screenOptions') };
+
+  function renderStore() {
+    byId('storeTokens').textContent = '🪶 ' + state.tokens;
+    var sections = [
+      { id: 'gear', title: 'Feeders & gear' },
+      { id: 'garden', title: 'Garden features' }
+    ];
+    var html = '<p class="store-intro">Spend your Feather Tokens on new feeders and garden features. The Store opens soon. For now, here\'s a look at what\'s coming.</p>';
+    for (var s = 0; s < sections.length; s++) {
+      html = html + '<div class="store-section">' + sections[s].title + '</div><div class="store-grid">';
+      for (var i = 0; i < STORE_ITEMS.length; i++) {
+        var item = STORE_ITEMS[i];
+        if (item.section !== sections[s].id) { continue; }
+        html = html +
+          '<div class="store-card" data-item="' + item.id + '">' +
+            '<span class="store-soon">Coming soon</span>' +
+            '<div class="store-art">' + item.svg + '</div>' +
+            '<div class="store-name">' + item.name + '</div>' +
+            '<div class="store-desc">' + item.desc + '</div>' +
+            '<div class="store-price"><span class="feather">🪶</span>' + formatNumber(item.price) + '</div>' +
+          '</div>';
+      }
+      html = html + '</div>';
+    }
+    byId('storeBody').innerHTML = html; // built from constants in this file
+    byId('storeBody').scrollTop = 0;
+  }
+
+  var screenEls = { splash: byId('screenSplash'), menu: byId('screenMenu'), map: byId('screenMap'), options: byId('screenOptions'), store: byId('screenStore') };
   var mapSvgEl = byId('mapSvg');
   var mapCardEl = byId('mapCard');
   var hudHomeEl = byId('hudHome');
   var gameStarted = false;
-  var selectedPlace = 'london';
+  var selectedPlace = START_LOCATION;
 
   function showScreen(name) {
     for (var key in screenEls) {
@@ -4639,6 +4817,7 @@
     if (name === 'menu') { renderMenu(); }
     if (name === 'map') { renderMap(); }
     if (name === 'options') { renderOptions(); }
+    if (name === 'store') { renderStore(); }
   }
 
   function renderOptions() {
@@ -4698,8 +4877,8 @@
   function newGame() {
     abandonGarden();
     state.progress = freshProgress();
-    state.locationId = 'london';
-    selectedPlace = 'london';
+    state.locationId = START_LOCATION;
+    selectedPlace = START_LOCATION;
     state.tokens = 0;
     saveGame();
     showScreen('menu');
@@ -4710,8 +4889,8 @@
   function clearEverything() {
     abandonGarden();
     state.progress = freshProgress();
-    state.locationId = 'london';
-    selectedPlace = 'london';
+    state.locationId = START_LOCATION;
+    selectedPlace = START_LOCATION;
     state.unlockAll = false;
     state.tokens = 0;
     state.journal = {};
@@ -4742,10 +4921,13 @@
 
   function renderSplash() {
     byId('splashTitle').textContent = GAME_TITLE;
-    byId('splashBirds').innerHTML =
-      '<div class="splash-bird b1"><span class="art">' + REDWING_SVG + '</span><span class="tag">Redwing</span></div>' +
-      '<div class="splash-bird b2"><span class="art">' + BULLFINCH_SVG + '</span><span class="tag">Bullfinch</span></div>' +
-      '<div class="splash-bird b3"><span class="art">' + WAXWING_SVG + '</span><span class="tag">Waxwing</span></div>';
+    byId('splashKicker').textContent = REGION.splashKicker;
+    var perched = '';
+    for (var sb = 0; sb < REGION.splashBirds.length; sb++) {
+      var sbDef = BIRDS[REGION.splashBirds[sb].id];
+      perched = perched + '<div class="splash-bird b' + (sb + 1) + '"><span class="art">' + sbDef.svg + '</span><span class="tag">' + REGION.splashBirds[sb].tag + '</span></div>';
+    }
+    byId('splashBirds').innerHTML = perched; // built-in drawings and names
     var flakes = byId('splashSnow');
     for (var i = 0; i < 26; i++) {
       var flake = document.createElement('span');
@@ -4761,8 +4943,99 @@
     }
   }
 
+  // A random bird perches on the Play button: new species, spot and facing each visit to the menu.
+  var lastPerchBird = null;
+  var perchTimer = null;
+  var perchState = null;
+
+  // Little life loop: hop along in short bursts, pause, peck, turn round at the ends.
+  function perchTick() {
+    perchTimer = null;
+    if (perchState === null || screenEls.menu.classList.contains('hidden')) { return; }   // stop once the player moves on
+    var ps = perchState;
+    var next = 700;
+    var roll = Math.random();
+
+    if (ps.hopsLeft > 0) {
+      var step = 4 + Math.random() * 4;            // % of the button width per hop
+      var target = ps.pos + ps.dir * step;
+      if (target < 10 || target > 90) {
+        turnPerch(ps);                              // reached an end: turn round
+        ps.hopsLeft = 0;
+        next = 450;
+      } else {
+        ps.pos = target;
+        ps.el.style.left = ps.pos.toFixed(1) + '%';
+        pulse(ps.hop, 'hopping', 300);
+        ps.hopsLeft = ps.hopsLeft - 1;
+        next = ps.hopsLeft > 0 ? 300 : 500 + Math.random() * 900;
+      }
+    } else if (roll < 0.55) {
+      ps.hopsLeft = 2 + Math.floor(Math.random() * 4);   // start a burst of hops
+      next = 120;
+    } else if (roll < 0.75) {
+      turnPerch(ps);
+      next = 500 + Math.random() * 700;
+    } else if (roll < 0.92) {
+      pulse(ps.hop, 'pecking', 700);                // peck at the button
+      next = 800 + Math.random() * 600;
+    } else {
+      next = 900 + Math.random() * 1200;            // just sit and look around
+    }
+    perchTimer = setTimeout(perchTick, next);
+  }
+
+  function turnPerch(ps) {
+    ps.dir = -ps.dir;
+    // Drawings face left (dir -1); mirror when heading right.
+    ps.body.style.transform = ps.dir === 1 ? 'scaleX(-1)' : 'none';
+    setPeckDirection(ps.hop, ps.dir);
+    pulse(ps.hop, 'turning', 220);
+  }
+
+  // Pecking tips the bird towards its beak, so the tilt follows the way it faces.
+  function setPeckDirection(hopEl, dir) {
+    hopEl.style.setProperty('--peck', dir === 1 ? '18deg' : '-18deg');
+    hopEl.style.setProperty('--peck-small', dir === 1 ? '4deg' : '-4deg');
+  }
+
+  function perchMenuBird() {
+    var btn = byId('menuPlay');
+    var old = btn.querySelector('.menu-perch');
+    if (old !== null) { btn.removeChild(old); }
+    if (perchTimer !== null) { clearTimeout(perchTimer); perchTimer = null; }
+    var choices = [];
+    for (var i = 0; i < BIRD_ORDER.length; i++) {
+      if (BIRD_ORDER[i] !== lastPerchBird && BIRDS[BIRD_ORDER[i]].where !== 'event') { choices.push(BIRD_ORDER[i]); }
+    }
+    var kind = choices[Math.floor(Math.random() * choices.length)];
+    lastPerchBird = kind;
+    var def = BIRDS[kind];
+    var perch = document.createElement('span');
+    perch.className = 'menu-perch';
+    perch.setAttribute('aria-hidden', 'true');
+    var pos = 14 + Math.random() * 72;
+    var dir = Math.random() < 0.5 ? 1 : -1;
+    perch.style.left = pos.toFixed(1) + '%';
+    perch.style.fontSize = (14 * def.size).toFixed(2) + 'cqw';
+    var hop = document.createElement('span');
+    hop.className = 'menu-perch-hop';
+    var body = document.createElement('span');
+    body.className = 'menu-perch-body';
+    body.style.transform = dir === 1 ? 'scaleX(-1)' : 'none';   // drawings face left; mirror when facing right
+    body.innerHTML = def.svg; // built-in drawing
+    hop.appendChild(body);
+    perch.appendChild(hop);
+    btn.appendChild(perch);
+    setPeckDirection(hop, dir);
+    perchState = { el: perch, hop: hop, body: body, pos: pos, dir: dir, hopsLeft: 0 };
+    perchTimer = setTimeout(perchTick, 900);
+  }
+
   function renderMenu() {
     byId('menuTitle').textContent = GAME_TITLE;
+    byId('menuKicker').textContent = REGION.edition;
+    if (!screenEls.menu.classList.contains('hidden')) { perchMenuBird(); }
     var lv = currentLevel();
     byId('menuPlaySub').textContent = (gameStarted ? 'Continue: ' : '') + currentLocation().name + ' · ' +
       SEASON_ICONS[lv.season] + ' ' + SEASON_NAMES[lv.season];
@@ -4773,19 +5046,23 @@
   function placeById(id) { return LOCATION_BY_ID[id] || LOCATIONS[0]; }
 
   function renderMap() {
+    var map = REGION.map;
+    var seaRect = ' x="' + map.sea.x + '" y="' + map.sea.y + '" width="' + map.sea.width + '" height="' + map.sea.height + '"';
+    mapSvgEl.setAttribute('viewBox', map.viewBox);
+    mapSvgEl.setAttribute('aria-label', map.ariaLabel);
     var svg =
       '<defs>' +
         '<pattern id="mapWaves" width="16" height="9" patternUnits="userSpaceOnUse">' +
           '<path d="M0 6 Q4 3 8 6 T16 6" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.6"/>' +
         '</pattern>' +
       '</defs>' +
-      '<rect x="-20" y="-20" width="300" height="370" fill="#cde4ec"/>' +
-      '<rect x="-20" y="-20" width="300" height="370" fill="url(#mapWaves)"/>' +
-      '<path d="' + coastPath(COAST_IRELAND) + '" class="map-ireland"/>' +
-      '<path d="' + coastPath(COAST_NI) + '" class="map-land"/>' +
-      '<path d="' + coastPath(COAST_GB) + '" class="map-land"/>';
-    for (var i = 0; i < COAST_ISLANDS.length; i++) {
-      svg = svg + '<path d="' + coastPath(COAST_ISLANDS[i]) + '" class="map-land"/>';
+      '<rect' + seaRect + ' fill="#cde4ec"/>' +
+      '<rect' + seaRect + ' fill="url(#mapWaves)"/>';
+    for (var bg = 0; bg < map.background.length; bg++) {
+      svg = svg + '<path d="' + coastPath(map.background[bg]) + '" class="map-ireland"/>';
+    }
+    for (var i = 0; i < map.land.length; i++) {
+      svg = svg + '<path d="' + coastPath(map.land[i]) + '" class="map-land"/>';
     }
     // Draw the selected pin last so it sits on top.
     for (var p = 0; p < LOCATIONS.length; p++) {
@@ -4819,7 +5096,7 @@
         var row = rows[i];
         html = html + '<div class="mc-req' + (row.met ? ' met' : '') + '"><span class="mc-tick">' + (row.met ? '✓' : '') + '</span>' +
           '<span class="mc-req-text">' + row.text + '</span>' +
-          (typeof row.have === 'number' ? '<b>' + Math.min(row.have, row.need).toLocaleString('en-GB') + ' / ' + row.need.toLocaleString('en-GB') + '</b>' : '') +
+          (typeof row.have === 'number' ? '<b>' + formatNumber(Math.min(row.have, row.need)) + ' / ' + formatNumber(row.need) + '</b>' : '') +
         '</div>';
       }
       html = html + '</div>';
@@ -4837,6 +5114,8 @@
   byId('menuJournal').addEventListener('click', function () { openJournal(true); });
   byId('mapBack').addEventListener('click', function () { showScreen('menu'); });
   byId('optionsBack').addEventListener('click', function () { showScreen('menu'); });
+  byId('storeBack').addEventListener('click', function () { showScreen('menu'); });
+  byId('menuStore').addEventListener('click', function () { showScreen('store'); });
   byId('menuOptions').addEventListener('click', function () { showScreen('options'); });
   byId('menuNewGame').addEventListener('click', function () {
     askConfirm('🌱', 'Start a new game?',
@@ -4856,7 +5135,7 @@
   byId('menuPlay').addEventListener('click', function () { selectedPlace = state.locationId; renderMap(); }, true);
   byId('optUnlockAll').addEventListener('change', function (e) {
     state.unlockAll = e.target.checked === true;
-    if (!isUnlocked(currentLocation())) { abandonGarden(); state.locationId = 'london'; }
+    if (!isUnlocked(currentLocation())) { abandonGarden(); state.locationId = START_LOCATION; }
     saveGame();
     renderOptions();
   });
@@ -4872,6 +5151,7 @@
     if (btn !== null) { enterGarden(selectedPlace); }
   });
 
+  document.title = REGION.docTitle;
   loadGame();
   renderSplash();
   showScreen('splash');
