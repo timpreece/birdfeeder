@@ -508,6 +508,7 @@ var UK_REGION = {
   store: UK_STORE_ITEMS,
   splashBirds: [{ id: 'redwing', tag: 'Redwing' }, { id: 'bullfinch', tag: 'Bullfinch' }, { id: 'waxwing', tag: 'Waxwing' }],
   introBird: 'bluetit',                       // silhouette on the level intro card
+  menuBird: 'waxwing',                        // icon on the main menu's Play button
   map: {
     viewBox: '-4 0 262 330',
     ariaLabel: 'Map of the UK with five locations',

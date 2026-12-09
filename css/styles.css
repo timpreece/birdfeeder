@@ -943,6 +943,9 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .menu-btn.primary:active { box-shadow: 0 1px 0 #5a8754; }
 .mb-icon { width: 11cqw; height: 11cqw; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; font-size: 5cqw; background: rgba(255, 255, 255, 0.25); }
 .menu-btn:not(.primary) .mb-icon { background: #f3ecdc; }
+/* Play: the region's bird on the same cream disc as the other menu icons, facing right */
+.mb-icon.mb-bird { background: #f3ecdc; font-size: 7.6cqw; }
+.mb-icon.mb-bird svg { display: block; transform: scaleX(-1); }
 .mb-text { display: flex; flex-direction: column; gap: 0.6cqw; }
 .mb-text b { font-size: 5.2cqw; font-weight: 900; }
 .mb-text small { font-size: 3cqw; font-weight: 700; opacity: 0.8; }

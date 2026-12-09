@@ -304,6 +304,7 @@ function perchMenuBird() {
 }
 
 function renderMenu() {
+  byId('menuPlayIcon').innerHTML = BIRDS[REGION.menuBird].svg; // built-in drawing
   byId('menuTitle').textContent = GAME_TITLE;
   byId('menuKicker').textContent = REGION.edition;
   if (!screenEls.menu.classList.contains('hidden')) { perchMenuBird(); }
