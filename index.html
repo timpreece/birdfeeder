@@ -2561,10 +2561,20 @@
   /* =========================================================
      REGION SELECTION: ?region=<id> in the URL, UK by default
      ========================================================= */
-  var REGIONS = { uk: UK_REGION };
+  /* ---- US placeholder: UK birds and locations for now, with US labels and its own save.
+          Replace with a full US pack (birds, locations, map, store) later. ---- */
+  var US_REGION = Object.assign({}, UK_REGION, {
+    id: 'us',
+    docTitle: 'BirdFeeder Match-3: US Edition',
+    edition: 'US edition',
+    locale: 'en-US'
+  });
+
+  var REGIONS = { uk: UK_REGION, us: US_REGION };
   var REGION = (function () {
     var wanted = null;
     try { wanted = new URLSearchParams(window.location.search).get('region'); } catch (e) { wanted = null; }
+    if (wanted) { wanted = wanted.toLowerCase().replace(/[^a-z0-9-]/g, ''); }   // forgives 'US' or a trailing slash
     return (wanted && Object.prototype.hasOwnProperty.call(REGIONS, wanted)) ? REGIONS[wanted] : UK_REGION;
   })();
 
