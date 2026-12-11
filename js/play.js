@@ -171,7 +171,7 @@ function cellFromPoint(x, y) {
 }
 
 function handleTap(cell) {
-  if (state.busy || state.ended) { return; }
+  if (state.busy || state.ended || boardHushed()) { return; }
   clearHint();
 
   if (state.selected === null) {
@@ -202,7 +202,7 @@ function handleTap(cell) {
 }
 
 tilesLayer.addEventListener('pointerdown', function (e) {
-  if (state.busy || state.ended) { return; }
+  if (state.busy || state.ended || boardHushed()) { return; }
   var cell = cellFromPoint(e.clientX, e.clientY);
   if (cell === null) { return; }
   pointerStart = { x: e.clientX, y: e.clientY, cell: cell, swiped: false };
@@ -388,6 +388,8 @@ async function startLevel() {
   // Feather Tokens and the journal carry over; everything in the garden resets.
   state.moves = lv.moves;
   state.hawkThisLevel = false;
+  state.hushUntil = 0;
+  endBirdMoment();
   state.scaredUntil = 0;
   state.attracted = lv.feeders.map(function () { return 0; });
   state.visits = {};

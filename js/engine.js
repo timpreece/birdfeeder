@@ -125,7 +125,8 @@ var state = {
   unlockAll: false,          // testing switch from Options
   firstPlace: {},            // species → location where it was first seen (saved)
   hawkThisLevel: false,
-  scaredUntil: 0,            // time (ms) until small birds dare come back after a Sparrowhawk
+  scaredUntil: 0,
+  hushUntil: 0,              // time (ms) until the board takes moves again after a bird lands            // time (ms) until small birds dare come back after a Sparrowhawk
   moves: 0,
   feeders: [ { food: 'seed', amount: 0 }, { food: 'worm', amount: 0 } ],   // one per slot in play
   piles: {

@@ -483,6 +483,27 @@ function spawnBird(kind, spot) {
   }, LANDING_MS);
 }
 
+/* ---- Bird moments: the board dims and waits briefly while a new arrival lands ---- */
+var puzzleEl = byId('puzzle');
+var hushTimer = null;
+
+function boardHushed() { return Date.now() < state.hushUntil; }
+
+function birdMoment(isNewSpecies) {
+  if (state.ended) { return; }
+  var ms = isNewSpecies ? BIRD_MOMENT_NEW_MS : BIRD_MOMENT_MS;
+  state.hushUntil = Math.max(state.hushUntil, Date.now() + ms);
+  puzzleEl.classList.add('hush');
+  if (isNewSpecies) { puzzleEl.classList.add('hush-new'); }
+  if (hushTimer !== null) { clearTimeout(hushTimer); }
+  hushTimer = setTimeout(endBirdMoment, state.hushUntil - Date.now());
+}
+
+function endBirdMoment() {
+  hushTimer = null;
+  puzzleEl.classList.remove('hush', 'hush-new');
+}
+
 function landBird(bird, session) {
   bird.landed = true;
 
@@ -494,6 +515,7 @@ function landBird(bird, session) {
   bird.el.classList.add('eating');
   recordSighting(bird.kind, bird.food);     // first, so the binocular label shows the up-to-date tier
   binoBirdLanded(bird);
+  birdMoment(state.journal[bird.kind] === 1);
 
   if (isFeederSpot(bird.spot)) {
     var index = feederIndexOf(bird.spot);

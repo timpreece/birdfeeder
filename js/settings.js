@@ -31,6 +31,9 @@ var FOOD_FLIGHT = true;          // matched feeder food flies from the board int
 var FOOD_FLIGHT_MS = 700;
 var FEEDER_ARRIVAL_LEVEL = 8;     // a hanging feeder holding this much food attracts a bird
 var HINT_DELAY_MS = 7000;
+// Bird moments: when a bird lands the board dims and pauses briefly, so players look up at the garden.
+var BIRD_MOMENT_NEW_MS = 1700;  // a species seen for the first time
+var BIRD_MOMENT_MS = 750;       // a returning visitor
 var JOURNAL_TIERS = [1, 2, 6];    // sightings for each tier: Lifer (first ever), Visitor (second), Resident
 var BONDED_BONUS = 0.05;          // +5% Feather Tokens per Resident bird feeding in the garden
 // Journal tier names, shown on the profile page and in notifications. Rename the third here.
