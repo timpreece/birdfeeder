@@ -548,6 +548,8 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
   animation: float-up 1.1s ease-out forwards;
 }
 .floater.gold  { color: #8a6420; background: #fff4d2; }
+.feather-score { position: absolute; z-index: 70; pointer-events: none; white-space: nowrap; padding: 0.8cqw 2.6cqw; border-radius: 999px;
+  font-size: 3.8cqw; font-weight: 900; color: #8a6420; background: #fff4d2; box-shadow: 0 2px 8px rgba(138, 100, 32, 0.25); transform: translate(-50%, -50%); }
 .floater.spill { color: #8b3f2a; background: #fbe8df; }
 .floater.combo { font-size: 5cqw; color: #4f7a49; background: #effae6; }
 @keyframes float-up {

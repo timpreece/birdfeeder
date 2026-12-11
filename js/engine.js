@@ -729,7 +729,7 @@ function flightKeyframes(el, spotKey, side, direction) {
    ========================================================= */
 function updateHUD() {
   var lv = currentLevel();
-  tokenCountEl.textContent = String(state.tokens);
+  tokenCountEl.textContent = String(state.tokens - feathersInFlight);
 
   for (var i = 0; i < state.feeders.length; i++) {
     var feeder = state.feeders[i];
@@ -815,6 +815,44 @@ function showToast(message, icon, sub, longer) {
     toast.classList.add('out');
     setTimeout(function () { if (toast.parentNode) { toast.parentNode.removeChild(toast); } }, 380);
   }, longer ? 4200 : 2600);
+}
+
+// Feathers still flying up to the total: the counter shows them only once they arrive.
+var feathersInFlight = 0;
+
+// A '+N 🪶' score pops up where the bird was, then sweeps up into the feather total, which ticks up as it lands.
+function flyFeathersToTotal(fromEl, amount) {
+  var phoneRect = phoneEl.getBoundingClientRect();
+  var from = fromEl.getBoundingClientRect();
+  var to = tokenPillEl.getBoundingClientRect();
+  var x0 = from.left - phoneRect.left + from.width / 2;
+  var y0 = from.top - phoneRect.top + from.height * 0.35;
+  var x1 = to.left - phoneRect.left + to.width / 2;
+  var y1 = to.top - phoneRect.top + to.height / 2;
+  var el = document.createElement('div');
+  el.className = 'feather-score';
+  el.textContent = '+' + amount + ' 🪶';
+  el.style.left = x0 + 'px';
+  el.style.top = y0 + 'px';
+  phoneEl.appendChild(el);
+  feathersInFlight = feathersInFlight + amount;
+  updateHUD();
+  var dx = x1 - x0, dy = y1 - y0;
+  var arrive = function () {
+    if (el.parentNode) { el.parentNode.removeChild(el); }
+    feathersInFlight = Math.max(0, feathersInFlight - amount);
+    updateHUD();
+    pulse(tokenPillEl, 'bump', 280);
+  };
+  if (typeof el.animate !== 'function') { arrive(); return; }
+  var anim = el.animate([
+    { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0, offset: 0 },
+    { transform: 'translate(-50%, -80%) scale(1.15)', opacity: 1, offset: 0.14 },
+    { transform: 'translate(-50%, -90%) scale(1)', opacity: 1, offset: 0.38 },
+    { transform: 'translate(calc(-50% + ' + (dx * 0.35) + 'px), calc(-50% + ' + (dy * 0.55 - 30) + 'px)) scale(0.9)', opacity: 1, offset: 0.66 },
+    { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(0.55)', opacity: 0.85, offset: 1 }
+  ], { duration: 1500, easing: 'ease-in-out', fill: 'forwards' });
+  anim.onfinish = arrive;
 }
 
 function floatAtElement(targetEl, text, variant) {

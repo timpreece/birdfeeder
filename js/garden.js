@@ -634,15 +634,8 @@ function departBird(bird, fled) {
   if (index !== -1) { state.birds.splice(index, 1); }
 
   state.tokens = state.tokens + reward;
-  updateHUD();
   saveGame();
-  if (reward > 0) {
-    floatAtElement(tokenPillEl, '+' + reward + ' 🪶', 'gold');
-    pulse(tokenPillEl, 'bump', 280);
-  }
-  if (!fled) {
-    showToast('The ' + def.name + ' has eaten its fill · +' + reward + ' 🪶' + (multiplier > 1 ? ' 💛' : ''), '✨');
-  }
+  if (reward > 0) { flyFeathersToTotal(bird.el, reward); }   // the score rises from the bird up to the feather total
 
   var leavingEl = bird.el;
   setTimeout(function () { if (leavingEl.parentNode) { leavingEl.parentNode.removeChild(leavingEl); } }, exitMs + 50);
