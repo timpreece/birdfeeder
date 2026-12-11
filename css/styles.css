@@ -444,6 +444,8 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
   transition: opacity 0.35s ease;
 }
 .bino-caption.swap { opacity: 0; }
+.bino-caption { flex-wrap: wrap; justify-content: center; max-width: 86%; }
+.bino-caption:has(.bino-sub) { border-radius: 16px; padding-top: 1cqw; padding-bottom: 1cqw; row-gap: 0.4cqw; }
 .bino-caption .ico { display: inline-block; width: 1em; height: 1em; font-size: 4.2cqw; line-height: 0; flex-shrink: 0; }
 .bino-caption .ico .robin-icon { display: block; }
 .bino-dots { display: inline-flex; gap: 0.8cqw; margin-left: 0.6cqw; }
@@ -699,6 +701,11 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .bino-tier.tier-1 { background: #e9805e; }
 .bino-tier.tier-2 { background: var(--moss); }
 .bino-tier.tier-3 { background: #e2b23c; }
+.bino-tier.fresh { animation: tier-pop 0.6s cubic-bezier(.3,.8,.3,1.5) 0.25s both; }
+@keyframes tier-pop { from { transform: scale(0.4); opacity: 0; } }
+.bino-sub { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 0.8cqw; font-size: 2.6cqw; font-weight: 700; color: var(--ink-soft); margin-top: -0.2cqw; }
+.bs-ico { display: inline-block; width: 3.2cqw; height: 3.2cqw; }
+.bs-ico .tile-icon { width: 100%; height: 100%; }
 
 /* End-card visitor list */
 .v.visitors { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2cqw 2.4cqw; font-size: 3.6cqw; }

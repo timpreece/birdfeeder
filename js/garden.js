@@ -440,14 +440,6 @@ function checkBirds() {
   }
 }
 
-function arrivalMessage(def, spot) {
-  var food = foodInfo(foodAt(spot)).short;
-  if (spot === 'feederC') { return 'A ' + def.name + ' is on the bird table!'; }
-  if (isFeederSpot(spot)) { return 'A ' + def.name + ' is at the ' + food + '!'; }
-  if (spot === 'pileFruit') { return 'A ' + def.name + ' is pecking at the ' + food + '!'; }
-  return 'A ' + def.name + ' is pecking at the spilled ' + food + '!';
-}
-
 function spawnBird(kind, spot) {
   var def = BIRDS[kind];
   var session = state.session;
@@ -470,7 +462,6 @@ function spawnBird(kind, spot) {
   state.visits[kind] = (state.visits[kind] || 0) + 1;
 
   spotEls[spot].appendChild(birdEl);
-  if (state.journal[kind]) { showToast(arrivalMessage(def, spot), def.svg); }
 
   var side = Math.random() < 0.5 ? 'left' : 'right';
   birdEl.classList.add('flying');
@@ -514,7 +505,7 @@ function landBird(bird, session) {
 
   bird.el.classList.remove('flying');
   bird.el.classList.add('eating');
-  recordSighting(bird.kind, bird.food);     // first, so the binocular label shows the up-to-date tier
+  bird.tierUp = recordSighting(bird.kind, bird.food, true);   // first, so the binocular caption shows the up-to-date tier
   binoBirdLanded(bird);
   birdMoment(state.journal[bird.kind] === 1);
 
@@ -728,7 +719,9 @@ function tierOf(count) {
 }
 
 // food is the food that brought it in (null for the Sparrowhawk, which only passes through).
-function recordSighting(kind, food) {
+// quiet: the binoculars are showing this bird, so its caption carries the news instead of a toast.
+// Returns the tier just reached (1 Lifer, 2 Visitor, 3 Resident), or 0.
+function recordSighting(kind, food, quiet) {
   var def = BIRDS[kind];
   var count = (state.journal[kind] || 0) + 1;
   state.journal[kind] = count;
@@ -741,17 +734,20 @@ function recordSighting(kind, food) {
     state.firstPlace[kind] = state.locationId;
     state.unread[kind] = true;
     // First sighting: teach the food association.
-    showToast(TIER_NAMES[0] + '! ' + def.name, def.svg,
-      info ? 'Came for the ' + info.emoji + ' ' + info.name : 'Swept over the ' + currentLocation().name, true);
+    if (!quiet) {
+      showToast(TIER_NAMES[0] + '! ' + def.name, def.svg,
+        info ? 'Came for the ' + info.emoji + ' ' + info.name : 'Swept over the ' + currentLocation().name, true);
+    }
   } else if (count === JOURNAL_TIERS[1]) {
     state.unread[kind] = true;
-    showToast(TIER_NAMES[1] + ': ' + def.name, '📖', 'Field notes unlocked · open the journal to read them', true);
+    if (!quiet) { showToast(TIER_NAMES[1] + ': ' + def.name, '📖', 'Field notes unlocked · open the journal to read them', true); }
   } else if (count === JOURNAL_TIERS[2]) {
     state.unread[kind] = true;
-    showToast(TIER_NAMES[2] + ': ' + def.name + '!', '💛', '+5% Feather Tokens while it feeds', true);
+    if (!quiet) { showToast(TIER_NAMES[2] + ': ' + def.name + '!', '💛', '+5% Feather Tokens while it feeds', true); }
   }
   updateJournalBadge();
   saveGame();
+  return JOURNAL_TIERS.indexOf(count) + 1;
 }
 
 function updateJournalBadge() {
@@ -1003,8 +999,17 @@ function updateBinoCaption() {
 
   var html = '<span class="ico">' + def.svg + '</span><span>' + def.name + '</span>';
   var tier = tierOf(seen);
+  var fresh = focus.tierUp > 0 && focus.tierUp === tier;   // this visit just earned the tier
   if (tier > 0) {
-    html = html + '<span class="bino-tier tier-' + tier + '">' + TIER_NAMES[tier - 1] + (tier === 1 ? '!' : '') + '</span>';
+    html = html + '<span class="bino-tier tier-' + tier + (fresh ? ' fresh' : '') + '">' + TIER_NAMES[tier - 1] + (tier === 1 ? '!' : '') + '</span>';
+  }
+  // What the old pop-up messages said, now under the bird's name, only on the visit that earned it.
+  if (fresh && tier === 1 && focus.food) {
+    html = html + '<span class="bino-sub"><span class="bs-ico">' + foodIcon(focus.food) + '</span>came for the ' + foodInfo(focus.food).name.toLowerCase() + '</span>';
+  } else if (fresh && tier === 2) {
+    html = html + '<span class="bino-sub">📖 field notes in your journal</span>';
+  } else if (fresh && tier === 3) {
+    html = html + '<span class="bino-sub">+5% 🪶 while it feeds</span>';
   }
   if (list.length > 1) {
     html = html + '<span class="bino-dots">';
