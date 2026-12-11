@@ -12,20 +12,21 @@ var COLS = 8;
 
 // Tile types. The grid stores the index; the key links tiles to feeders, piles and birds.
 var TYPES = [
-  { key: 'seed',   emoji: '🌻', name: 'Sunflower Hearts', short: 'sunflower hearts' },
+  { key: 'seed',   emoji: '🌻', name: 'Sunflower',        short: 'sunflower hearts' },
   { key: 'worm',   emoji: '🐛', name: 'Mealworms',        short: 'mealworms' },
-  { key: 'peanut', emoji: '🥜', name: 'Peanut Granules',  short: 'peanuts' },
-  { key: 'water',  emoji: '💧', name: 'Water Drops',      short: 'water' },
-  { key: 'apple',  emoji: '🍎', name: 'Windfall Apples',  short: 'windfall apples' },
+  { key: 'peanut', emoji: '🥜', name: 'Peanuts',          short: 'peanuts' },
+  { key: 'water',  emoji: '💧', name: 'Water',            short: 'water' },
+  { key: 'apple',  emoji: '🍎', name: 'Windfall',         short: 'windfall fruit' },
   { key: 'berry',  emoji: '🫐', name: 'Berries',          short: 'berries' },
   { key: 'nyjer',  emoji: '🌾', name: 'Nyjer Seed',       short: 'nyjer seed' },
-  { key: 'suet',   emoji: '🫓', name: 'Suet Cake',        short: 'suet' }
+  { key: 'suet',   emoji: '🟡', name: 'Suet Balls',       short: 'suet balls' }
 ];
 var TYPE_INDEX = {};
 for (var typeLoop = 0; typeLoop < TYPES.length; typeLoop++) { TYPE_INDEX[TYPES[typeLoop].key] = typeLoop; }
 function foodInfo(key) { return TYPES[TYPE_INDEX[key]]; }
 
 var FEEDER_CAP = 10;
+var WATER_FEATHERS = 2;        // feathers per Water tile matched while the garden has water out
 var FOOD_FLIGHT = true;          // matched feeder food flies from the board into its feeder; set false to switch off
 var FOOD_FLIGHT_MS = 700;
 var FEEDER_ARRIVAL_LEVEL = 8;     // a hanging feeder holding this much food attracts a bird

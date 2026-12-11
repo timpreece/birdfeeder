@@ -69,9 +69,9 @@ var KIT_DRAW = {
       '<path d="M20 2 V14 M20 14 L10 30 M20 14 L30 30" stroke="#5a6058" stroke-width="1.1" fill="none"/>' +
       '<circle cx="20" cy="3" r="2" fill="none" stroke="#5a6058" stroke-width="1.2"/>' +
       '<rect x="7" y="28" width="26" height="4" rx="1.2" fill="#3a4038"/>' +
-      '<rect x="10" y="34" width="20" height="28" rx="1.5" fill="#f0d78a"/>' +
-      '<g fill="#b88a3a"><circle cx="14" cy="38" r="1"/><circle cx="22" cy="42" r="1.1"/><circle cx="17" cy="48" r="1"/><circle cx="26" cy="52" r="1.1"/><circle cx="13" cy="56" r="1"/><circle cx="21" cy="58" r="1"/><circle cx="27" cy="38" r="0.9"/></g>' +
-      '<rect x="12" y="35" width="3" height="25" rx="1.5" fill="#fff4cf" opacity="0.6"/>' +
+      '<g><circle cx="15" cy="39" r="5" fill="#e9c75e"/><circle cx="25" cy="39" r="5" fill="#e9c75e"/><circle cx="15" cy="49" r="5" fill="#e9c75e"/><circle cx="25" cy="49" r="5" fill="#e9c75e"/><circle cx="15" cy="58.6" r="4.4" fill="#e9c75e"/><circle cx="25" cy="58.6" r="4.4" fill="#e9c75e"/></g>' +
+      '<g fill="#fbe9ad"><circle cx="13.4" cy="37.2" r="1.3"/><circle cx="23.4" cy="37.2" r="1.3"/><circle cx="13.4" cy="47.2" r="1.3"/><circle cx="23.4" cy="47.2" r="1.3"/></g>' +
+      '<g fill="#7a4e24"><circle cx="17" cy="40" r="0.7"/><circle cx="26" cy="41" r="0.7"/><circle cx="14" cy="51" r="0.7"/><circle cx="27" cy="50" r="0.7"/><circle cx="16" cy="59" r="0.7"/><circle cx="24" cy="60" r="0.7"/></g>' +
       grid + '<rect x="9" y="32" width="22" height="32" rx="1" fill="none" stroke="#2f342e" stroke-width="1.6"/>' +
       '<rect x="7" y="64" width="26" height="3.5" rx="1.2" fill="#3a4038"/>');
   },

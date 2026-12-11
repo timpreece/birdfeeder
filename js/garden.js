@@ -57,14 +57,14 @@ function introRow(lv, i) {
   var food = lv.feeders[i];
   var info = foodInfo(food);
   var type = TYPE_INDEX[food];
-  var tiles = '<span class="mini t' + type + '"><span class="face">' + info.emoji + '</span></span>';   // one tile, one bird: keeps the card compact
+  var tiles = '<span class="mini t' + type + '"><span class="face">' + foodIcon(food) + '</span></span>';   // one tile, one bird: keeps the card compact
   var birds = BIRDS[REGION.introBird].svg;
   return '<div class="in-row">' +
     '<div class="in-step"><span class="in-tiles">' + tiles + '</span><small>Match<br>' + info.name + '</small></div>' +
     '<span class="in-arrow">→</span>' +
     '<div class="in-step">' + (i === 2
-      ? '<span class="mini-table">' + KIT_DRAW[kitItem('table') ? 'birdtable' : 'simpletable']() + '<span class="mt-food">' + info.emoji + '</span></span>'
-      : '<span class="mini-feeder"><span class="mf-cap">' + info.emoji + '</span><span class="mf-tube"><i class="fill-' + food + '"></i></span><span class="mf-base"></span></span>') +
+      ? '<span class="mini-table">' + KIT_DRAW[kitItem('table') ? 'birdtable' : 'simpletable']() + '<span class="mt-food">' + foodIcon(food) + '</span></span>'
+      : '<span class="mini-feeder"><span class="mf-cap">' + foodIcon(food) + '</span><span class="mf-tube"><i class="fill-' + food + '"></i></span><span class="mf-base"></span></span>') +
       '<small>Fill the ' + feederWord(i) + '</small></div>' +
     '<span class="in-arrow">→</span>' +
     '<div class="in-step"><span class="in-birds">' + birds + '<span class="in-count">×' + lv.targets[i] + '</span></span><small>Attract birds</small></div>' +
@@ -145,9 +145,9 @@ function setupFeeders(lv) {
     state.feeders.push({ food: food, amount: 0 });
     // Same look as the board tile: the tile's colour class plus its face.
     capEls[i].className = 'cap-badge t' + TYPE_INDEX[food];
-    capEls[i].innerHTML = '<span class="face">' + info.emoji + '</span>';
+    capEls[i].innerHTML = '<span class="face">' + foodIcon(food) + '</span>';
     fillEls[i].className = 'meter-fill fill-' + food;
-    chipFoodEls[i].textContent = info.emoji;
+    chipFoodEls[i].innerHTML = foodIcon(food);
     goalEls[i].textContent = '×' + lv.targets[i];
     chipEls[i].setAttribute('aria-label', 'Birds attracted to the ' + info.name + ' ' + feederWord(i));
   }
@@ -200,7 +200,7 @@ function launchFoodFlights(matches) {
       planned[i] = planned[i] + 1;
       var target = intoFeeder ? feederEls[i].querySelector('.feed-target') : pileEls[PILE_SPOTS[i]];
       var gr = target.getBoundingClientRect();
-      flyFood(TYPES[t].emoji,
+      flyFood(foodIcon(TYPES[t].key),
         { x: tr.left + tr.width / 2 - phoneRect.left, y: tr.top + tr.height / 2 - phoneRect.top },
         { x: gr.left + gr.width / 2 - phoneRect.left, y: gr.top + gr.height * (intoFeeder ? 0.3 : 0.5) - phoneRect.top },
         launched * 45, phoneRect.width, intoFeeder ? feederEls[i] : pileEls[PILE_SPOTS[i]]);
@@ -214,7 +214,7 @@ function launchFoodFlights(matches) {
 function flyFood(emoji, a, b, delay, width, landOn) {
   var flyer = document.createElement('div');
   flyer.className = 'food-flyer';
-  flyer.textContent = emoji;
+  flyer.innerHTML = emoji;   // the food's drawing
   phoneEl.appendChild(flyer);
   var side = a.x > b.x ? 1 : -1;
   var c = { x: (a.x + b.x) / 2 + side * width * 0.28, y: (a.y + b.y) / 2 + (a.y - b.y) * 0.15 };
@@ -281,17 +281,22 @@ function applyFood(counts) {
     })(feederEls[i], pileEls[pileKey], intoFeeder, spilled, info.emoji);
   }
 
-  // Windfall apples always drop to the lawn, where thrushes come for them.
-  var apples = counts[TYPE_INDEX.apple];
-  if (apples > 0) {
-    state.piles.pileFruit.amount = state.piles.pileFruit.amount + apples;
-    floatAtElement(pileEls.pileFruit, '+' + apples + ' 🍎', 'spill');
+  // Windfall fruit and berries always drop to the lawn, where thrushes and other fruit-eaters come for them.
+  var fruit = counts[TYPE_INDEX.apple] + counts[TYPE_INDEX.berry];
+  if (fruit > 0) {
+    state.piles.pileFruit.amount = state.piles.pileFruit.amount + fruit;
+    floatAtElement(pileEls.pileFruit, '+' + fruit + ' fruit', 'spill');
     pulse(pileEls.pileFruit, 'spill', 480);
   }
 
-  // In summer, water drops top up the birdbath.
-  if (counts[TYPE_INDEX.water] > 0 && currentLevel().season === 'summer') {
+  // Water tops up the garden's water (the summer dish, or a water feature from My Garden): a small feather bonus.
+  var water = counts[TYPE_INDEX.water];
+  if (water > 0 && (kitItem('water') || currentLevel().season === 'summer')) {
+    var bonus = water * WATER_FEATHERS;
+    state.tokens = state.tokens + bonus;
     pulse(waterDishEl, 'splash', 800);
+    floatAtElement(waterDishEl, '+' + bonus + ' 🪶', 'gold');
+    updateHUD();
   }
 }
 

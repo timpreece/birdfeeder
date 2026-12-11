@@ -580,7 +580,7 @@ function setTilePosition(el, r, c) {
 function applyTileType(el, type) {
   el.classList.remove('t0', 't1', 't2', 't3', 't4', 't5', 't6', 't7');
   el.classList.add('t' + type);
-  el.firstChild.textContent = TYPES[type].emoji;
+  el.firstChild.innerHTML = foodIcon(TYPES[type].key);   // built-in drawing
   el.setAttribute('aria-label', TYPES[type].name);
   el._type = type;
 }
@@ -775,7 +775,7 @@ function renderSpillPiles() {
       dot.style.transform = 'rotate(' + Math.floor(Math.random() * 180) + 'deg)';
       dotsEl.appendChild(dot);
     }
-    pileCountEls[key].textContent = foodInfo(pile.food).emoji + ' ×' + pile.amount;
+    pileCountEls[key].innerHTML = '<span class="pc-ico">' + foodIcon(pile.food) + '</span>×' + pile.amount;
     pileCountEls[key].classList.toggle('show', pile.amount > 0);
   }
 }

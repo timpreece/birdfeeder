@@ -330,7 +330,7 @@ function showOverlay(kind) {
   } else {
     var feederStats = '';
     for (var f = 0; f < lv.feeders.length; f++) {
-      feederStats = feederStats + '<div class="stat"><div class="k">' + foodInfo(lv.feeders[f]).emoji + ' ' + feederWord(f) + '</div><div class="v">🐦 ' + Math.min(state.attracted[f], lv.targets[f]) + '/' + lv.targets[f] + '</div></div>';
+      feederStats = feederStats + '<div class="stat"><div class="k"><span class="k-ico">' + foodIcon(lv.feeders[f]) + '</span> ' + feederWord(f) + '</div><div class="v">🐦 ' + Math.min(state.attracted[f], lv.targets[f]) + '/' + lv.targets[f] + '</div></div>';
     }
     html =
       '<div class="overlay-emoji">🌧️</div>' +
