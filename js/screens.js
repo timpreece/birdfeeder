@@ -54,13 +54,40 @@ function perkLine(item) {
   return item.effect || 'Just for looks';
 }
 
+var previewSeason = null;   // season shown in My Garden's preview (starts at the current level's)
+
+function gardenPreviewHtml(season) {
+  var parts = '';
+  var place = function (cls, svg) { return '<div class="gp-item ' + cls + '">' + svg + '</div>'; };
+  for (var f = 0; f < 3; f++) {
+    var slot = KIT_SLOTS[f];
+    if (!kitSlotOpen(slot)) { continue; }
+    var item = kitItem(slot.key);
+    parts = parts + place('gp-' + slot.key, item ? itemArt(item, season) : KIT_DRAW[STANDARD_ART[slot.key]](season));
+  }
+  var water = kitItem('water');
+  if (water || season === 'summer') { parts = parts + place('gp-water gp-' + (water ? water.id : 'waterdish'), KIT_DRAW[water ? water.id : 'waterdish'](season)); }
+  var plant = kitItem('planting');
+  if (plant) { parts = parts + place('gp-planting', itemArt(plant, season)); }
+  var orn = kitItem('ornament');
+  if (orn) { parts = parts + place('gp-ornament gp-' + orn.id, itemArt(orn, season)); }
+  var tabs = '';
+  for (var t = 0; t < ALL_SEASONS.length; t++) {
+    var sn = ALL_SEASONS[t];
+    tabs = tabs + '<button type="button" class="gp-tab' + (sn === season ? ' on' : '') + '" data-season="' + sn + '">' + SEASON_ICONS[sn] + ' ' + SEASON_NAMES[sn] + '</button>';
+  }
+  return '<div class="gp-tabs">' + tabs + '</div><div class="gp" data-season="' + season + '"><div class="gp-branch"></div>' + parts + '<div class="gp-lawn"></div></div>';
+}
+
 function renderGarden() {
-  var html = '<p class="store-intro">Choose what goes in each spot. Your garden setup comes with you to every location.</p><div class="kit-list">';
+  if (previewSeason === null) { previewSeason = currentLevel().season; }
+  var html = gardenPreviewHtml(previewSeason) +
+    '<p class="store-intro">Choose what goes in each spot. Your garden setup comes with you to every location.</p><div class="kit-list">';
   for (var i = 0; i < KIT_SLOTS.length; i++) {
     var s = KIT_SLOTS[i];
     var open = kitSlotOpen(s);
     var item = kitItem(s.key);
-    var art = item ? item.svg : '<span class="kit-emoji">' + s.icon + '</span>';
+    var art = item ? itemArt(item) : STANDARD_ART[s.key] ? KIT_DRAW[STANDARD_ART[s.key]]() : '<span class="kit-emoji">' + s.icon + '</span>';
     var sub = !open ? kitSlotOpensText(s) : item ? perkLine(item) : 'Standard';
     html = html + '<button class="kit-row' + (open ? '' : ' locked') + (gardenOpenSlot === s.key ? ' open' : '') + '" type="button" data-slot="' + s.key + '"' + (open ? '' : ' disabled') + '>' +
       '<span class="kit-art">' + art + '</span>' +
@@ -68,7 +95,8 @@ function renderGarden() {
       '<span class="kit-chev">' + (open ? (gardenOpenSlot === s.key ? '▴' : 'Change') : '🔒') + '</span>' +
     '</button>';
     if (open && gardenOpenSlot === s.key) {
-      var choices = '<button class="kit-choice' + (item ? '' : ' on') + '" type="button" data-pick="" data-for="' + s.key + '"><span class="kit-emoji">' + s.icon + '</span><span>' + s.standard + '</span></button>';
+      var stdArt = STANDARD_ART[s.key] ? '<span class="kit-art small">' + KIT_DRAW[STANDARD_ART[s.key]]() + '</span>' : '<span class="kit-emoji">' + s.icon + '</span>';
+      var choices = '<button class="kit-choice' + (item ? '' : ' on') + '" type="button" data-pick="" data-for="' + s.key + '">' + stdArt + '<span>' + s.standard + '</span></button>';
       var any = false;
       for (var k = 0; k < STORE_ITEMS.length; k++) {
         var it = STORE_ITEMS[k];
@@ -79,7 +107,7 @@ function renderGarden() {
           if (KIT_SLOTS[o].key !== s.key && state.equipped[KIT_SLOTS[o].key] === it.id) { elsewhere = ' (moves from ' + KIT_SLOTS[o].name + ')'; }
         }
         choices = choices + '<button class="kit-choice' + (item && item.id === it.id ? ' on' : '') + '" type="button" data-pick="' + it.id + '" data-for="' + s.key + '">' +
-          '<span class="kit-art small">' + it.svg + '</span><span>' + it.name + elsewhere + '</span></button>';
+          '<span class="kit-art small">' + itemArt(it) + '</span><span>' + it.name + elsewhere + '</span></button>';
       }
       if (!any) { choices = choices + '<p class="kit-none">Nothing for this spot yet. <button type="button" class="kit-link" data-go="store">Visit the Store</button></p>'; }
       html = html + '<div class="kit-choices">' + choices + '</div>';
@@ -91,17 +119,22 @@ function renderGarden() {
 function openGarden(from) {
   gardenReturn = from;
   gardenOpenSlot = null;
+  previewSeason = null;
   showScreen('garden');
 }
 
 byId('gardenBody').addEventListener('click', function (e) {
+  var tab = e.target.closest('[data-season]');
+  if (tab !== null && tab.classList.contains('gp-tab')) { previewSeason = tab.getAttribute('data-season'); renderGarden(); return; }
   var go = e.target.closest('[data-go]');
   if (go !== null) { showScreen('store'); return; }
   var pick = e.target.closest('[data-pick]');
   if (pick !== null) {
     equipItem(pick.getAttribute('data-for'), pick.getAttribute('data-pick') || null);
     gardenOpenSlot = null;
+    var keep = byId('gardenBody').scrollTop;
     renderGarden();
+    byId('gardenBody').scrollTop = keep;
     return;
   }
   var row = e.target.closest('[data-slot]');
@@ -160,7 +193,7 @@ function renderStore(keepScroll) {
       }
       html = html +
         '<div class="store-card ' + cls + '" data-item="' + item.id + '">' + badge +
-          '<div class="store-art">' + item.svg + '</div>' +
+          '<div class="store-art">' + itemArt(item) + '</div>' +
           '<div class="store-name">' + item.name + '</div>' +
           '<div class="store-desc">' + item.desc + '</div>' + foot +
         '</div>';

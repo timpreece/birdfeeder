@@ -62,7 +62,10 @@ function introRow(lv, i) {
   return '<div class="in-row">' +
     '<div class="in-step"><span class="in-tiles">' + tiles + '</span><small>Match<br>' + info.name + '</small></div>' +
     '<span class="in-arrow">→</span>' +
-    '<div class="in-step"><span class="mini-feeder"><span class="mf-cap">' + info.emoji + '</span><span class="mf-tube"><i class="fill-' + food + '"></i></span><span class="mf-base"></span></span><small>Fill the ' + feederWord(i) + '</small></div>' +
+    '<div class="in-step">' + (i === 2
+      ? '<span class="mini-table">' + KIT_DRAW[kitItem('table') ? 'birdtable' : 'simpletable']() + '<span class="mt-food">' + info.emoji + '</span></span>'
+      : '<span class="mini-feeder"><span class="mf-cap">' + info.emoji + '</span><span class="mf-tube"><i class="fill-' + food + '"></i></span><span class="mf-base"></span></span>') +
+      '<small>Fill the ' + feederWord(i) + '</small></div>' +
     '<span class="in-arrow">→</span>' +
     '<div class="in-step"><span class="in-birds">' + birds + '<span class="in-count">×' + lv.targets[i] + '</span></span><small>Attract birds</small></div>' +
   '</div>';

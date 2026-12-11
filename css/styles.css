@@ -319,16 +319,27 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .kit-ornament[data-kit="hedgehog"] { width: 15%; height: 13%; }
 .kit-planting svg, .kit-ornament svg { display: block; width: 100%; height: 100%; }
 .scene[data-water]:not([data-water=""]) .water-dish { display: block; }
-.scene[data-water="fountain"] .water-dish, .scene[data-water="heatedbath"] .water-dish { background: none; box-shadow: none; width: 19%; height: 14%; }
-.scene[data-water="heatedbath"] .water-dish { height: 19%; }
+.scene[data-water="fountain"] .water-dish { width: 17%; height: 17%; bottom: 6%; }
+.scene[data-water="heatedbath"] .water-dish { width: 16%; height: 19%; bottom: 6%; }
 .water-dish svg { display: block; width: 100%; height: 100%; }
-.fountain-drops { animation: drops 1.6s ease-in-out infinite; }
-@keyframes drops { 50% { transform: translateY(-2px); opacity: 0.6; } }
-.bath-steam { opacity: 0; }
-.scene[data-season="winter"] .bath-steam { opacity: 0.8; animation: steam 2.4s ease-in-out infinite; }
-@keyframes steam { 50% { transform: translateY(-2px); opacity: 0.4; } }
+/* Gentle movement in the kit drawings (js/kit-art.js) */
+.k-spray { animation: k-spray 1.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+@keyframes k-spray { 50% { transform: scaleY(0.88); opacity: 0.75; } }
+.k-steam { animation: k-steam 2.6s ease-in-out infinite; }
+@keyframes k-steam { 50% { transform: translateY(-2px); opacity: 0.45; } }
+.k-sway { animation: k-sway 4.6s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+@keyframes k-sway { from { transform: skewX(-2deg); } to { transform: skewX(2deg); } }
+.k-bee { animation: k-bee 3.2s ease-in-out infinite; }
+.k-bee2 { animation-duration: 2.7s; animation-direction: reverse; }
+@keyframes k-bee { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(4px, -2px); } 50% { transform: translate(7px, 1px); } 75% { transform: translate(3px, 2px); } }
 /* Hanging feeder styles */
 .hanger[data-kit="tubefeeder"] .feeder-cap, .hanger[data-kit="tubefeeder"] .feeder-base { background: linear-gradient(180deg, #c3cace, #939ca2); }
+.hanger[data-kit="tubefeeder"] .peg, .hanger[data-kit="tubefeeder"] .port { background: #8e979c; box-shadow: none; }
+.hanger[data-kit="nyjerfeeder"] .feeder-tube { width: 38%; }
+.hanger[data-kit="nyjerfeeder"] .peg { background: #c19a32; }
+.hanger[data-kit="nyjerfeeder"] .port { background: #c19a32; box-shadow: none; width: 1cqw; height: 1cqw; }
+.hanger[data-kit="suetcage"] .peg, .hanger[data-kit="suetcage"] .port { display: none; }
+.hanger[data-kit="suetcage"] .feeder-tube { width: 62%; }
 .hanger[data-kit="nyjerfeeder"] .feeder-cap, .hanger[data-kit="nyjerfeeder"] .feeder-base { background: linear-gradient(180deg, #e2c35c, #c19a32); }
 .hanger[data-kit="nyjerfeeder"] .feeder-tube::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(45deg, rgba(120, 130, 120, 0.28) 0 1px, transparent 1px 5px), repeating-linear-gradient(-45deg, rgba(120, 130, 120, 0.28) 0 1px, transparent 1px 5px); }
@@ -642,14 +653,10 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .scene[data-season="winter"] .branch { box-shadow: 0 -0.7cqw 0 #ffffff; }
 .scene[data-season="winter"] .feeder-cap { box-shadow: 0 -0.6cqw 0 #ffffff, 0 2px 0 rgba(0, 0, 0, 0.08); }
 
-.water-dish {
-  display: none; position: absolute; left: 16%; bottom: 9%; width: 12%; height: 5.5%; z-index: 2;
-  border-radius: 50%; background: linear-gradient(180deg, #d08a62, #b56f4b); box-shadow: 0 2px 0 #9a5c3d;
-}
-.water-dish i { position: absolute; left: 12%; right: 12%; top: 12%; height: 46%; border-radius: 50%; background: linear-gradient(180deg, #bfe3f5, #8ec8e8); }
+.water-dish { display: none; position: absolute; left: 14%; bottom: 8%; width: 15%; height: 7%; z-index: 2; }
 .scene[data-season="summer"] .water-dish { display: block; }
-.water-dish.splash i { animation: splash 0.8s ease; }
-@keyframes splash { 30% { transform: scale(1.12, 0.8); background: #d9f1fb; } }
+.water-dish.splash svg { animation: splash 0.8s ease; transform-origin: 50% 100%; }
+@keyframes splash { 30% { transform: scale(1.06, 0.92); } }
 
 .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
 .particle { position: absolute; top: -10%; animation: fall linear infinite; will-change: transform; }
@@ -948,6 +955,9 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .mini { position: relative; display: block; width: 7.4cqw; height: 7.4cqw; }
 .mini .face { font-size: 4.6cqw; }
 .in-arrow { font-size: 4.4cqw; font-weight: 900; color: #b9ad92; flex-shrink: 0; }
+.mini-table { position: relative; display: block; width: 12cqw; height: 15cqw; }
+.mini-table svg { display: block; width: 100%; height: 100%; }
+.mini-table .mt-food { position: absolute; left: 50%; top: 39%; translate: -50% 0; font-size: 2.8cqw; line-height: 1; }
 .mini-feeder { display: flex; flex-direction: column; align-items: center; width: 10cqw; height: 15cqw; }
 .mini-feeder .mf-cap { width: 82%; height: 22%; border-radius: 50% 50% 16% 16% / 95% 95% 16% 16%; background: linear-gradient(180deg, #8fb98a, #6f9d6a); display: grid; place-items: center; font-size: 2.6cqw; line-height: 1; }
 .mini-feeder .mf-tube { position: relative; width: 60%; flex: 1; background: rgba(255, 255, 255, 0.9); border-left: 1px solid #dfe6d8; border-right: 1px solid #dfe6d8; overflow: hidden; }
@@ -1178,7 +1188,7 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
   box-shadow: 0 2px 0 rgba(61, 74, 58, 0.08), inset 0 0 0 1.5px #efe7d6;
 }
 .store-art { height: 17cqw; display: flex; align-items: center; justify-content: center; color: #d3ccba; }
-.store-art svg { display: block; width: 16cqw; height: 16cqw; }
+.store-art svg { display: block; width: 18cqw; height: 18cqw; }
 .store-name { margin-top: 1.6cqw; font-size: 3.1cqw; font-weight: 800; line-height: 1.2; color: var(--ink); min-height: 2.4em; display: flex; align-items: center; }
 .store-desc { margin-top: 1cqw; font-size: 2.45cqw; line-height: 1.4; font-weight: 600; color: var(--ink-soft); flex: 1; }
 .store-price {
@@ -1186,6 +1196,32 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
   background: #efeadf; color: #a8a090; font-size: 3.2cqw; font-weight: 900;
 }
 .store-price .feather { filter: grayscale(1); opacity: 0.55; }
+/* My Garden preview: your setup in any season */
+.gp-tabs { display: flex; gap: 1.4cqw; margin: 0 0 2cqw; }
+.gp-tab { flex: 1; border: 0; font: inherit; font-size: 2.6cqw; font-weight: 800; padding: 1.2cqw 0; border-radius: 999px; background: #efe8d8; color: var(--ink-soft); cursor: pointer; }
+.gp-tab.on { background: #6ea15f; color: #fff; }
+.gp { position: relative; height: 52cqw; border-radius: 20px; overflow: hidden; margin-bottom: 3cqw; background: linear-gradient(180deg, #f3d9c4 0%, #f7e8d8 55%); box-shadow: inset 0 0 0 1.5px #ece4d2; }
+.gp[data-season="spring"] { background: linear-gradient(180deg, #f5d7cf 0%, #f8eadf 55%); }
+.gp[data-season="summer"] { background: linear-gradient(180deg, #cfe6f5 0%, #eef5e8 55%); }
+.gp[data-season="autumn"] { background: linear-gradient(180deg, #f1d9b8 0%, #f6ead8 55%); }
+.gp[data-season="winter"] { background: linear-gradient(180deg, #d9e2ec 0%, #eef2f5 55%); }
+.gp-lawn { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(180deg, #b9d39a, #9cc27a); z-index: 0; }
+.gp[data-season="autumn"] .gp-lawn { background: linear-gradient(180deg, #c9c08a, #b5ab6e); }
+.gp[data-season="winter"] .gp-lawn { background: linear-gradient(180deg, #f4f6f8, #e2e8ec); }
+.gp-branch { position: absolute; left: -4%; right: -4%; top: 5%; height: 3.4%; background: linear-gradient(180deg, #8a6a4a, #6b4f36); border-radius: 999px; transform: rotate(-1.5deg); z-index: 1; }
+.gp-item { position: absolute; z-index: 2; line-height: 0; }
+.gp-item svg { display: block; width: 100%; height: 100%; }
+.gp-feederA { left: 10%; top: 6%; width: 13%; height: 62%; }
+.gp-feederB { left: 30%; top: 6%; width: 13%; height: 62%; }
+.gp-table { left: 55%; top: 18%; width: 24%; height: 78%; }
+.gp-water { left: 22%; bottom: 4%; width: 22%; height: 14%; z-index: 3; }
+.gp-water.gp-fountain { height: 30%; width: 20%; }
+.gp-water.gp-heatedbath { height: 34%; width: 19%; }
+.gp-planting { left: -1%; bottom: 0; width: 24%; height: 34%; z-index: 4; }
+.gp-ornament { right: 2%; bottom: 3%; width: 12%; height: 34%; z-index: 4; }
+.gp-ornament.gp-heron { height: 46%; }
+.gp-ornament.gp-hedgehog { width: 17%; height: 22%; }
+
 /* My Garden: one row per slot, tap to see what you own for it */
 .kit-list { display: flex; flex-direction: column; gap: 2.4cqw; }
 .kit-row { display: flex; align-items: center; gap: 3cqw; width: 100%; padding: 2.6cqw 3.4cqw; border: 0; border-radius: 18px; background: #fffdf7; text-align: left; font: inherit; cursor: pointer;
@@ -1193,7 +1229,7 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .kit-row.open { box-shadow: 0 2px 0 rgba(61, 74, 58, 0.08), inset 0 0 0 2px #9cc48c; }
 .kit-row.locked { opacity: 0.55; cursor: default; }
 .kit-art { width: 12cqw; height: 12cqw; flex-shrink: 0; display: grid; place-items: center; border-radius: 14px; background: #f3eee2; color: #6f8a5e; }
-.kit-art svg { width: 82%; height: 82%; display: block; }
+.kit-art svg { width: 86%; height: 86%; display: block; }
 .kit-art.small { width: 9cqw; height: 9cqw; border-radius: 10px; }
 .kit-emoji { font-size: 5.6cqw; line-height: 1; }
 .kit-choice .kit-emoji { font-size: 4.4cqw; width: 9cqw; text-align: center; }
@@ -1212,6 +1248,8 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 /* Store card states: locked (greyed), on sale (colour + Buy), owned */
 .store-section small { font-family: inherit; font-size: 2.5cqw; font-weight: 700; color: var(--ink-soft); margin-left: 1cqw; }
 .store-card.on-sale .store-art, .store-card.owned .store-art { color: #6f8a5e; }
+.store-card.locked .store-art svg { filter: grayscale(1) brightness(1.25) contrast(0.55); opacity: 0.55; }
+.store-art svg, .kit-art svg, .store-news .sn-item svg { animation-play-state: paused; }
 .store-card.locked .store-name, .store-card.locked .store-desc { opacity: 0.6; }
 .store-card.owned { background: #f4f8ee; box-shadow: 0 2px 0 rgba(61, 74, 58, 0.08), inset 0 0 0 1.5px #d6e6c6; }
 .store-card.bought { animation: bought-pop 0.7s cubic-bezier(.3,.8,.3,1.4); }
@@ -1246,6 +1284,6 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .journal.full .journal-sheet { border-radius: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud, .bird-body, .particle { animation: none !important; }
+  .cloud, .bird-body, .particle, .k-spray, .k-steam, .k-sway, .k-bee { animation: none !important; }
   .moves-pill.urgent { animation: none; background: #e8623f; color: #fff; }
 }

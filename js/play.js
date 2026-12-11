@@ -349,7 +349,7 @@ function showOverlay(kind) {
   if (news.length > 0) {
     var items = '';
     for (var n = 0; n < news.length && n < 3; n++) {
-      items = items + '<div class="sn-item">' + news[n].svg + news[n].name + '</div>';
+      items = items + '<div class="sn-item">' + itemArt(news[n]) + news[n].name + '</div>';
       state.storeAnnounced[news[n].id] = true;
     }
     var more = news.length > 3 ? '<div class="sn-more">…and ' + (news.length - 3) + ' more</div>' : '';

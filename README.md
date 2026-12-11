@@ -35,7 +35,8 @@ js/regions/us.js      US edition placeholder (UK content with US labels)
 js/engine.js          region choice, game state and saving, the board, the HUD
 js/garden.js          seasons, feeders, birds, the event bird, binoculars
 js/play.js            matching, moves, hints, end screens, level set-up
-js/kit.js             My Garden: what's in each slot, its perks, and how it's drawn
+js/kit-art.js         drawings of every garden item (feeders, water, planting, ornaments)
+js/kit.js             My Garden: what's in each slot, its perks, and placing it in the garden
 js/screens.js         splash, menu, map, store and options
 js/main.js            start-up
 tests/check.py        smoke test (see tests/README.md)
