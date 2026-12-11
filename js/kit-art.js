@@ -237,6 +237,58 @@ var KIT_DRAW = {
     return kSvg(76, 66, bush + leaves + berries + snow + '<ellipse cx="38" cy="63" rx="32" ry="3.5" fill="#7a5a3e"/>');
   },
 
+  /* ---------------- Optics ---------------- */
+  standardbinos: function () {
+    return kSvg(64, 50,
+      '<rect x="6" y="12" width="20" height="30" rx="7" fill="#3a3f3a"/><rect x="38" y="12" width="20" height="30" rx="7" fill="#3a3f3a"/>' +
+      '<rect x="24" y="18" width="16" height="10" rx="3" fill="#2a2e2a"/><circle cx="32" cy="23" r="3" fill="#5a5f5a"/>' +
+      '<ellipse cx="16" cy="40" rx="8" ry="3.4" fill="#5e7a8a"/><ellipse cx="48" cy="40" rx="8" ry="3.4" fill="#5e7a8a"/>' +
+      '<path d="M11 39 Q14 37.4 18 38" stroke="#b8d4e4" stroke-width="1.2" fill="none"/><path d="M43 39 Q46 37.4 50 38" stroke="#b8d4e4" stroke-width="1.2" fill="none"/>' +
+      '<rect x="9" y="8" width="14" height="6" rx="2.5" fill="#2a2e2a"/><rect x="41" y="8" width="14" height="6" rx="2.5" fill="#2a2e2a"/>');
+  },
+  binoculars2: function () {
+    return kSvg(64, 50,
+      '<path d="M24 20 Q32 14 40 20 L40 30 Q32 26 24 30 Z" fill="#2f4a35"/>' +
+      '<rect x="5" y="10" width="21" height="34" rx="8" fill="#3d5e44"/><rect x="38" y="10" width="21" height="34" rx="8" fill="#3d5e44"/>' +
+      '<path d="M8 18 H23 M8 23 H23 M41 18 H56 M41 23 H56" stroke="#2f4a35" stroke-width="1.4"/>' +
+      '<rect x="7" y="6" width="17" height="6" rx="2.5" fill="#1f2a22"/><rect x="40" y="6" width="17" height="6" rx="2.5" fill="#1f2a22"/>' +
+      '<ellipse cx="15.5" cy="42" rx="9" ry="3.6" fill="#4a7a98"/><ellipse cx="48.5" cy="42" rx="9" ry="3.6" fill="#4a7a98"/>' +
+      '<path d="M10 41 Q14 39 19 40" stroke="#cfe6f4" stroke-width="1.3" fill="none"/><path d="M43 41 Q47 39 52 40" stroke="#cfe6f4" stroke-width="1.3" fill="none"/>' +
+      '<circle cx="32" cy="22" r="3.4" fill="#1f2a22"/><circle cx="32" cy="22" r="1.4" fill="#8aa890"/>');
+  },
+  scope: function () {
+    return kSvg(64, 64,
+      kShadow(32, 62, 18) +
+      '<path d="M30 30 L16 61 M32 30 L32 61 M34 30 L48 61" stroke="#3a3f3a" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<rect x="26" y="26" width="12" height="6" rx="2" fill="#2a2e2a"/>' +
+      '<path d="M6 12 L46 8 L48 24 L8 26 Z" fill="#4a6a52"/><path d="M6 12 L46 8 L46.6 13 L6.6 17 Z" fill="#5e8266"/>' +
+      '<rect x="44" y="6" width="10" height="20" rx="2" transform="rotate(-6 49 16)" fill="#2f4a35"/>' +
+      '<path d="M2 13 L8 12 L9 26 L3 27 Z" fill="#2a2e2a"/><ellipse cx="57" cy="14.6" rx="2.4" ry="6" transform="rotate(-6 57 14.6)" fill="#4a7a98"/>' +
+      '<path d="M14 9 L22 3 L26 7" stroke="#2a2e2a" stroke-width="2" fill="none" stroke-linecap="round"/>');
+  },
+
+  /* ---------------- Birder's clothing (Store and My Garden only) ---------------- */
+  cap: function () {
+    return kSvg(64, 50,
+      '<path d="M12 32 Q12 10 34 10 Q54 11 54 32 Z" fill="#3d6a3e"/>' +
+      '<path d="M34 10 Q30 20 30 32 M34 10 Q42 18 44 32" stroke="#2f5532" stroke-width="1.2" fill="none"/>' +
+      '<circle cx="34" cy="10.5" r="2.2" fill="#2f5532"/>' +
+      '<path d="M12 30 Q16 28 30 29 Q20 33 6 40 Q2 42 4 37 Q6 32 12 30 Z" fill="#33593a"/>' +
+      '<path d="M12 32 Q32 35 54 32 V35 Q32 38 12 35 Z" fill="#2a4a2e"/>' +
+      '<path d="M18 22 Q24 16 32 15" stroke="#5f8f5e" stroke-width="1.6" fill="none" stroke-linecap="round"/>');
+  },
+  jacket: function () {
+    return kSvg(64, 66,
+      '<path d="M20 8 L32 13 L44 8 L58 20 L53 34 L49 31 V62 H15 V31 L11 34 L6 20 Z" fill="#5a5a3a"/>' +
+      '<path d="M20 8 L32 13 L44 8 L58 20 L53 34 L49 31 V40 Q32 34 15 40 V31 L11 34 L6 20 Z" fill="#66663f" opacity="0.6"/>' +
+      '<path d="M20 8 L32 18 L44 8 L40 6 L32 12 L24 6 Z" fill="#6b4a2c"/>' +
+      '<path d="M32 18 V62" stroke="#3f3f28" stroke-width="1.4"/>' +
+      '<g fill="#3f3f28"><circle cx="34" cy="26" r="1.3"/><circle cx="34" cy="36" r="1.3"/><circle cx="34" cy="46" r="1.3"/><circle cx="34" cy="56" r="1.3"/></g>' +
+      '<rect x="17" y="44" width="11" height="10" rx="1.5" fill="#4e4e32"/><rect x="36" y="44" width="11" height="10" rx="1.5" fill="#4e4e32"/>' +
+      '<path d="M17 44 H28 V47 H17 Z M36 44 H47 V47 H36 Z" fill="#45452c"/>' +
+      '<path d="M18 24 Q22 20 26 22" stroke="#8a8a5a" stroke-width="1.4" fill="none" stroke-linecap="round"/>');
+  },
+
   /* ---------------- Ornaments ---------------- */
   gnome: function (season) {
     return kSvg(40, 70,

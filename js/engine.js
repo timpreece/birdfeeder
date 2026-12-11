@@ -140,7 +140,7 @@ var state = {
   attracted: [0, 0],         // birds that have landed on each feeder this level (the targets)
   opened: {},                // location id → true once unlocked; stays open (saved)
   owned: {},                 // store item id → true once bought (saved)
-  equipped: { feederA: null, feederB: null, table: null, water: null, planting: null, ornament: null }, // My Garden (saved)
+  equipped: { feederA: null, feederB: null, table: null, water: null, planting: null, ornament: null, optics: null, cap: null, jacket: null }, // My Garden (saved)
   storeSeen: {},             // store item id → true once the player has looked at it in the Store (saved)
   storeAnnounced: {},        // store item id → true once its 'New in the Store' card has been shown (saved)
   slotsSeen: 0,              // most feeder slots the player has had, so a new slot is announced once (saved)

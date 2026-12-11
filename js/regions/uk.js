@@ -564,6 +564,30 @@ var UK_STORE_ITEMS = [
     perk: { moreFeathers: 0.25, food: 'suet' },
     svg: gearSvg('<path d="M32 3 V12" stroke-width="2.2" fill="none"/><rect x="16" y="12" width="32" height="5" rx="1.5" stroke-width="0"/><rect x="17.5" y="17" width="29" height="33" fill="none" stroke-width="2.6"/><path d="M17.5 25 H46.5 M17.5 33.5 H46.5 M17.5 42 H46.5 M24.8 17 V50 M32 17 V50 M39.2 17 V50" stroke-width="1.6" fill="none"/><rect x="16" y="50" width="32" height="5" rx="1.5" stroke-width="0"/>') },
 
+  // ---- Optics (the binocular view when a bird lands) ----
+  { id: 'binoculars2', section: 'optics', slot: 'optics', name: 'Roof-Prism 10×42 Binoculars', price: 1500, unlock: { species: 10 },
+    effect: 'A closer look: birds appear bigger in view',
+    desc: 'Rubber-armoured, waterproof and bright: the binocular view zooms in further on every bird.',
+    perk: { zoom: 2.85, tint: '#17241b' },
+    svg: gearSvg('<rect x="8" y="22" width="18" height="30" rx="6" stroke-width="0"/><rect x="38" y="22" width="18" height="30" rx="6" stroke-width="0"/><rect x="24" y="28" width="16" height="8" rx="3" stroke-width="0"/>') },
+  { id: 'scope', section: 'optics', slot: 'optics', name: 'Spotting Scope', price: 3500, unlock: { species: 20 },
+    effect: 'One large round view; birds appear much bigger',
+    desc: 'A birder\'s scope on a tripod: one big round view that brings every bird right up close.',
+    perk: { zoom: 3.4, view: 'scope', tint: '#121614' },
+    svg: gearSvg('<rect x="10" y="16" width="38" height="12" rx="4" stroke-width="0"/><rect x="44" y="18" width="10" height="8" rx="2" stroke-width="0"/><path d="M28 28 L18 58 M28 28 L28 58 M28 28 L38 58" stroke-width="2.4" fill="none"/>') },
+
+  // ---- Birder's clothing (never shown in the garden; each helps in its own seasons) ----
+  { id: 'cap', section: 'clothing', slot: 'cap', name: 'Green Birder\'s Cap', price: 4000, unlock: { species: 12 },
+    effect: 'Spring and summer: rarer birds come 50% more often, +10% feathers',
+    desc: 'A proper peaked field cap in hedge-green. Keeps the sun out of your eyes, and somehow the rarities seem to like it.',
+    perk: { seasons: ['spring', 'summer'], rare: 0.5, moreFeathers: 0.10 },
+    svg: gearSvg('<path d="M12 34 Q12 14 32 14 Q52 14 52 34 Z" stroke-width="0"/><path d="M8 34 H58 Q60 40 52 40 H14 Q6 40 8 34 Z" stroke-width="0"/><circle cx="32" cy="14" r="2.4" stroke-width="0"/>') },
+  { id: 'jacket', section: 'clothing', slot: 'jacket', name: 'Waxed Field Jacket', price: 6000, unlock: { species: 16 },
+    effect: 'Autumn and winter: rarer birds come 50% more often, +10% feathers',
+    desc: 'Waxed cotton, corduroy collar and pockets big enough for a field guide. Built for long, cold waits in the hide.',
+    perk: { seasons: ['autumn', 'winter'], rare: 0.5, moreFeathers: 0.10 },
+    svg: gearSvg('<path d="M20 8 L32 14 L44 8 L56 20 L52 30 L48 28 V58 H16 V28 L12 30 L8 20 Z" stroke-width="0"/>') },
+
   // ---- Water ----
   { id: 'waterdish', section: 'water', slot: 'water', name: 'Terracotta Water Dish', price: 300, unlock: { species: 5 },
     effect: 'Water all year · +10% feathers from every visitor',

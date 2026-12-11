@@ -47,12 +47,13 @@ var TILE_ART = {
     '<path d="M12 16 Q10 21 12 25" stroke="#f08a72" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
     '<path d="M20 12 Q20 7 22 4" stroke="#6b4a2c" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
     '<path d="M21.5 7 Q27 3 31 6 Q27 10 21.5 7 Z" fill="#5f9a4a"/>'),
-  // Berries: a hanging cluster of dark elderberries.
+  // Berries: a pair of cherries on a forked stalk, with a leaf.
   berry: tSvg(
-    '<path d="M20 4 Q20 10 15 14 M20 8 Q22 12 27 14 M20 10 V16" stroke="#7a3a5a" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
-    '<path d="M20 4 Q12 2 9 7 Q15 9 20 4 Z" fill="#5f9a4a"/>' +
-    '<g fill="#4a2a6a"><circle cx="13" cy="18" r="4.2"/><circle cx="21" cy="19" r="4.2"/><circle cx="28" cy="18" r="4"/><circle cx="16.5" cy="25.5" r="4.2"/><circle cx="24.5" cy="26" r="4.2"/><circle cx="20.5" cy="32" r="4"/></g>' +
-    '<g fill="#9a7ac8"><circle cx="11.6" cy="16.6" r="1.2"/><circle cx="19.6" cy="17.6" r="1.2"/><circle cx="26.6" cy="16.6" r="1.1"/><circle cx="15" cy="24" r="1.2"/><circle cx="23" cy="24.6" r="1.2"/><circle cx="19" cy="30.6" r="1.1"/></g>'),
+    '<path d="M22 5 Q16 12 12 22 M22 5 Q25 14 28 23" stroke="#6b4a2c" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M22 5 Q30 2 34 7 Q28 10 22 5 Z" fill="#5f9a4a"/><path d="M23.5 5.4 Q28 5 32 6.6" stroke="#8cc070" stroke-width="0.7" fill="none"/>' +
+    '<circle cx="12" cy="27" r="7.4" fill="#c4213a"/><path d="M12 27 m-7.4 0 a7.4 7.4 0 0 0 14.8 0 a6 5 0 0 1 -14.8 0" fill="#9a1630" opacity="0.6"/>' +
+    '<circle cx="28" cy="28" r="7.4" fill="#d22a42"/><path d="M28 28 m-7.4 0 a7.4 7.4 0 0 0 14.8 0 a6 5 0 0 1 -14.8 0" fill="#9a1630" opacity="0.6"/>' +
+    '<ellipse cx="9.4" cy="24.4" rx="1.8" ry="2.6" fill="#f6a0ac" transform="rotate(-25 9.4 24.4)"/><ellipse cx="25.4" cy="25.4" rx="1.8" ry="2.6" fill="#f6a0ac" transform="rotate(-25 25.4 25.4)"/>'),
   // Nyjer: a heap of tiny slim black seeds.
   nyjer: tSvg(
     (function () {

@@ -383,6 +383,7 @@ function pickSpecies(where, food, amount) {
     var w = def.weight;
     if (def.foods[0] === food) { w = w * 1.5; }
     if (!state.journal[kind]) { w = w * 1.6; }
+    if (def.weight <= RARE_WEIGHT) { w = w * kitRareBoost(season); }   // dressed for the season: rarities come more often
     options.push({ kind: kind, w: w });
     total = total + w;
   }
@@ -983,7 +984,7 @@ function focusOn(bird, ms) {
   var px = pos.x;
   var py = pos.y - bird.el.offsetHeight * 0.45;
 
-  var s = BINO_ZOOM;
+  var s = kitBinoZoom();   // better optics from My Garden zoom in further
   var tx = W / 2 - s * px;
   var ty = H / 2 - s * py;
 

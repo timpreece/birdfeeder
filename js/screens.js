@@ -152,6 +152,8 @@ byId('gardenBack').addEventListener('click', function () {
 
 var STORE_SECTIONS = [
   { id: 'feeders',   title: 'Feeders' },
+  { id: 'optics',    title: 'Optics', note: 'How close you get when a bird lands.' },
+  { id: 'clothing',  title: 'Birder\'s clothing', note: 'Worn by you, not seen in the garden.' },
   { id: 'water',     title: 'Water' },
   { id: 'planting',  title: 'Planting', note: 'Each one helps in its own season.' },
   { id: 'ornaments', title: 'Ornaments', note: 'Just for looks.' }
@@ -181,7 +183,8 @@ function renderStore(keepScroll) {
       if (owned) {
         var where = null;
       for (var ks = 0; ks < KIT_SLOTS.length; ks++) { if (state.equipped[KIT_SLOTS[ks].key] === item.id) { where = KIT_SLOTS[ks].name; } }
-      foot = '<div class="store-owned">' + (where ? 'In your garden: ' + where : 'In your shed') + '</div>';
+      var worn = item.slot === 'cap' || item.slot === 'jacket';
+      foot = '<div class="store-owned">' + (where ? (worn ? 'You\'re wearing it' : 'In your garden: ' + where) : (worn ? 'In your wardrobe' : 'In your shed')) + '</div>';
       } else if (!onSale) {
         foot = '<div class="store-price"><span class="feather">🪶</span>' + formatNumber(item.price) + '</div>' +
                '<div class="store-need">See ' + (item.unlock.species - speciesSeen()) + ' more species</div>';
