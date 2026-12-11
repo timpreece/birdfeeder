@@ -719,3 +719,62 @@ var GOLDENEAGLE_SVG = birdSvg(
   '<path d="M12.6 21 Q10 21.4 9.8 24.4 L13 24.6 Z" fill="#e8c032"/>' +
   '<path d="M31 49 L30 57 M38 49 L38 57" stroke="#5b3e28" stroke-width="4.6" stroke-linecap="round"/>' +
   '<path d="M27.6 60 L32.4 60 M35.6 60 L40.4 60" stroke="#e8c032" stroke-width="2.2" stroke-linecap="round"/>');
+
+/* ---- Added Dec 2026: a signature raptor for each location ---- */
+
+// Red Kite: rufous body, long forked tail, pale streaky grey head, yellow cere and eye.
+var REDKITE_SVG = birdSvg(
+  '<path d="M48 34 L63.5 29 L58.5 37.5 L63.5 46 L48 41 Z" fill="#c4612f"/>' +
+  '<path d="M52 35 L61 32 M52 40 L61 43" stroke="#a24a20" stroke-width="1"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#b5562a"/>' +
+  '<path d="M18 36 Q20 52 36 53 Q50 52 52 43 Q40 45 30 36 Z" fill="#c8693a"/>' +
+  '<path d="M22 40 L25 42 M26 44 L29 46 M30 40 L33 42 M24 47 L27 49 M33 47 L36 49" stroke="#7a3416" stroke-width="1.2" stroke-linecap="round"/>' +
+  '<path d="M40 28 Q60 30 60 45 Q48 42 38 34 Z" fill="#5a3a26"/><path d="M44 31 Q54 33 57 40" stroke="#c98a5a" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#d7d3cc"/>' +
+  '<path d="M16 18 L20 20 M22 15 L25 18 M27 19 L30 21 M18 27 L22 28 M26 26 L29 28" stroke="#8f8a82" stroke-width="1" stroke-linecap="round"/>' +
+  '<circle cx="18" cy="22.4" r="2.6" fill="#e8c032"/><circle cx="18" cy="22.4" r="1.2" fill="#111111"/>' +
+  '<path d="M12 21.5 Q5.5 22 6.2 27.2 Q8.4 25 12 26.6 Z" fill="#3a3a3a"/><path d="M12.2 21.4 Q10.4 21.8 10.2 24 L12.6 24 Z" fill="#e8c032"/>' +
+  '<path d="M32 53 L30 60 M38 53 L38 60" stroke="#e8c032" stroke-width="2.2" stroke-linecap="round"/>');
+
+// Marsh Harrier (female-type): dark chocolate body, creamy crown and throat, long tail, yellow legs.
+var MARSHHARRIER_SVG = birdSvg(
+  '<path d="M48 34 L70 33 L69 41 L49 42 Z" fill="#4e3424"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#5a3b28"/>' +
+  '<path d="M18 36 Q20 52 36 53 Q50 52 52 43 Q40 45 30 36 Z" fill="#4a3020"/>' +
+  '<path d="M40 28 Q61 30 61 45 Q48 42 38 34 Z" fill="#46301f"/>' +
+  '<path d="M40 30 Q46 29 50 31 Q45 33 41 33 Z" fill="#e8d2a0"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#5a3b28"/>' +
+  '<path d="M11.5 20 Q12 11.5 22 11.5 Q32 12 34 21 Q30 18 26 18.5 Q20 19 11.5 20 Z" fill="#ecd9a8"/>' +
+  '<path d="M12 28 Q16 33 22 32.6 Q19 30.6 17 28 Z" fill="#ecd9a8"/>' +
+  '<circle cx="18" cy="23" r="2.4" fill="#e8c032"/><circle cx="18" cy="23" r="1.1" fill="#111111"/>' +
+  '<path d="M12 22 Q5.5 22.4 6.2 27.4 Q8.4 25.2 12 26.8 Z" fill="#2e2e2e"/><path d="M12.2 22 Q10.4 22.3 10.2 24.4 L12.6 24.4 Z" fill="#e8c032"/>' +
+  '<path d="M32 53 L30 60 M38 53 L38 60" stroke="#e8c032" stroke-width="2.2" stroke-linecap="round"/>');
+
+// Goshawk: slate-grey back, bold white eyebrow, dark cheek, finely barred pale breast, orange-red eye.
+var GOSHAWK_SVG = birdSvg(
+  '<path d="M48 34 L70 34 L69 42 L49 42 Z" fill="#5d6772"/>' +
+  '<path d="M54 34 L54 42 M60 34 L60 42 M66 34 L66 42" stroke="#3f4852" stroke-width="1.4"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#606b77"/>' +
+  '<path d="M18 36 Q20 52 36 53 Q50 52 52 43 Q40 45 30 36 Z" fill="#f2eee6"/>' +
+  '<path d="M20 40 Q24 41 27 40 M20 43.5 Q25 45 30 43.5 M22 47 Q27 48.5 32 47 M27 50.5 Q32 51.6 37 50 M31 41 Q35 42 38 41 M34 44.5 Q38 45.5 42 44 M38 48 Q42 49 46 47.5" stroke="#5a6470" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
+  '<path d="M40 28 Q60 30 60 44 Q48 42 38 34 Z" fill="#4f5964"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#4f5964"/>' +
+  '<path d="M12.5 21 Q20 17.5 31 20.5" stroke="#f4f1ea" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+  '<path d="M15 26 Q20 28.5 27 26.5 Q24 31 18 30.6 Z" fill="#e8e4dc"/>' +
+  '<circle cx="18" cy="23.4" r="2.6" fill="#e8622a"/><circle cx="18" cy="23.4" r="1.2" fill="#111111"/>' +
+  '<path d="M12 22.6 Q5.5 23 6.2 28 Q8.4 25.8 12 27.4 Z" fill="#2e2e2e"/><path d="M12.2 22.6 Q10.4 22.9 10.2 25 L12.6 25 Z" fill="#e8c032"/>' +
+  '<path d="M32 53 L30 60 M38 53 L38 60" stroke="#e8c032" stroke-width="2.4" stroke-linecap="round"/>');
+
+// Peregrine Falcon: slate-blue back, black hood with a bold moustache, white cheek, barred breast, yellow eye-ring.
+var PEREGRINE_SVG = birdSvg(
+  '<path d="M48 34 L68 33 L67 41 L49 42 Z" fill="#4e5f74"/>' +
+  '<path d="M54 33.6 L54 41.6 M60 33.4 L60 41.4" stroke="#36445a" stroke-width="1.3"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#56677c"/>' +
+  '<path d="M18 36 Q20 52 36 53 Q50 52 52 43 Q40 45 30 36 Z" fill="#f4efe4"/>' +
+  '<path d="M24 44 l3 0.6 M30 46 l3 0.6 M26 49 l3 0.6 M34 49.6 l3 0.6 M38 46 l3 0.6 M31 51.6 l3 0.4" stroke="#3a4656" stroke-width="1.3" stroke-linecap="round"/>' +
+  '<path d="M40 28 Q60 30 60 44 Q48 42 38 34 Z" fill="#46566a"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#f4efe4"/>' +
+  '<path d="M10.5 23 Q11 11.5 22 11.5 Q33 12 34 22 Q30 20 27 21 Q24 30 20 33 Q16 30 15.4 25.6 Q13 24 10.5 23 Z" fill="#26303c"/>' +
+  '<circle cx="18" cy="21.8" r="2.9" fill="#e8c032"/><circle cx="18" cy="21.8" r="1.9" fill="#111111"/><circle cx="17.4" cy="21.2" r="0.6" fill="#ffffff"/>' +
+  '<path d="M12 21.4 Q5.5 21.8 6.2 26.8 Q8.4 24.6 12 26.2 Z" fill="#3a4656"/><path d="M12.2 21.4 Q10.4 21.7 10.2 23.8 L12.6 23.8 Z" fill="#e8c032"/>' +
+  '<path d="M32 53 L30 60 M38 53 L38 60" stroke="#e8c032" stroke-width="2.2" stroke-linecap="round"/>');

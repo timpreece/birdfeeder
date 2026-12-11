@@ -691,7 +691,7 @@ function eventBirdFlyover(kind) {
     saveGame();
     floatAtElement(tokenPillEl, '+' + def.reward + ' 🪶', 'gold');
     pulse(tokenPillEl, 'bump', 280);
-    showToast('A Sparrowhawk swept through!', def.svg, 'The birds scattered · it left a cache of +' + def.reward + ' 🪶', true);
+    showToast('A ' + def.name + ' swept through!', def.svg, 'The birds scattered · it left a cache of +' + def.reward + ' 🪶', true);
   }, 900);
 }
 

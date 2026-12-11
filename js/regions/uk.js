@@ -75,14 +75,16 @@ var GLEN_BACKDROP_SVG =
 // unlock: species seen (nothing is spent), and 'after' = the location whose year must be completed first.
 // levels[].feeders: one food per feeder slot in play: 1 (the first level), 2, or 3 (the third is the bird table).
 // scenery: SCENERY_BLOCKS names, back to front. backdropColour: tint of the distant backdrop (null = changes with the season).
-// eventBirds: optional rare fly-overs, [{ id, weight }] (each bird has where: 'event'); higher weight = more often.
+// eventBirds: rare fly-overs, [{ id, weight }] (each bird has where: 'event'); higher weight = more often.
+// Every location has the Sparrowhawk, plus its own rarer signature raptor.
 var UK_LOCATIONS = [
   { id: 'london', name: 'London Terrace', fullName: 'The London Terrace', short: 'London', region: 'Urban South-East England',
     lon: -0.12, lat: 51.5, labelSide: 'left', backdrop: LONDON_SKYLINE_SVG, backdropColour: null,
     scenery: ['fence', 'brick-wall', 'patio', 'wheelie-bin'],
     desc: 'A tidy concrete patio hemmed in by timber fences, brick walls and a nearby bin.',
-    birds: 'Sparrows, doves, starlings and London\'s parakeets',
+    birds: 'Sparrows, starlings, London\'s parakeets and the odd red kite',
     unlock: null,
+    eventBirds: [{ id: 'sparrowhawk', weight: 4 }, { id: 'redkite', weight: 1 }],
     levels: [
       { season: 'spring', subtitle: 'Nesting Season', moves: 30, sunPeak: 22, feeders: ['seed'], targets: [3],
         weights: { seed: 16, worm: 10, peanut: 10, water: 10, apple: 10, berry: 10 } },
@@ -97,8 +99,9 @@ var UK_LOCATIONS = [
     lon: 1.0, lat: 52.68, labelSide: 'left', backdrop: NORFOLK_BACKDROP_SVG, backdropColour: '#c3cdb9',
     scenery: ['oak-canopy', 'lavender-hedge', 'lawn-broad', 'flint-wall'],
     desc: 'Broad lawns lined with lavender hedges, old flint walls and an overhead oak canopy.',
-    birds: 'Dunnocks, greenfinches, chaffinches and doves',
+    birds: 'Dunnocks, greenfinches, chaffinches and marsh harriers',
     unlock: { species: 8, after: 'london' },
+    eventBirds: [{ id: 'sparrowhawk', weight: 4 }, { id: 'marshharrier', weight: 1 }],
     levels: [
       { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 22, feeders: ['seed', 'worm', 'nyjer'], targets: [2, 2, 2],
         weights: { seed: 10, worm: 13.5, nyjer: 10, water: 10, apple: 10, berry: 10 } },
@@ -113,8 +116,9 @@ var UK_LOCATIONS = [
     lon: -3.85, lat: 52.55, labelSide: 'left', backdrop: WALES_BACKDROP_SVG, backdropColour: '#9fb8a3',
     scenery: ['hedge-fern', 'lawn-moss', 'ferns', 'stream', 'mossy-rocks', 'mossy-trunks'],
     desc: 'A damp sessile oak valley thick with hanging ferns, lichens and tumbling rock streams.',
-    birds: 'Nuthatches, woodpeckers, goldcrests and treecreepers',
+    birds: 'Nuthatches, goldcrests, treecreepers and the elusive goshawk',
     unlock: { species: 16, after: 'norfolk' },
+    eventBirds: [{ id: 'sparrowhawk', weight: 4 }, { id: 'goshawk', weight: 1 }],
     levels: [
       { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 24, feeders: ['peanut', 'worm', 'seed'], targets: [2, 2, 2],
         weights: { peanut: 10, worm: 13.5, seed: 10, water: 12, suet: 10, berry: 10 } },
@@ -129,8 +133,9 @@ var UK_LOCATIONS = [
     lon: -2.85, lat: 51.1, labelSide: 'left', backdrop: SOMERSET_BACKDROP_SVG, backdropColour: '#b8c4a6',
     scenery: ['orchard', 'lawn-meadow', 'mown-path', 'tall-grass', 'brambles'],
     desc: 'Rows of mossy cider apple trees, wild brambles and tall grass pathways.',
-    birds: 'Yellowhammers, green woodpeckers, fieldfares and waxwings',
+    birds: 'Yellowhammers, green woodpeckers, waxwings and peregrines',
     unlock: { species: 22, after: 'wales' },
+    eventBirds: [{ id: 'sparrowhawk', weight: 4 }, { id: 'peregrine', weight: 1 }],
     levels: [
       { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 22, feeders: ['seed', 'worm', 'nyjer'], targets: [2, 2, 2],
         weights: { seed: 10, worm: 13.5, nyjer: 10, water: 10, apple: 11, berry: 10 } },
@@ -412,6 +417,24 @@ addBird('goldeneagle', { name: 'Golden Eagle', latin: 'Aquila chrysaetos', svg: 
   facts: ['Its wingspan can reach well over two metres.',
           'Most of the UK\'s golden eagles nest in the Scottish Highlands and islands.'] });
 
+// Added Dec 2026: a signature raptor for each location (the Sparrowhawk visits them all).
+addBird('redkite', { name: 'Red Kite', latin: 'Milvus milvus', svg: REDKITE_SVG, size: 1.5, scatters: true,
+  where: 'event', foods: [], seasons: ALL_SEASONS, appetite: 0, biteMs: 0, reward: 350, weight: 0,
+  facts: ['Once reduced to a handful of pairs in mid-Wales, it has made a remarkable comeback since reintroductions began in 1989.',
+          'Mostly a scavenger: it soars on long, angled wings and steers with its deeply forked tail.'] });
+addBird('marshharrier', { name: 'Marsh Harrier', latin: 'Circus aeruginosus', svg: MARSHHARRIER_SVG, size: 1.45, scatters: true,
+  where: 'event', foods: [], seasons: ALL_SEASONS, appetite: 0, biteMs: 0, reward: 350, weight: 0,
+  facts: ['Britain was down to a single nesting pair in 1971; East Anglia\'s reedbeds are now its stronghold.',
+          'Hunts by quartering low over reeds and marshes, wings held in a shallow V.'] });
+addBird('goshawk', { name: 'Goshawk', latin: 'Accipiter gentilis', svg: GOSHAWK_SVG, size: 1.45, scatters: true,
+  where: 'event', foods: [], seasons: ALL_SEASONS, appetite: 0, biteMs: 0, reward: 350, weight: 0,
+  facts: ['A powerful forest hawk, much bigger than the similar-looking sparrowhawk.',
+          'Very secretive: its rolling display flights above the canopy in late winter are often the best chance to see one.'] });
+addBird('peregrine', { name: 'Peregrine Falcon', latin: 'Falco peregrinus', svg: PEREGRINE_SVG, size: 1.35, scatters: true,
+  where: 'event', foods: [], seasons: ALL_SEASONS, appetite: 0, biteMs: 0, reward: 350, weight: 0,
+  facts: ['In a hunting dive, or stoop, it can top 300 km/h, faster than any other animal.',
+          'As well as sea cliffs and gorges, it now nests on cathedrals and tall city buildings.'] });
+
 // Where each species can turn up.
 var UK_BIRD_LOCATIONS = {
   housesparrow: ['london', 'norfolk', 'somerset'],
@@ -443,7 +466,7 @@ var UK_BIRD_LOCATIONS = {
   fieldfare: ['somerset', 'glen'],
   mistlethrush: ['somerset', 'glen'],
   piedwagtail: ['london', 'norfolk', 'glen'],
-  sparrowhawk: ['glen'],
+  sparrowhawk: ['london', 'norfolk', 'wales', 'somerset', 'glen'],
   brambling: ['glen'],
   waxwing: ['somerset', 'glen'],
   marshtit: ['wales'],
@@ -456,7 +479,11 @@ var UK_BIRD_LOCATIONS = {
   crestedtit: ['glen'],
   crossbill: ['glen'],
   redpoll: ['glen'],
-  goldeneagle: ['glen']
+  goldeneagle: ['glen'],
+  redkite: ['london'],
+  marshharrier: ['norfolk'],
+  goshawk: ['wales'],
+  peregrine: ['somerset']
 };
 
 // Journal order follows the design doc's 35-bird table, then the eight added later.
@@ -465,7 +492,8 @@ var UK_BIRD_ORDER = ['housesparrow', 'bluetit', 'starling', 'woodpigeon', 'black
                   'jay', 'songthrush', 'nuthatch', 'wren', 'goldcrest', 'bullfinch', 'siskin', 'treecreeper', 'blackcap',
                   'redwing', 'fieldfare', 'mistlethrush', 'piedwagtail', 'sparrowhawk', 'brambling', 'waxwing', 'marshtit',
                   'treesparrow', 'parakeet',
-                  'yellowhammer', 'greenwoodpecker', 'reedbunting', 'flycatcher', 'crestedtit', 'crossbill', 'redpoll', 'goldeneagle'];
+                  'yellowhammer', 'greenwoodpecker', 'reedbunting', 'flycatcher', 'crestedtit', 'crossbill', 'redpoll', 'goldeneagle',
+                  'redkite', 'marshharrier', 'goshawk', 'peregrine'];
 
 // Simplified coastlines as [longitude, latitude] points, clockwise.
 var UK_COAST_GB = [
