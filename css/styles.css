@@ -270,6 +270,9 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
   transition: transform 0.25s ease;
 }
 .feeder.fed .feeder-tube { transform: scale(1.05); }
+.target-chip.off { display: none; }
+#status.three .target-label { display: none; }
+#status.three .target-chip { padding-left: 1.6cqw; padding-right: 1.6cqw; }
 .feeder.spill { animation: feeder-shake 0.5s ease-in-out; }
 @keyframes feeder-shake { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-3deg); } 70% { transform: rotate(2deg); } }
 .meter-track { position: absolute; left: 16%; right: 16%; top: 5%; bottom: 5%; border-radius: 999px; background: rgba(214, 228, 206, 0.7); overflow: hidden; }
@@ -302,12 +305,53 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 }
 .feeder-count.full { color: #c46a4f; }
 
-/* Ground table on the lawn */
 /* Spilled food lies in little piles on the lawn, one under each feeder */
 .spill-pile { position: absolute; bottom: 10%; width: 15%; height: 9%; margin-left: -7.5%; z-index: 2; } /* margin (not transform) keeps the binocular aim exact */
 .pile-a { left: 32%; }
 .pile-b { left: 61%; }
+.pile-c { left: 71%; }
 .pile-fruit { left: 86%; }
+
+/* Feeder slots: 1 (first level), 2, or 3 with the bird table. The scene carries data-feeders. */
+.bird-table, .pile-c { display: none; }
+.scene[data-feeders="1"] .hanger-worm, .scene[data-feeders="1"] .pile-b { display: none; }
+.scene[data-feeders="1"] .hanger-seed { left: 40.5%; }
+.scene[data-feeders="1"] .pile-a { left: 50%; }
+.scene[data-feeders="3"] .bird-table, .scene[data-feeders="3"] .pile-c { display: block; }
+.scene[data-feeders="3"] .hanger-seed { left: 9%; }
+.scene[data-feeders="3"] .hanger-worm { left: 34%; }
+.scene[data-feeders="3"] .pile-a { left: 18.5%; }
+.scene[data-feeders="3"] .pile-b { left: 43.5%; }
+.scene[data-feeders="3"] .pile-fruit { left: 89%; }
+
+/* Bird table: gabled roof on two legs, a tray that fills with food, one post into the lawn */
+.bird-table { position: absolute; left: 61%; width: 20%; top: 21%; bottom: 11%; z-index: 3; }
+.bt-wrap { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.bt-wrap.landed { animation: table-bump 0.5s ease-out; }
+@keyframes table-bump { 30% { transform: scale(1.02, 0.98); } }
+.bt-roof {
+  position: absolute; left: -9%; right: -9%; top: 0; height: 19%; z-index: 2;
+  background: linear-gradient(180deg, #9a6a44, #7a5134); clip-path: polygon(50% 0, 100% 80%, 100% 100%, 0 100%, 0 80%);
+}
+.bt-roof .cap-badge { position: absolute; left: 50%; bottom: 10%; width: 4.2cqw; height: 4.2cqw; margin-left: -2.1cqw; }
+.bt-roof .cap-badge .face {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  border-radius: 30%; font-size: 3cqw; line-height: 1;
+  box-shadow: inset 0 -0.3cqw 0 rgba(61, 74, 58, 0.07);
+}
+.bt-leg { position: absolute; top: 17%; height: 16%; width: 4.5%; background: #7a5134; border-radius: 2px; z-index: 1; }
+.bt-leg-l { left: 9%; }
+.bt-leg-r { right: 9%; }
+.bt-feeder { position: absolute; left: -5%; right: -5%; top: 27%; height: 12%; display: block; z-index: 2; }
+.bt-tray { position: absolute; left: 9%; right: 9%; top: 0; bottom: 30%; transition: transform 0.25s ease; transform-origin: 50% 100%; }
+.bt-food { position: absolute; inset: 0; overflow: hidden; border-radius: 45% 45% 0 0 / 90% 90% 0 0; }
+.bt-food .meter-fill { border-radius: 45% 45% 0 0 / 90% 90% 0 0; }
+.bt-tray .land-spot { left: 50%; bottom: 0; }
+.bt-board { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; border-radius: 0.5cqw; background: linear-gradient(180deg, #b07d56, #7f5536); box-shadow: 0 0.35cqw 0 rgba(0, 0, 0, 0.12); }
+.bt-board::before { content: ''; position: absolute; left: 0; right: 0; top: -45%; height: 45%; border-left: 0.6cqw solid #8a5d3c; border-right: 0.6cqw solid #8a5d3c; }
+.bt-feeder.fed .bt-tray { transform: scale(1.06); }
+.bt-feeder .feeder-count { position: absolute; left: 50%; top: 118%; margin: 0; translate: -50% 0; }
+.bt-post { position: absolute; left: 50%; width: 6%; margin-left: -3%; top: 37%; bottom: 0; background: linear-gradient(90deg, #7a5134, #956645); border-radius: 2px; z-index: 1; }
 .pile-dots { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 100%; }
 .spill-pile.spill .pile-dots { animation: pile-bump 0.45s ease; }
 @keyframes pile-bump { 40% { transform: scale(1.12, 0.9); } }
@@ -863,6 +907,8 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .in-season { display: inline-flex; align-items: center; gap: 1.6cqw; padding: 1cqw 3cqw; border-radius: 999px; background: #eef4e6; font-size: 3cqw; font-weight: 800; color: var(--moss-deep); }
 .in-season b { font-size: 4cqw; }
 .in-place { margin-top: 1.4cqw; font-size: 2.7cqw; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.in-new { display: inline-block; margin-top: 2.2cqw; padding: 0.8cqw 3cqw; border-radius: 999px; background: #fff1c9; color: #8a5a14; font-size: 3cqw; font-weight: 800; animation: pop-in 0.5s cubic-bezier(.3,.8,.3,1.4) both 0.3s; }
+@keyframes pop-in { from { transform: scale(0.6); opacity: 0; } }
 .in-title { margin-top: 2.6cqw; font-family: Georgia, "Times New Roman", serif; font-size: 5.9cqw; text-wrap: balance; font-weight: 700; color: var(--ink); line-height: 1.15; }
 .in-rows { margin-top: 4cqw; display: flex; flex-direction: column; gap: 3cqw; }
 .in-row { display: flex; align-items: center; justify-content: space-between; gap: 1.6cqw; padding: 3cqw 3.4cqw; border-radius: 22px; background: #f6f2e8; box-shadow: inset 0 0 0 1.5px #ece4d2; }

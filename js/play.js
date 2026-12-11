@@ -95,7 +95,8 @@ async function attemptSwap(a, b) {
 
 function targetsMet() {
   var targets = currentLevel().targets;
-  return state.attracted[0] >= targets[0] && state.attracted[1] >= targets[1];
+  for (var i = 0; i < targets.length; i++) { if (state.attracted[i] < targets[i]) { return false; } }
+  return true;
 }
 
 // A bird can land while tiles are still falling; wait for the board to settle before ending.
@@ -327,15 +328,16 @@ function showOverlay(kind) {
       ? function () { hideOverlay(); abandonGarden(); showScreen('map'); }
       : function () { startLevel(); };
   } else {
-    var a = foodInfo(lv.feeders[0]);
-    var b = foodInfo(lv.feeders[1]);
+    var feederStats = '';
+    for (var f = 0; f < lv.feeders.length; f++) {
+      feederStats = feederStats + '<div class="stat"><div class="k">' + foodInfo(lv.feeders[f]).emoji + ' ' + feederWord(f) + '</div><div class="v">🐦 ' + Math.min(state.attracted[f], lv.targets[f]) + '/' + lv.targets[f] + '</div></div>';
+    }
     html =
       '<div class="overlay-emoji">🌧️</div>' +
       '<div class="overlay-title">Game Over</div>' +
       '<div class="overlay-text">' + REGION.gameOverText + '</div>' +
       '<div class="overlay-stats">' +
-        '<div class="stat"><div class="k">' + a.emoji + ' feeder</div><div class="v">🐦 ' + Math.min(state.attracted[0], lv.targets[0]) + '/' + lv.targets[0] + '</div></div>' +
-        '<div class="stat"><div class="k">' + b.emoji + ' feeder</div><div class="v">🐦 ' + Math.min(state.attracted[1], lv.targets[1]) + '/' + lv.targets[1] + '</div></div>' +
+        feederStats +
         '<div class="stat wide"><div class="k">Feathers kept</div><div class="v" id="overlayTokens">🪶 ' + state.tokens + '</div></div>' +
       '</div>' +
       '<button class="overlay-btn warm" id="overlayBtn">Restart ' + seasonName + ' ↺</button>';
@@ -367,15 +369,15 @@ async function startLevel() {
   state.moves = lv.moves;
   state.hawkThisLevel = false;
   state.scaredUntil = 0;
-  state.attracted = [0, 0];
+  state.attracted = lv.feeders.map(function () { return 0; });
   state.visits = {};
   state.birds = [];
   state.selected = null;
   state.ended = false;
   state.busy = true;
 
-  for (var k = 0; k < SPOT_ORDER.length; k++) {
-    var spot = spotEls[SPOT_ORDER[k]];
+  for (var k = 0; k < ALL_SPOTS.length; k++) {
+    var spot = spotEls[ALL_SPOTS[k]];
     while (spot.firstChild) { spot.removeChild(spot.firstChild); }
   }
   while (tilesLayer.firstChild) { tilesLayer.removeChild(tilesLayer.firstChild); }

@@ -64,7 +64,7 @@ function introRow(lv, i) {
   return '<div class="in-row">' +
     '<div class="in-step"><span class="in-tiles">' + tiles + '</span><small>Match<br>' + info.name + '</small></div>' +
     '<span class="in-arrow">→</span>' +
-    '<div class="in-step"><span class="mini-feeder"><span class="mf-cap">' + info.emoji + '</span><span class="mf-tube"><i class="fill-' + food + '"></i></span><span class="mf-base"></span></span><small>Fill the feeder</small></div>' +
+    '<div class="in-step"><span class="mini-feeder"><span class="mf-cap">' + info.emoji + '</span><span class="mf-tube"><i class="fill-' + food + '"></i></span><span class="mf-base"></span></span><small>Fill the ' + feederWord(i) + '</small></div>' +
     '<span class="in-arrow">→</span>' +
     '<div class="in-step"><span class="in-birds">' + birds + '<span class="in-count">×' + lv.targets[i] + '</span></span><small>Attract birds</small></div>' +
   '</div>';
@@ -73,12 +73,27 @@ function introRow(lv, i) {
 // midLevel: reopened from the Visitors chips during play, so the button just closes it.
 function showIntro(lv, midLevel) {
   var loc = currentLocation();
-  var sameTarget = lv.targets[0] === lv.targets[1];
+  var n = lv.feeders.length;
+  var sameTarget = lv.targets.every(function (t) { return t === lv.targets[0]; });
+  var title = n === 1 ? 'Bring ' + lv.targets[0] + ' birds to the feeder'
+    : sameTarget ? 'Bring ' + lv.targets[0] + ' birds to each feeder'
+    : 'Bring birds to every feeder';
+  var rows = '';
+  for (var r = 0; r < n; r++) { rows = rows + introRow(lv, r); }
+  var newSlot = '';
+  if (!midLevel && n > state.slotsSeen) {
+    if (state.slotsSeen > 0) {
+      newSlot = '<div class="in-new">' + (n === 2 ? '✨ New: a second feeder!' : '✨ New: the bird table! Ground birds feed here too') + '</div>';
+    }
+    state.slotsSeen = n;
+    saveGame();
+  }
   introCardEl.innerHTML =
     '<div class="in-season"><b>' + SEASON_ICONS[lv.season] + '</b>' + SEASON_NAMES[lv.season] + ' · ' + lv.subtitle + '</div>' +
     '<div class="in-place">Year ' + loc.year + ' · ' + loc.name + '</div>' +
-    '<div class="in-title" id="introTitle">' + (sameTarget ? 'Bring ' + lv.targets[0] + ' birds to each feeder' : 'Bring birds to both feeders') + '</div>' +
-    '<div class="in-rows">' + introRow(lv, 0) + introRow(lv, 1) + '</div>' +
+    newSlot +
+    '<div class="in-title" id="introTitle">' + title + '</div>' +
+    '<div class="in-rows">' + rows + '</div>' +
     '<div class="in-foot"><span class="in-moves">⏱ ' + (midLevel ? state.moves + ' moves left' : lv.moves + ' moves') + '</span></div>' +
     '<p class="in-tip">Keep matching a full feeder and the extra spills onto the ground, where ground-feeding birds come to eat.</p>' +
     '<button class="in-btn" type="button" id="introGo">' + (midLevel ? 'Back to it ▶' : 'Let\'s go ▶') + '</button>'; // built from constants in this file
@@ -115,29 +130,38 @@ function showSeasonBanner(lv) {
 }
 
 function setupFeeders(lv) {
-  for (var i = 0; i < 2; i++) {
+  var n = lv.feeders.length;
+  setActiveFeeders(n);
+  sceneEl.setAttribute('data-feeders', String(n));
+  state.feeders = [];
+  for (var c = 0; c < chipEls.length; c++) { chipEls[c].classList.toggle('off', c >= n); }
+  byId('status').classList.toggle('three', n === 3);
+  for (var i = 0; i < n; i++) {
     var food = lv.feeders[i];
     var info = foodInfo(food);
-    state.feeders[i].food = food;
-    state.feeders[i].amount = 0;
+    state.feeders.push({ food: food, amount: 0 });
     // Same look as the board tile: the tile's colour class plus its face.
     capEls[i].className = 'cap-badge t' + TYPE_INDEX[food];
     capEls[i].innerHTML = '<span class="face">' + info.emoji + '</span>';
     fillEls[i].className = 'meter-fill fill-' + food;
     chipFoodEls[i].textContent = info.emoji;
     goalEls[i].textContent = '×' + lv.targets[i];
-    chipEls[i].setAttribute('aria-label', 'Birds attracted to the ' + info.name + ' feeder');
+    chipEls[i].setAttribute('aria-label', 'Birds attracted to the ' + info.name + ' ' + feederWord(i));
   }
-  state.piles.pileA.food = lv.feeders[0];
-  state.piles.pileB.food = lv.feeders[1];
-  state.piles.pileA.amount = 0;
-  state.piles.pileB.amount = 0;
+  for (var p = 0; p < ALL_PILE_SPOTS.length; p++) {
+    state.piles[ALL_PILE_SPOTS[p]].food = p < n ? lv.feeders[p] : 'seed';
+    state.piles[ALL_PILE_SPOTS[p]].amount = 0;
+  }
   state.piles.pileFruit.amount = 0;
-  for (var p = 0; p < PILE_SPOTS.length; p++) {
-    var dots = pileDotsEls[PILE_SPOTS[p]];
+  var allPiles = ALL_PILE_SPOTS.concat(['pileFruit']);
+  for (var d = 0; d < allPiles.length; d++) {
+    var dots = pileDotsEls[allPiles[d]];
     while (dots.firstChild) { dots.removeChild(dots.firstChild); }
   }
 }
+
+// The third slot is the bird table; the others are hanging feeders.
+function feederWord(i) { return i === 2 ? 'bird table' : 'feeder'; }
 
 function setupSpawnWeights(lv) {
   state.spawnWeights = [];
@@ -158,19 +182,19 @@ function setupSpawnWeights(lv) {
 function launchFoodFlights(matches) {
   if (!FOOD_FLIGHT || bino.active) { return false; }   // skip while the binoculars are watching a bird
   var phoneRect = phoneEl.getBoundingClientRect();
-  var planned = [state.feeders[0].amount, state.feeders[1].amount];
+  var planned = state.feeders.map(function (f) { return f.amount; });
   var launched = 0;
   for (var m = 0; m < matches.length; m++) {
     var t = typeAt(matches[m].r, matches[m].c);
     if (t < 0) { continue; }
-    for (var i = 0; i < 2; i++) {
+    for (var i = 0; i < state.feeders.length; i++) {
       if (TYPES[t].key !== state.feeders[i].food || launched >= 12) { continue; }
       var tileEl = elementAt(matches[m]);
       if (tileEl === null) { continue; }
       var tr = tileEl.getBoundingClientRect();
       var intoFeeder = planned[i] < FEEDER_CAP;
       planned[i] = planned[i] + 1;
-      var target = intoFeeder ? feederEls[i].querySelector('.feeder-tube') : pileEls[PILE_SPOTS[i]];
+      var target = intoFeeder ? feederEls[i].querySelector('.feed-target') : pileEls[PILE_SPOTS[i]];
       var gr = target.getBoundingClientRect();
       flyFood(TYPES[t].emoji,
         { x: tr.left + tr.width / 2 - phoneRect.left, y: tr.top + tr.height / 2 - phoneRect.top },
@@ -215,7 +239,7 @@ function flyFood(emoji, a, b, delay, width, landOn) {
 var foodArrivalDelay = 0;
 
 function applyFood(counts) {
-  for (var i = 0; i < 2; i++) {
+  for (var i = 0; i < state.feeders.length; i++) {
     var feeder = state.feeders[i];
     var matched = counts[TYPE_INDEX[feeder.food]];
     if (matched === 0) { continue; }
@@ -306,8 +330,8 @@ function updateSun(instant) {
 /* =========================================================
    BIRD ATTRACTION MATRIX
    ========================================================= */
-function isFeederSpot(spot) { return spot === 'feederA' || spot === 'feederB'; }
-function feederIndexOf(spot) { return spot === 'feederA' ? 0 : 1; }
+function isFeederSpot(spot) { return FEEDER_SPOTS.indexOf(spot) !== -1; }
+function feederIndexOf(spot) { return FEEDER_SPOTS.indexOf(spot); }
 
 function foodAt(spot) {
   return isFeederSpot(spot) ? state.feeders[feederIndexOf(spot)].food : state.piles[spot].food;
@@ -333,18 +357,20 @@ function spotTaken(spot) {
 
 // Chooses which species answers a feeder or pile, weighted by how much it likes that food.
 // Species missing from the journal get a small nudge so new players see variety.
+// where: 'feeder', 'ground', or a list of both (the bird table takes feeder and ground birds).
 function pickSpecies(where, food, amount) {
+  var wheres = typeof where === 'string' ? [where] : where;
   var season = currentLevel().season;
   var options = [];
   var total = 0;
   for (var i = 0; i < BIRD_ORDER.length; i++) {
     var kind = BIRD_ORDER[i];
     var def = BIRDS[kind];
-    if (def.where !== where) { continue; }
+    if (wheres.indexOf(def.where) === -1) { continue; }
     if (!def.locations || def.locations.indexOf(state.locationId) === -1) { continue; }
     if (def.foods.indexOf(food) === -1) { continue; }
     if (def.seasons.indexOf(season) === -1) { continue; }
-    if (where === 'ground' && amount < def.appetite) { continue; }
+    if (def.where === 'ground' && amount < def.appetite) { continue; }
     var w = def.weight;
     if (def.foods[0] === food) { w = w * 1.5; }
     if (!state.journal[kind]) { w = w * 1.6; }
@@ -390,7 +416,7 @@ function checkBirds() {
     var spot = FEEDER_SPOTS[i];
     var feeder = state.feeders[i];
     if (feeder.amount >= FEEDER_ARRIVAL_LEVEL && !spotTaken(spot)) {
-      var kind = pickSpecies('feeder', feeder.food, feeder.amount);
+      var kind = pickSpecies(spot === 'feederC' ? ['feeder', 'ground'] : 'feeder', feeder.food, feeder.amount);
       if (kind !== null) { spawnBird(kind, spot); }
     }
   }
@@ -406,6 +432,7 @@ function checkBirds() {
 
 function arrivalMessage(def, spot) {
   var food = foodInfo(foodAt(spot)).short;
+  if (spot === 'feederC') { return 'A ' + def.name + ' is on the bird table!'; }
   if (isFeederSpot(spot)) { return 'A ' + def.name + ' is at the ' + food + '!'; }
   if (spot === 'pileFruit') { return 'A ' + def.name + ' is pecking at the ' + food + '!'; }
   return 'A ' + def.name + ' is pecking at the spilled ' + food + '!';

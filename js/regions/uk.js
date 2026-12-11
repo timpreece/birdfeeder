@@ -72,7 +72,8 @@ var GLEN_BACKDROP_SVG =
   '</g></svg>';
 
 // The five locations (design doc §6). Each spends one year (four seasons, one level each) in its garden.
-// unlock: thresholds only; nothing is spent. 'after' = the location whose year must be completed first.
+// unlock: species seen (nothing is spent), and 'after' = the location whose year must be completed first.
+// levels[].feeders: one food per feeder slot in play: 1 (the first level), 2, or 3 (the third is the bird table).
 // scenery: SCENERY_BLOCKS names, back to front. backdropColour: tint of the distant backdrop (null = changes with the season).
 // eventBirds: optional rare fly-overs, [{ id, weight }] (each bird has where: 'event'); higher weight = more often.
 var UK_LOCATIONS = [
@@ -83,8 +84,8 @@ var UK_LOCATIONS = [
     birds: 'Sparrows, doves, starlings and London\'s parakeets',
     unlock: null,
     levels: [
-      { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 22, feeders: ['seed', 'worm'], targets: [2, 2],
-        weights: { seed: 10, worm: 13.5, peanut: 10, water: 10, apple: 10, berry: 10 } },
+      { season: 'spring', subtitle: 'Nesting Season', moves: 30, sunPeak: 22, feeders: ['seed'], targets: [3],
+        weights: { seed: 16, worm: 10, peanut: 10, water: 10, apple: 10, berry: 10 } },
       { season: 'summer', subtitle: 'Hydration Phase', moves: 28, sunPeak: 16, feeders: ['nyjer', 'peanut'], targets: [2, 2],
         weights: { nyjer: 10, peanut: 10, seed: 10, worm: 10, water: 14, berry: 10 } },
       { season: 'autumn', subtitle: 'The Harvest', moves: 28, sunPeak: 26, feeders: ['peanut', 'worm'], targets: [2, 2],
@@ -97,15 +98,15 @@ var UK_LOCATIONS = [
     scenery: ['oak-canopy', 'lavender-hedge', 'lawn-broad', 'flint-wall'],
     desc: 'Broad lawns lined with lavender hedges, old flint walls and an overhead oak canopy.',
     birds: 'Dunnocks, greenfinches, chaffinches and doves',
-    unlock: { tokens: 500, discoveries: 8, after: 'london' },
+    unlock: { species: 8, after: 'london' },
     levels: [
-      { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 22, feeders: ['seed', 'worm'], targets: [2, 2],
+      { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 22, feeders: ['seed', 'worm', 'nyjer'], targets: [2, 2, 2],
         weights: { seed: 10, worm: 13.5, nyjer: 10, water: 10, apple: 10, berry: 10 } },
-      { season: 'summer', subtitle: 'Hydration Phase', moves: 28, sunPeak: 16, feeders: ['nyjer', 'seed'], targets: [2, 2],
+      { season: 'summer', subtitle: 'Hydration Phase', moves: 28, sunPeak: 16, feeders: ['nyjer', 'seed', 'worm'], targets: [2, 2, 2],
         weights: { nyjer: 10, seed: 10, worm: 10, peanut: 10, water: 14, berry: 10 } },
-      { season: 'autumn', subtitle: 'The Harvest', moves: 28, sunPeak: 26, feeders: ['peanut', 'seed'], targets: [2, 2],
+      { season: 'autumn', subtitle: 'The Harvest', moves: 28, sunPeak: 26, feeders: ['peanut', 'seed', 'worm'], targets: [2, 2, 2],
         weights: { peanut: 10, seed: 10, worm: 10, water: 10, apple: 13.5, berry: 13.5 } },
-      { season: 'winter', subtitle: 'The Deep Frost', moves: 24, sunPeak: 36, feeders: ['suet', 'nyjer'], targets: [2, 2],
+      { season: 'winter', subtitle: 'The Deep Frost', moves: 24, sunPeak: 36, feeders: ['suet', 'nyjer', 'seed'], targets: [2, 2, 2],
         weights: { suet: 15, nyjer: 10, seed: 10, water: 10, apple: 10, berry: 10 } }
     ] },
   { id: 'wales', name: 'Celtic Rainforest', fullName: 'The Celtic Rainforest', short: 'Celtic Rainforest', region: 'Oceanic Western Wales',
@@ -113,15 +114,15 @@ var UK_LOCATIONS = [
     scenery: ['hedge-fern', 'lawn-moss', 'ferns', 'stream', 'mossy-rocks', 'mossy-trunks'],
     desc: 'A damp sessile oak valley thick with hanging ferns, lichens and tumbling rock streams.',
     birds: 'Nuthatches, woodpeckers, goldcrests and treecreepers',
-    unlock: { tokens: 2500, after: 'norfolk' },
+    unlock: { species: 16, after: 'norfolk' },
     levels: [
-      { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 24, feeders: ['peanut', 'worm'], targets: [2, 2],
+      { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 24, feeders: ['peanut', 'worm', 'seed'], targets: [2, 2, 2],
         weights: { peanut: 10, worm: 13.5, seed: 10, water: 12, suet: 10, berry: 10 } },
-      { season: 'summer', subtitle: 'Hydration Phase', moves: 28, sunPeak: 18, feeders: ['seed', 'peanut'], targets: [2, 2],
+      { season: 'summer', subtitle: 'Hydration Phase', moves: 28, sunPeak: 18, feeders: ['seed', 'peanut', 'worm'], targets: [2, 2, 2],
         weights: { seed: 10, peanut: 10, worm: 10, water: 15, suet: 10, berry: 10 } },
-      { season: 'autumn', subtitle: 'The Harvest', moves: 28, sunPeak: 28, feeders: ['suet', 'peanut'], targets: [2, 2],
+      { season: 'autumn', subtitle: 'The Harvest', moves: 28, sunPeak: 28, feeders: ['suet', 'peanut', 'seed'], targets: [2, 2, 2],
         weights: { suet: 10, peanut: 10, seed: 10, water: 11, apple: 13.5, berry: 13.5 } },
-      { season: 'winter', subtitle: 'The Deep Frost', moves: 24, sunPeak: 38, feeders: ['suet', 'nyjer'], targets: [2, 2],
+      { season: 'winter', subtitle: 'The Deep Frost', moves: 24, sunPeak: 38, feeders: ['suet', 'nyjer', 'worm'], targets: [2, 2, 2],
         weights: { suet: 15, nyjer: 10, peanut: 10, water: 10, apple: 10, worm: 10 } }
     ] },
   { id: 'somerset', name: 'Somerset Orchard', fullName: 'The Somerset Orchard', short: 'Somerset', region: 'Agricultural West Country',
@@ -129,15 +130,15 @@ var UK_LOCATIONS = [
     scenery: ['orchard', 'lawn-meadow', 'mown-path', 'tall-grass', 'brambles'],
     desc: 'Rows of mossy cider apple trees, wild brambles and tall grass pathways.',
     birds: 'Yellowhammers, green woodpeckers, fieldfares and waxwings',
-    unlock: { tokens: 7500, discoveries: 20, after: 'wales' },
+    unlock: { species: 22, after: 'wales' },
     levels: [
-      { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 22, feeders: ['seed', 'worm'], targets: [2, 2],
+      { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 22, feeders: ['seed', 'worm', 'nyjer'], targets: [2, 2, 2],
         weights: { seed: 10, worm: 13.5, nyjer: 10, water: 10, apple: 11, berry: 10 } },
-      { season: 'summer', subtitle: 'Hydration Phase', moves: 28, sunPeak: 16, feeders: ['nyjer', 'peanut'], targets: [2, 2],
+      { season: 'summer', subtitle: 'Hydration Phase', moves: 28, sunPeak: 16, feeders: ['nyjer', 'peanut', 'seed'], targets: [2, 2, 2],
         weights: { nyjer: 10, peanut: 10, seed: 10, water: 14, apple: 11, berry: 10 } },
-      { season: 'autumn', subtitle: 'The Harvest', moves: 28, sunPeak: 26, feeders: ['suet', 'seed'], targets: [2, 2],
+      { season: 'autumn', subtitle: 'The Harvest', moves: 28, sunPeak: 26, feeders: ['suet', 'seed', 'worm'], targets: [2, 2, 2],
         weights: { suet: 10, seed: 10, worm: 10, water: 10, apple: 16, berry: 13.5 } },
-      { season: 'winter', subtitle: 'The Deep Frost', moves: 24, sunPeak: 36, feeders: ['suet', 'peanut'], targets: [2, 2],
+      { season: 'winter', subtitle: 'The Deep Frost', moves: 24, sunPeak: 36, feeders: ['suet', 'peanut', 'seed'], targets: [2, 2, 2],
         weights: { suet: 15, peanut: 10, seed: 10, water: 10, apple: 14, berry: 10 } }
     ] },
   { id: 'glen', name: 'Scottish Glen', fullName: 'The Scottish Glen', short: 'Scottish Glen', region: 'Montane Highlands',
@@ -145,16 +146,16 @@ var UK_LOCATIONS = [
     scenery: ['hedge-heather', 'lawn-moor', 'hide', 'granite'],
     desc: 'Sweeping highland views of purple heather, granite outcrops and a rustic timber hide.',
     birds: 'Crested tits, crossbills and the rare golden eagle',
-    unlock: { tokens: 15000, residents: 5, after: 'somerset' },
+    unlock: { species: 28, after: 'somerset' },
     eventBirds: [{ id: 'sparrowhawk', weight: 4 }, { id: 'goldeneagle', weight: 1 }],   // rare fly-overs that scatter the garden
     levels: [
-      { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 26, feeders: ['seed', 'worm'], targets: [2, 2],
+      { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 26, feeders: ['seed', 'worm', 'peanut'], targets: [2, 2, 2],
         weights: { seed: 10, worm: 13.5, nyjer: 10, water: 10, peanut: 10, berry: 10 } },
-      { season: 'summer', subtitle: 'Hydration Phase', moves: 28, sunPeak: 20, feeders: ['peanut', 'worm'], targets: [2, 2],
+      { season: 'summer', subtitle: 'Hydration Phase', moves: 28, sunPeak: 20, feeders: ['peanut', 'worm', 'seed'], targets: [2, 2, 2],
         weights: { peanut: 10, worm: 10, seed: 10, nyjer: 10, water: 14, berry: 10 } },
-      { season: 'autumn', subtitle: 'The Harvest', moves: 28, sunPeak: 30, feeders: ['peanut', 'seed'], targets: [2, 2],
+      { season: 'autumn', subtitle: 'The Harvest', moves: 28, sunPeak: 30, feeders: ['peanut', 'seed', 'nyjer'], targets: [2, 2, 2],
         weights: { peanut: 10, seed: 10, nyjer: 10, water: 10, apple: 13.5, berry: 13.5 } },
-      { season: 'winter', subtitle: 'The Deep Frost', moves: 24, sunPeak: 40, feeders: ['seed', 'suet'], targets: [2, 2],
+      { season: 'winter', subtitle: 'The Deep Frost', moves: 24, sunPeak: 40, feeders: ['seed', 'suet', 'nyjer'], targets: [2, 2, 2],
         weights: { nyjer: 10, suet: 15, seed: 10, water: 10, apple: 10, berry: 10 } }
     ] }
 ];

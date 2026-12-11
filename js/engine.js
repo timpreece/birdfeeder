@@ -33,9 +33,20 @@ for (var birdLocKey in REGION.birdLocations) {
 function formatNumber(n) { return n.toLocaleString(REGION.locale); }
 
 
+// Up to three feeder slots: two hanging feeders and the bird table. Each level says how many it uses
+// (lv.feeders.length); setActiveFeeders() narrows these lists to the slots in play.
+var ALL_FEEDER_SPOTS = ['feederA', 'feederB', 'feederC'];
+var ALL_PILE_SPOTS = ['pileA', 'pileB', 'pileC'];          // spill pile under each feeder slot
+var ALL_SPOTS = ALL_FEEDER_SPOTS.concat(ALL_PILE_SPOTS, ['pileFruit']);
 var FEEDER_SPOTS = ['feederA', 'feederB'];
 var PILE_SPOTS = ['pileA', 'pileB', 'pileFruit'];
 var SPOT_ORDER = ['feederA', 'feederB', 'pileA', 'pileB', 'pileFruit'];
+
+function setActiveFeeders(n) {
+  FEEDER_SPOTS = ALL_FEEDER_SPOTS.slice(0, n);
+  PILE_SPOTS = ALL_PILE_SPOTS.slice(0, n).concat(['pileFruit']);
+  SPOT_ORDER = FEEDER_SPOTS.concat(PILE_SPOTS);
+}
 
 // Binocular camera
 var BINO_ZOOM = 2.4;
@@ -75,26 +86,28 @@ var binoEl         = byId('binoculars');
 var binoCaptionEl  = byId('binoCaption');
 var journalEl      = byId('journal');
 var journalSheetEl = byId('journalSheet');
-var feederEls      = [byId('feederA'), byId('feederB')];
-var capEls         = [byId('capA'), byId('capB')];
-var fillEls        = [byId('fillA'), byId('fillB')];
-var countEls       = [byId('countA'), byId('countB')];
-var chipEls        = [byId('chipA'), byId('chipB')];
-var chipFoodEls    = [byId('icoA'), byId('icoB')];
-var goalEls        = [byId('goalA'), byId('goalB')];
-var progEls        = [byId('progA'), byId('progB')];
-var barEls         = [byId('barA'), byId('barB')];
+var feederEls      = [byId('feederA'), byId('feederB'), byId('feederC')];
+var capEls         = [byId('capA'), byId('capB'), byId('capC')];
+var fillEls        = [byId('fillA'), byId('fillB'), byId('fillC')];
+var countEls       = [byId('countA'), byId('countB'), byId('countC')];
+var chipEls        = [byId('chipA'), byId('chipB'), byId('chipC')];
+var chipFoodEls    = [byId('icoA'), byId('icoB'), byId('icoC')];
+var goalEls        = [byId('goalA'), byId('goalB'), byId('goalC')];
+var progEls        = [byId('progA'), byId('progB'), byId('progC')];
+var barEls         = [byId('barA'), byId('barB'), byId('barC')];
 var spotEls = {
   feederA:   byId('spotFeederA'),
   feederB:   byId('spotFeederB'),
+  feederC:   byId('spotFeederC'),
   pileA:     byId('spotPileA'),
   pileB:     byId('spotPileB'),
+  pileC:     byId('spotPileC'),
   pileFruit: byId('spotPileFruit')
 };
-var swingEls     = { feederA: byId('swingA'), feederB: byId('swingB') };
-var pileEls      = { pileA: byId('pileA'), pileB: byId('pileB'), pileFruit: byId('pileFruit') };
-var pileDotsEls  = { pileA: byId('pileDotsA'), pileB: byId('pileDotsB'), pileFruit: byId('pileDotsFruit') };
-var pileCountEls = { pileA: byId('pileCountA'), pileB: byId('pileCountB'), pileFruit: byId('pileCountFruit') };
+var swingEls     = { feederA: byId('swingA'), feederB: byId('swingB'), feederC: byId('swingC') };
+var pileEls      = { pileA: byId('pileA'), pileB: byId('pileB'), pileC: byId('pileC'), pileFruit: byId('pileFruit') };
+var pileDotsEls  = { pileA: byId('pileDotsA'), pileB: byId('pileDotsB'), pileC: byId('pileDotsC'), pileFruit: byId('pileDotsFruit') };
+var pileCountEls = { pileA: byId('pileCountA'), pileB: byId('pileCountB'), pileC: byId('pileCountC'), pileFruit: byId('pileCountFruit') };
 var movesPillEl  = byId('movesPill');
 var movesCountEl = byId('movesCount');
 var toastsEl     = byId('toasts');
@@ -114,15 +127,18 @@ var state = {
   hawkThisLevel: false,
   scaredUntil: 0,            // time (ms) until small birds dare come back after a Sparrowhawk
   moves: 0,
-  feeders: [ { food: 'seed', amount: 0 }, { food: 'worm', amount: 0 } ],
+  feeders: [ { food: 'seed', amount: 0 }, { food: 'worm', amount: 0 } ],   // one per slot in play
   piles: {
     pileA:     { food: 'seed',  amount: 0 },   // spill from feeder A
     pileB:     { food: 'worm',  amount: 0 },   // spill from feeder B
+    pileC:     { food: 'nyjer', amount: 0 },   // spill from the bird table
     pileFruit: { food: 'apple', amount: 0 }    // windfall apples fall straight to the lawn
   },
   birds: [],                 // birds currently in the garden (flying in, feeding or hopping)
   nextBirdId: 1,
-  attracted: [0, 0],         // birds that have landed on feeder A / feeder B this level (the targets)
+  attracted: [0, 0],         // birds that have landed on each feeder this level (the targets)
+  opened: {},                // location id → true once unlocked; stays open (saved)
+  slotsSeen: 0,              // most feeder slots the player has had, so a new slot is announced once (saved)
   visits: {},                // species → visits this level
   journal: {},               // species → lifetime sightings (saved)
   firstFood: {},             // species → food that first attracted it (saved)
@@ -195,6 +211,17 @@ function loadGame() {
       }
       if (data.unread && data.unread[kind] === true) { state.unread[kind] = true; }
     }
+    if (typeof data.slotsSeen === 'number') { state.slotsSeen = data.slotsSeen; }
+    else if (speciesSeen() > 0) { state.slotsSeen = 2; }   // saved before feeder slots: they've had two feeders
+    if (data.opened && typeof data.opened === 'object') {
+      for (var o in data.opened) { if (LOCATION_BY_ID[o] && data.opened[o] === true) { state.opened[o] = true; } }
+    } else {
+      // Saved before species unlocks: keep every location the player has already been to.
+      for (var q = 0; q < LOCATIONS.length; q++) {
+        var pr = state.progress[LOCATIONS[q].id];
+        if (pr.level > 0 || pr.done || LOCATIONS[q].id === state.locationId) { state.opened[LOCATIONS[q].id] = true; }
+      }
+    }
     if (!isUnlocked(LOCATION_BY_ID[state.locationId])) { state.locationId = START_LOCATION; }
   } catch (err) { /* no saved game, or storage blocked */ }
 }
@@ -210,7 +237,9 @@ function saveGame() {
       firstFood: state.firstFood,
       firstSeason: state.firstSeason,
       firstPlace: state.firstPlace,
-      unread: state.unread
+      unread: state.unread,
+      slotsSeen: state.slotsSeen,
+      opened: state.opened
     }));
   } catch (err) { /* storage unavailable: progress lasts for this session only */ }
 }
@@ -229,7 +258,8 @@ function residentsCount() {
   return count;
 }
 
-// Each requirement from the design doc, with whether it is met. Nothing is spent.
+// What it takes to open a location, with whether each part is met. Nothing is spent:
+// mainly how many species you've seen, plus finishing the year at the previous location.
 function unlockRequirements(loc) {
   var rows = [];
   if (!loc.unlock) { return rows; }
@@ -238,8 +268,9 @@ function unlockRequirements(loc) {
   if (u.tokens) {
     rows.push({ text: formatNumber(u.tokens) + ' 🪶 Feather Tokens', have: state.tokens, need: u.tokens, met: state.tokens >= u.tokens });
   }
-  if (u.discoveries) {
-    rows.push({ text: u.discoveries + ' species in the journal', have: speciesSeen(), need: u.discoveries, met: speciesSeen() >= u.discoveries });
+  var species = u.species || u.discoveries;
+  if (species) {
+    rows.push({ text: species + ' species seen', have: speciesSeen(), need: species, met: speciesSeen() >= species });
   }
   if (u.residents) {
     rows.push({ text: u.residents + ' ' + TIER_NAMES[2] + ' birds', have: residentsCount(), need: u.residents, met: residentsCount() >= u.residents });
@@ -248,9 +279,10 @@ function unlockRequirements(loc) {
 }
 
 function isUnlocked(loc) {
-  if (!loc.unlock || state.unlockAll) { return true; }
+  if (!loc.unlock || state.unlockAll || state.opened[loc.id]) { return true; }
   var rows = unlockRequirements(loc);
   for (var i = 0; i < rows.length; i++) { if (!rows[i].met) { return false; } }
+  state.opened[loc.id] = true;    // once open, always open
   return true;
 }
 
@@ -665,7 +697,7 @@ function updateHUD() {
   var lv = currentLevel();
   tokenCountEl.textContent = String(state.tokens);
 
-  for (var i = 0; i < 2; i++) {
+  for (var i = 0; i < state.feeders.length; i++) {
     var feeder = state.feeders[i];
     fillEls[i].style.height = (feeder.amount / FEEDER_CAP * 100) + '%';
     countEls[i].textContent = feeder.amount + '/' + FEEDER_CAP;

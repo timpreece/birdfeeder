@@ -148,6 +148,7 @@ function abandonGarden() {
 function newGame() {
   abandonGarden();
   state.progress = freshProgress();
+  state.opened = {};
   state.locationId = START_LOCATION;
   selectedPlace = START_LOCATION;
   state.tokens = 0;
@@ -169,6 +170,8 @@ function clearEverything() {
   state.firstSeason = {};
   state.firstPlace = {};
   state.unread = {};
+  state.opened = {};
+  state.slotsSeen = 0;
   try { window.localStorage.removeItem(SAVE_KEY); } catch (err) { /* storage unavailable */ }
   saveGame();
   updateJournalBadge();

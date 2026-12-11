@@ -48,7 +48,7 @@
             <div class="wire"></div>
             <div class="feeder" id="feederA">
               <div class="feeder-cap"><span id="capA">🌻</span></div>
-              <div class="feeder-tube">
+              <div class="feeder-tube feed-target">
                 <div class="meter-track">
                   <div class="meter-line"></div>
                   <div class="meter-fill fill-seed" id="fillA"></div>
@@ -69,7 +69,7 @@
             <div class="wire"></div>
             <div class="feeder" id="feederB">
               <div class="feeder-cap"><span id="capB">🐛</span></div>
-              <div class="feeder-tube">
+              <div class="feeder-tube feed-target">
                 <div class="meter-track">
                   <div class="meter-line"></div>
                   <div class="meter-fill fill-worm" id="fillB"></div>
@@ -84,6 +84,23 @@
           </div>
         </div>
 
+        <!-- Bird table: the third feeder slot (from Year 2). Ground birds use it too. -->
+        <div class="bird-table" id="birdTable">
+          <div class="bt-wrap" id="swingC">
+            <div class="bt-roof"><span class="bt-badge" id="capC"></span></div>
+            <i class="bt-leg bt-leg-l"></i><i class="bt-leg bt-leg-r"></i>
+            <div class="feeder bt-feeder" id="feederC">
+              <div class="feed-target bt-tray">
+                <div class="bt-food"><div class="meter-fill" id="fillC"></div></div>
+                <div class="land-spot" id="spotFeederC"></div>
+              </div>
+              <div class="bt-board"></div>
+              <div class="feeder-count" id="countC">0/10</div>
+            </div>
+            <i class="bt-post"></i>
+          </div>
+        </div>
+
         <!-- Spilled food piles on the lawn: one under each feeder, plus windfall apples -->
         <div class="spill-pile pile-a" id="pileA">
           <div class="pile-dots" id="pileDotsA"></div>
@@ -94,6 +111,11 @@
           <div class="pile-dots" id="pileDotsB"></div>
           <div class="pile-count" id="pileCountB"></div>
           <div class="land-spot pile-spot" id="spotPileB"></div>
+        </div>
+        <div class="spill-pile pile-c" id="pileC">
+          <div class="pile-dots" id="pileDotsC"></div>
+          <div class="pile-count" id="pileCountC"></div>
+          <div class="land-spot pile-spot" id="spotPileC"></div>
         </div>
         <div class="spill-pile pile-fruit" id="pileFruit">
           <div class="pile-dots" id="pileDotsFruit"></div>
@@ -148,6 +170,10 @@
       <div class="target-chip" id="chipB">
         <span class="chip-food" id="icoB">🐛</span><span class="chip-bird">🐦</span><span id="goalB">×2</span><span class="prog" id="progB">0</span>
         <span class="bar"><i id="barB"></i></span>
+      </div>
+      <div class="target-chip" id="chipC">
+        <span class="chip-food" id="icoC">🌾</span><span class="chip-bird">🐦</span><span id="goalC">×2</span><span class="prog" id="progC">0</span>
+        <span class="bar"><i id="barC"></i></span>
       </div>
     </div>
     <div class="moves-pill" id="movesPill">Moves<b id="movesCount">26</b></div>
