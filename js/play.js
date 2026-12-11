@@ -344,9 +344,29 @@ function showOverlay(kind) {
     action = function () { startLevel(); };
   }
 
+  // Anything newly on sale gets announced once, below the result, with a way into the Store.
+  var news = storeNewsItems();
+  if (news.length > 0) {
+    var items = '';
+    for (var n = 0; n < news.length && n < 3; n++) {
+      items = items + '<div class="sn-item">' + news[n].svg + news[n].name + '</div>';
+      state.storeAnnounced[news[n].id] = true;
+    }
+    var more = news.length > 3 ? '<div class="sn-more">…and ' + (news.length - 3) + ' more</div>' : '';
+    for (var m = 3; m < news.length; m++) { state.storeAnnounced[news[m].id] = true; }
+    saveGame();
+    var storeCard = '<div class="store-news"><div class="sn-title">🛒 New in the Store</div><div class="sn-items">' + items + '</div>' + more + '</div>';
+    html = html.replace('<button class="overlay-btn', storeCard + '<button class="overlay-btn') +
+      '<button class="overlay-btn ghost" id="overlayStore">Visit the Store</button>';
+  }
+
   overlayCard.innerHTML = html; // built from constants and numbers in this file
   overlayEl.classList.remove('hidden');
   document.getElementById('overlayBtn').addEventListener('click', action);
+  var storeBtn = document.getElementById('overlayStore');
+  if (storeBtn !== null) {
+    storeBtn.addEventListener('click', function () { hideOverlay(); abandonGarden(); showScreen('store'); });
+  }
 }
 
 function hideOverlay() {

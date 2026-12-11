@@ -509,31 +509,77 @@ var UK_COAST_NI = [
 function gearSvg(inner) {
   return '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' + inner + '</g></svg>';
 }
+// The Store. Every item fills one garden slot (stage 3: My Garden):
+//   slot 'feeder' (a hanging feeder), 'table' (the bird table), 'water', 'planting', 'ornament'.
+// unlock.species: how many species you must have seen before it appears for sale.
+// perk: what it does once placed (applied in My Garden). Ornaments are for looks only.
 var UK_STORE_ITEMS = [
-  { id: 'birdtable', section: 'gear', name: 'Rustic Wooden Bird Table', price: 250,
-    desc: 'A tray feeder for ground thrushes and larger pigeons, with a 50% spillage grace buffer.',
-    svg: gearSvg('<path d="M11 23 L32 10 L53 23 Z" stroke-width="0"/><rect x="16" y="23" width="3" height="9" stroke-width="0"/><rect x="45" y="23" width="3" height="9" stroke-width="0"/><rect x="11" y="32" width="42" height="4.5" rx="1.5" stroke-width="0"/><rect x="30" y="36" width="4" height="20" stroke-width="0"/><rect x="21" y="55" width="22" height="3.5" rx="1.7" stroke-width="0"/>') },
-  { id: 'tubefeeder', section: 'gear', name: 'Polycarbonate Tube Feeder', price: 500,
-    desc: 'A hanging tube for small acrobatic tits that keeps sunflower hearts safe from big flocks.',
+  // ---- Feeders ----
+  { id: 'tubefeeder', section: 'feeders', slot: 'feeder', name: 'Polycarbonate Tube Feeder', price: 500, unlock: { species: 6 },
+    desc: 'A clear tube birds spot from afar: they start arriving when it\'s 6/10 full instead of 8/10.',
+    perk: { arriveAt: 6 },
     svg: gearSvg('<circle cx="32" cy="6" r="3" fill="none" stroke-width="2"/><path d="M21 17 Q32 6 43 17 Z" stroke-width="0"/><rect x="25" y="17" width="14" height="35" rx="2" stroke-width="0"/><rect x="16" y="43" width="32" height="2.6" rx="1.3" stroke-width="0"/><path d="M20 52 H44 L41 57 H23 Z" stroke-width="0"/>') },
-  { id: 'nyjerfeeder', section: 'gear', name: 'Micro-Port Nyjer Feeder', price: 1200,
-    desc: 'A fine mesh cylinder that brings in Goldfinches and Siskins, with 15% more Nyjer tiles.',
+  { id: 'birdtable', section: 'feeders', slot: 'table', name: 'Rustic Wooden Bird Table', price: 250, unlock: { species: 8 },
+    desc: 'A deeper tray for thrushes and pigeons: it holds 15 before anything spills, not 10.',
+    perk: { capacity: 15 },
+    svg: gearSvg('<path d="M11 23 L32 10 L53 23 Z" stroke-width="0"/><rect x="16" y="23" width="3" height="9" stroke-width="0"/><rect x="45" y="23" width="3" height="9" stroke-width="0"/><rect x="11" y="32" width="42" height="4.5" rx="1.5" stroke-width="0"/><rect x="30" y="36" width="4" height="20" stroke-width="0"/><rect x="21" y="55" width="22" height="3.5" rx="1.7" stroke-width="0"/>') },
+  { id: 'nyjerfeeder', section: 'feeders', slot: 'feeder', name: 'Micro-Port Nyjer Feeder', price: 1200, unlock: { species: 12 },
+    desc: 'A fine mesh tube for goldfinches and siskins: 15% more Nyjer tiles while it holds nyjer.',
+    perk: { moreTiles: 'nyjer', by: 0.15 },
     svg: gearSvg('<circle cx="32" cy="6" r="3" fill="none" stroke-width="2"/><path d="M21 17 Q32 6 43 17 Z" stroke-width="0"/><rect x="24" y="17" width="16" height="35" rx="2" fill="none" stroke-width="2.6"/><path d="M24 23 H40 M24 29 H40 M24 35 H40 M24 41 H40 M24 47 H40 M28.5 17 V52 M32 17 V52 M35.5 17 V52" stroke-width="1.3" fill="none"/><path d="M20 52 H44 L41 57 H23 Z" stroke-width="0"/>') },
-  { id: 'suetcage', section: 'gear', name: 'Heavy-Duty Steel Mesh Cage', price: 2000,
-    desc: 'Holds pure Suet Cakes, keeps corvids out and lets rare winter visitors feed 4 seconds longer.',
+  { id: 'suetcage', section: 'feeders', slot: 'feeder', name: 'Heavy-Duty Steel Mesh Cage', price: 2000, unlock: { species: 18 },
+    desc: 'Holds pure suet cakes: birds feeding at it earn 25% more feathers while it holds suet.',
+    perk: { moreFeathers: 0.25, food: 'suet' },
     svg: gearSvg('<path d="M32 3 V12" stroke-width="2.2" fill="none"/><rect x="16" y="12" width="32" height="5" rx="1.5" stroke-width="0"/><rect x="17.5" y="17" width="29" height="33" fill="none" stroke-width="2.6"/><path d="M17.5 25 H46.5 M17.5 33.5 H46.5 M17.5 42 H46.5 M24.8 17 V50 M32 17 V50 M39.2 17 V50" stroke-width="1.6" fill="none"/><rect x="16" y="50" width="32" height="5" rx="1.5" stroke-width="0"/>') },
-  { id: 'waterdish', section: 'garden', name: 'Terracotta Water Dish', price: 300,
-    desc: 'A simple water dish that switches on Water Drop tiles on the board.',
+
+  // ---- Water ----
+  { id: 'waterdish', section: 'water', slot: 'water', name: 'Terracotta Water Dish', price: 300, unlock: { species: 5 },
+    desc: 'Fresh water all year round, not just in summer: every visitor earns 10% more feathers.',
+    perk: { moreFeathers: 0.10 },
     svg: gearSvg('<path d="M7 33 H57 Q53 46 32 46 Q11 46 7 33 Z" stroke-width="0"/><rect x="26" y="45" width="12" height="7" stroke-width="0"/><rect x="19" y="51" width="26" height="4.5" rx="2.2" stroke-width="0"/>') },
-  { id: 'elderberry', section: 'garden', name: 'Elderberry Bushes', price: 850,
-    desc: '20% more Berry tiles at every location, and more chances to attract Blackcaps.',
-    svg: gearSvg('<circle cx="20" cy="38" r="13" stroke-width="0"/><circle cx="34" cy="31" r="15" stroke-width="0"/><circle cx="47" cy="40" r="11" stroke-width="0"/><rect x="8" y="44" width="48" height="12" rx="6" stroke-width="0"/>') },
-  { id: 'fountain', section: 'garden', name: 'Solar-Powered Stone Fountain', price: 1800,
-    desc: 'Moving water for Pied Wagtails and insect-eaters that clears one grid obstacle every 10 turns.',
+  { id: 'fountain', section: 'water', slot: 'water', name: 'Solar-Powered Stone Fountain', price: 1800, unlock: { species: 15 },
+    desc: 'Moving water that wagtails and insect-eaters love: every visitor earns 15% more feathers.',
+    perk: { moreFeathers: 0.15 },
     svg: gearSvg('<path d="M5 45 H59 Q56 56 32 56 Q8 56 5 45 Z" stroke-width="0"/><rect x="29" y="27" width="6" height="19" stroke-width="0"/><path d="M17 27 H47 Q45 33 32 33 Q19 33 17 27 Z" stroke-width="0"/><path d="M32 23 Q27 12 20 22 M32 23 Q37 12 44 22" stroke-width="2.2" fill="none"/><rect x="45" y="6" width="13" height="7" rx="1" transform="rotate(-15 51 9)" stroke-width="0"/>') },
-  { id: 'heatedbath', section: 'garden', name: 'Heated Birdbath Upgrade', price: 3500,
-    desc: 'Keeps the water open in winter, so the Deep Frost can\'t freeze water slots.',
-    svg: gearSvg('<path d="M9 26 H55 Q52 37 32 37 Q12 37 9 26 Z" stroke-width="0"/><rect x="28" y="36" width="8" height="16" stroke-width="0"/><rect x="19" y="51" width="26" height="5" rx="2.4" stroke-width="0"/><path d="M24 20 Q21 16 24 12 Q27 8 24 4 M32 20 Q29 16 32 12 Q35 8 32 4 M40 20 Q37 16 40 12 Q43 8 40 4" stroke-width="2" fill="none"/>') }
+  { id: 'heatedbath', section: 'water', slot: 'water', name: 'Heated Birdbath Upgrade', price: 3500, unlock: { species: 24 },
+    desc: 'Never freezes: every visitor earns 15% more feathers, and 30% more in winter.',
+    perk: { moreFeathers: 0.15, winter: 0.30 },
+    svg: gearSvg('<path d="M9 26 H55 Q52 37 32 37 Q12 37 9 26 Z" stroke-width="0"/><rect x="28" y="36" width="8" height="16" stroke-width="0"/><rect x="19" y="51" width="26" height="5" rx="2.4" stroke-width="0"/><path d="M24 20 Q21 16 24 12 Q27 8 24 4 M32 20 Q29 16 32 12 Q35 8 32 4 M40 20 Q37 16 40 12 Q43 8 40 4" stroke-width="2" fill="none"/>') },
+
+  // ---- Planting (a perk only in its own season) ----
+  { id: 'bulbs', section: 'planting', slot: 'planting', name: 'Spring Bulbs', price: 400, unlock: { species: 7 },
+    desc: 'Crocuses and daffodils that wake the insects: 20% more Mealworm tiles in spring.',
+    perk: { season: 'spring', moreTiles: 'worm', by: 0.20 },
+    svg: gearSvg('<path d="M20 58 V34 M32 58 V28 M44 58 V36" stroke-width="2.6" fill="none"/><path d="M14 22 Q20 30 26 22 L24 34 H16 Z" stroke-width="0"/><path d="M26 16 Q32 24 38 16 L36 28 H28 Z" stroke-width="0"/><path d="M38 24 Q44 32 50 24 L48 36 H40 Z" stroke-width="0"/><path d="M20 50 Q12 44 10 34 Q18 40 20 46 M44 50 Q52 44 54 36 Q46 42 44 48" stroke-width="2" /><rect x="10" y="56" width="44" height="4" rx="2" stroke-width="0"/>') },
+  { id: 'lavender', section: 'planting', slot: 'planting', name: 'Lavender Border', price: 700, unlock: { species: 11 },
+    desc: 'Buzzing with summer insects and seedheads: 20% more Nyjer tiles in summer.',
+    perk: { season: 'summer', moreTiles: 'nyjer', by: 0.20 },
+    svg: gearSvg('<path d="M16 58 Q18 40 14 22 M26 58 Q26 36 24 14 M36 58 Q36 38 38 16 M46 58 Q44 40 50 24" stroke-width="2.2" fill="none"/><g stroke-width="0"><ellipse cx="14" cy="22" rx="3" ry="7"/><ellipse cx="24" cy="14" rx="3" ry="7"/><ellipse cx="38" cy="16" rx="3" ry="7"/><ellipse cx="50" cy="24" rx="3" ry="7"/></g><rect x="10" y="56" width="44" height="4" rx="2" stroke-width="0"/>') },
+  { id: 'elderberry', section: 'planting', slot: 'planting', name: 'Elderberry Bushes', price: 850, unlock: { species: 10 },
+    desc: 'Heavy with autumn fruit that thrushes can\'t resist: 20% more Windfall Apple tiles in autumn.',
+    perk: { season: 'autumn', moreTiles: 'apple', by: 0.20 },
+    svg: gearSvg('<circle cx="20" cy="38" r="13" stroke-width="0"/><circle cx="34" cy="31" r="15" stroke-width="0"/><circle cx="47" cy="40" r="11" stroke-width="0"/><rect x="8" y="44" width="48" height="12" rx="6" stroke-width="0"/>') },
+  { id: 'holly', section: 'planting', slot: 'planting', name: 'Holly Hedge', price: 1000, unlock: { species: 14 },
+    desc: 'Winter berries and shelter for redwings and fieldfares: 20% more Windfall Apple tiles in winter.',
+    perk: { season: 'winter', moreTiles: 'apple', by: 0.20 },
+    svg: gearSvg('<path d="M32 30 L22 22 L24 16 L18 14 L22 8 L30 12 L32 6 L34 12 L42 8 L46 14 L40 16 L42 22 Z" stroke-width="0"/><path d="M28 34 L14 36 L12 30 L6 32 L8 24 L16 26 L18 20 L24 26 Z" stroke-width="0"/><path d="M36 34 L50 36 L52 30 L58 32 L56 24 L48 26 L46 20 L40 26 Z" stroke-width="0"/><circle cx="28" cy="38" r="4" stroke-width="0"/><circle cx="36" cy="38" r="4" stroke-width="0"/><circle cx="32" cy="44" r="4" stroke-width="0"/>') },
+
+  // ---- Ornaments (just for looks) ----
+  { id: 'gnome', section: 'ornaments', slot: 'ornament', name: 'Plastic Garden Gnome', price: 150, unlock: { species: 3 },
+    desc: 'Cheerful, slightly faded, and utterly ignored by every bird in the garden.',
+    svg: gearSvg('<path d="M32 4 L44 26 H20 Z" stroke-width="0"/><circle cx="32" cy="30" r="6" stroke-width="0"/><path d="M24 32 Q32 48 40 32 Z" stroke-width="0"/><path d="M20 58 Q20 38 32 38 Q44 38 44 58 Z" stroke-width="0"/><rect x="18" y="56" width="28" height="4" rx="2" stroke-width="0"/>') },
+  { id: 'heron', section: 'ornaments', slot: 'ornament', name: 'Plastic Heron', price: 250, unlock: { species: 6 },
+    desc: 'Said to keep real herons away from ponds. It fools nobody, but it does look very serious.',
+    svg: gearSvg('<path d="M40 8 Q48 8 50 12 L60 14 L50 16 Q44 16 42 20 Q36 30 40 38" stroke-width="3.2" fill="none"/><ellipse cx="34" cy="40" rx="14" ry="8" stroke-width="0"/><path d="M20 42 L10 48" stroke-width="3" fill="none"/><path d="M32 47 L30 60 M38 47 L40 60" stroke-width="2" fill="none"/>') },
+  { id: 'sundial', section: 'ornaments', slot: 'ornament', name: 'Stone Sundial', price: 400, unlock: { species: 10 },
+    desc: 'Tells the time on sunny days, which in the UK makes it mostly decorative.',
+    svg: gearSvg('<ellipse cx="32" cy="20" rx="20" ry="6" stroke-width="0"/><path d="M32 20 L32 8 L42 20 Z" stroke-width="0"/><path d="M26 26 H38 L36 52 H28 Z" stroke-width="0"/><rect x="18" y="52" width="28" height="6" rx="2" stroke-width="0"/>') },
+  { id: 'bughotel', section: 'ornaments', slot: 'ornament', name: 'Bug Hotel', price: 500, unlock: { species: 14 },
+    desc: 'Stacked logs, canes and pine cones: five-star lodging for beetles, bees and woodlice.',
+    svg: gearSvg('<path d="M10 22 L32 6 L54 22 Z" stroke-width="0"/><path d="M14 22 H50 V58 H14 Z" fill="none" stroke-width="2.6"/><path d="M14 34 H50 M14 46 H50 M32 22 V58" stroke-width="2" fill="none"/><g stroke-width="0"><circle cx="20" cy="28" r="2"/><circle cx="26" cy="28" r="2"/><circle cx="39" cy="28" r="2"/><circle cx="45" cy="28" r="2"/><circle cx="23" cy="40" r="3"/><circle cx="42" cy="40" r="3"/><circle cx="20" cy="52" r="2"/><circle cx="26" cy="52" r="2"/><circle cx="40" cy="52" r="2.4"/><circle cx="45" cy="52" r="2"/></g>') },
+  { id: 'hedgehog', section: 'ornaments', slot: 'ornament', name: 'Hedgehog House', price: 600, unlock: { species: 20 },
+    desc: 'A snug wooden shelter under the hedge. Someone prickly might move in for the winter.',
+    svg: gearSvg('<path d="M8 56 Q8 24 32 22 Q56 24 56 56 Z" stroke-width="0"/><path d="M26 56 Q26 44 32 44 Q38 44 38 56 Z" fill="#f3eedf" stroke-width="0"/><rect x="6" y="54" width="52" height="4" rx="2" stroke-width="0"/>') }
 ];
 
 var UK_REGION = {

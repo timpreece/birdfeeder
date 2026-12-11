@@ -48,6 +48,13 @@ DATA_CHECKS = r"""() => {
       if (!ok) say(k + ' can never be seen');
     }
     for (const s of R.splashBirds) if (!B[s.id]) say('unknown splash bird ' + s.id);
+    const slots = ['feeder', 'table', 'water', 'planting', 'ornament'], itemIds = new Set();
+    for (const it of R.store) {
+      if (itemIds.has(it.id)) say('store item listed twice: ' + it.id); itemIds.add(it.id);
+      if (!slots.includes(it.slot)) say('store item ' + it.id + ' has unknown slot ' + it.slot);
+      if (!it.unlock || !(it.unlock.species <= R.birdOrder.length)) say('store item ' + it.id + ' can never go on sale');
+      if (!(it.price > 0)) say('store item ' + it.id + ' has no price');
+    }
     if (!B[R.introBird]) say('unknown intro bird ' + R.introBird);
   }
   return out;

@@ -45,32 +45,81 @@ function feederPin(place, selected) {
 }
 
 
-function renderStore() {
-  byId('storeTokens').textContent = '🪶 ' + state.tokens;
-  var sections = [
-    { id: 'gear', title: 'Feeders & gear' },
-    { id: 'garden', title: 'Garden features' }
-  ];
-  var html = '<p class="store-intro">Spend your Feather Tokens on new feeders and garden features. The Store opens soon. For now, here\'s a look at what\'s coming.</p>';
-  for (var s = 0; s < sections.length; s++) {
-    html = html + '<div class="store-section">' + sections[s].title + '</div><div class="store-grid">';
+var STORE_SECTIONS = [
+  { id: 'feeders',   title: 'Feeders' },
+  { id: 'water',     title: 'Water' },
+  { id: 'planting',  title: 'Planting', note: 'Each one helps in its own season.' },
+  { id: 'ornaments', title: 'Ornaments', note: 'Just for looks.' }
+];
+
+// keepScroll: re-drawing after a purchase, so stay where the player was.
+function renderStore(keepScroll) {
+  var body = byId('storeBody');
+  var scroll = body.scrollTop;
+  byId('storeTokens').textContent = '🪶 ' + formatNumber(state.tokens);
+  var html = '<p class="store-intro">Spend your feathers on feeders, water, planting and ornaments. More appear as you see more species. ' +
+    'Placing them in your garden comes next, in My Garden.</p>';
+  for (var s = 0; s < STORE_SECTIONS.length; s++) {
+    var sec = STORE_SECTIONS[s];
+    html = html + '<div class="store-section">' + sec.title + (sec.note ? ' <small>' + sec.note + '</small>' : '') + '</div><div class="store-grid">';
     for (var i = 0; i < STORE_ITEMS.length; i++) {
       var item = STORE_ITEMS[i];
-      if (item.section !== sections[s].id) { continue; }
+      if (item.section !== sec.id) { continue; }
+      var onSale = storeItemOnSale(item);
+      var owned = state.owned[item.id] === true;
+      var isNew = onSale && !owned && !state.storeSeen[item.id];
+      var cls = owned ? 'owned' : onSale ? 'on-sale' : 'locked';
+      var badge = owned ? '<span class="store-tag owned">Owned ✓</span>'
+        : isNew ? '<span class="store-tag new">New</span>'
+        : !onSale ? '<span class="store-tag">🔒 ' + item.unlock.species + ' species</span>' : '';
+      var foot;
+      if (owned) {
+        foot = '<div class="store-owned">In your shed</div>';
+      } else if (!onSale) {
+        foot = '<div class="store-price"><span class="feather">🪶</span>' + formatNumber(item.price) + '</div>' +
+               '<div class="store-need">See ' + (item.unlock.species - speciesSeen()) + ' more species</div>';
+      } else if (state.tokens >= item.price) {
+        foot = '<button class="store-buy" type="button" data-buy="' + item.id + '"><span class="feather">🪶</span>' + formatNumber(item.price) + '</button>';
+      } else {
+        foot = '<div class="store-price short"><span class="feather">🪶</span>' + formatNumber(item.price) + '</div>' +
+               '<div class="store-need">' + formatNumber(item.price - state.tokens) + ' more feathers</div>';
+      }
       html = html +
-        '<div class="store-card" data-item="' + item.id + '">' +
-          '<span class="store-soon">Coming soon</span>' +
+        '<div class="store-card ' + cls + '" data-item="' + item.id + '">' + badge +
           '<div class="store-art">' + item.svg + '</div>' +
           '<div class="store-name">' + item.name + '</div>' +
-          '<div class="store-desc">' + item.desc + '</div>' +
-          '<div class="store-price"><span class="feather">🪶</span>' + formatNumber(item.price) + '</div>' +
+          '<div class="store-desc">' + item.desc + '</div>' + foot +
         '</div>';
     }
     html = html + '</div>';
   }
-  byId('storeBody').innerHTML = html; // built from constants in this file
-  byId('storeBody').scrollTop = 0;
+  body.innerHTML = html; // built from constants and numbers in this file
+  body.scrollTop = keepScroll ? scroll : 0;
+  // Everything on sale has now been seen, so the menu's dot can go.
+  for (var k = 0; k < STORE_ITEMS.length; k++) { if (storeItemOnSale(STORE_ITEMS[k])) { state.storeSeen[STORE_ITEMS[k].id] = true; } }
+  saveGame();
 }
+
+function buyItem(id) {
+  var item = STORE_ITEMS.filter(function (it) { return it.id === id; })[0];
+  if (!item || state.owned[id] || !storeItemOnSale(item) || state.tokens < item.price) { return; }
+  askConfirm('🛒', 'Buy the ' + item.name + '?',
+    'It costs ' + formatNumber(item.price) + ' feathers. You have ' + formatNumber(state.tokens) + '.',
+    'Buy it', false, function () {
+      state.tokens = state.tokens - item.price;
+      state.owned[id] = true;
+      state.storeAnnounced[id] = true;
+      saveGame();
+      renderStore(true);
+      var card = byId('storeBody').querySelector('[data-item="' + id + '"]');
+      if (card !== null) { pulse(card, 'bought', 700); }
+    });
+}
+
+byId('storeBody').addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-buy]');
+  if (btn !== null) { buyItem(btn.getAttribute('data-buy')); }
+});
 
 var screenEls = { splash: byId('screenSplash'), menu: byId('screenMenu'), map: byId('screenMap'), options: byId('screenOptions'), store: byId('screenStore') };
 var mapSvgEl = byId('mapSvg');
@@ -172,6 +221,9 @@ function clearEverything() {
   state.unread = {};
   state.opened = {};
   state.slotsSeen = 0;
+  state.owned = {};
+  state.storeSeen = {};
+  state.storeAnnounced = {};
   try { window.localStorage.removeItem(SAVE_KEY); } catch (err) { /* storage unavailable */ }
   saveGame();
   updateJournalBadge();
@@ -499,6 +551,7 @@ function renderMenu() {
   byId('menuPlaySub').textContent = (gameStarted ? 'Continue: ' : '') + currentLocation().name + ' · ' +
     SEASON_ICONS[lv.season] + ' ' + SEASON_NAMES[lv.season];
   byId('menuJournalSub').textContent = speciesSeen() + ' of ' + BIRD_ORDER.length + ' species seen';
+  byId('storeDot').classList.toggle('show', storeHasUnseen());
   byId('menuTokens').textContent = '🪶 ' + state.tokens;
 }
 

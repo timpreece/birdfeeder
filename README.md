@@ -41,6 +41,7 @@ tests/check.py        smoke test (see tests/README.md)
 ```
 
 - **Regions:** add `?region=us` to the address to load the US edition. Each region keeps its own save, and a new edition is a new file in `js/regions/`.
-- Progress (journal, Feather Tokens, unlocks) is saved in each player's browser using `localStorage`.
+- **Store:** items go on sale as you see more species and are bought with feathers. Placing them in the garden (My Garden) is the next stage.
+- Progress (journal, Feather Tokens, unlocks, purchases) is saved in each player's browser using `localStorage`.
 - **Options → Testing → Unlock all locations** opens every location for review.
 - The food-flight animation can be switched off by setting `FOOD_FLIGHT = false` in `js/settings.js`.

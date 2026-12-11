@@ -138,6 +138,9 @@ var state = {
   nextBirdId: 1,
   attracted: [0, 0],         // birds that have landed on each feeder this level (the targets)
   opened: {},                // location id → true once unlocked; stays open (saved)
+  owned: {},                 // store item id → true once bought (saved)
+  storeSeen: {},             // store item id → true once the player has looked at it in the Store (saved)
+  storeAnnounced: {},        // store item id → true once its 'New in the Store' card has been shown (saved)
   slotsSeen: 0,              // most feeder slots the player has had, so a new slot is announced once (saved)
   visits: {},                // species → visits this level
   journal: {},               // species → lifetime sightings (saved)
@@ -222,6 +225,12 @@ function loadGame() {
         if (pr.level > 0 || pr.done || LOCATIONS[q].id === state.locationId) { state.opened[LOCATIONS[q].id] = true; }
       }
     }
+    var flags = ['owned', 'storeSeen', 'storeAnnounced'];
+    for (var fl = 0; fl < flags.length; fl++) {
+      var saved = data[flags[fl]];
+      if (!saved || typeof saved !== 'object') { continue; }
+      for (var it = 0; it < STORE_ITEMS.length; it++) { if (saved[STORE_ITEMS[it].id] === true) { state[flags[fl]][STORE_ITEMS[it].id] = true; } }
+    }
     if (!isUnlocked(LOCATION_BY_ID[state.locationId])) { state.locationId = START_LOCATION; }
   } catch (err) { /* no saved game, or storage blocked */ }
 }
@@ -239,7 +248,10 @@ function saveGame() {
       firstPlace: state.firstPlace,
       unread: state.unread,
       slotsSeen: state.slotsSeen,
-      opened: state.opened
+      opened: state.opened,
+      owned: state.owned,
+      storeSeen: state.storeSeen,
+      storeAnnounced: state.storeAnnounced
     }));
   } catch (err) { /* storage unavailable: progress lasts for this session only */ }
 }
@@ -284,6 +296,19 @@ function isUnlocked(loc) {
   for (var i = 0; i < rows.length; i++) { if (!rows[i].met) { return false; } }
   state.opened[loc.id] = true;    // once open, always open
   return true;
+}
+
+/* ---- Store items: on sale once you've seen enough species ---- */
+function storeItemOnSale(item) { return speciesSeen() >= ((item.unlock && item.unlock.species) || 0); }
+
+// Items now on sale that the player hasn't been told about yet (for the end-of-level card).
+function storeNewsItems() {
+  return STORE_ITEMS.filter(function (item) { return storeItemOnSale(item) && !state.owned[item.id] && !state.storeAnnounced[item.id]; });
+}
+
+// True while something on sale hasn't been looked at in the Store (the dot on the menu's Store button).
+function storeHasUnseen() {
+  return STORE_ITEMS.some(function (item) { return storeItemOnSale(item) && !state.owned[item.id] && !state.storeSeen[item.id]; });
 }
 
 function currentLevel() { return currentLocation().levels[progressOf(state.locationId).level]; }
