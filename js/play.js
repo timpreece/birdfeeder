@@ -410,6 +410,7 @@ async function startLevel() {
   introResolve = null;
   applySeasonScene(lv);
   setupFeeders(lv);
+  applyKitScene(lv);
   setupSpawnWeights(lv);
   buildInitialGrid();
   updateSun(true);   // back to sunrise without sweeping across the sky

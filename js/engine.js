@@ -139,6 +139,7 @@ var state = {
   attracted: [0, 0],         // birds that have landed on each feeder this level (the targets)
   opened: {},                // location id → true once unlocked; stays open (saved)
   owned: {},                 // store item id → true once bought (saved)
+  equipped: { feederA: null, feederB: null, table: null, water: null, planting: null, ornament: null }, // My Garden (saved)
   storeSeen: {},             // store item id → true once the player has looked at it in the Store (saved)
   storeAnnounced: {},        // store item id → true once its 'New in the Store' card has been shown (saved)
   slotsSeen: 0,              // most feeder slots the player has had, so a new slot is announced once (saved)
@@ -231,6 +232,12 @@ function loadGame() {
       if (!saved || typeof saved !== 'object') { continue; }
       for (var it = 0; it < STORE_ITEMS.length; it++) { if (saved[STORE_ITEMS[it].id] === true) { state[flags[fl]][STORE_ITEMS[it].id] = true; } }
     }
+    if (data.equipped && typeof data.equipped === 'object') {
+      for (var slotKey in state.equipped) {
+        var eq = data.equipped[slotKey];
+        if (typeof eq === 'string' && state.owned[eq]) { state.equipped[slotKey] = eq; }
+      }
+    }
     if (!isUnlocked(LOCATION_BY_ID[state.locationId])) { state.locationId = START_LOCATION; }
   } catch (err) { /* no saved game, or storage blocked */ }
 }
@@ -251,7 +258,8 @@ function saveGame() {
       opened: state.opened,
       owned: state.owned,
       storeSeen: state.storeSeen,
-      storeAnnounced: state.storeAnnounced
+      storeAnnounced: state.storeAnnounced,
+      equipped: state.equipped
     }));
   } catch (err) { /* storage unavailable: progress lasts for this session only */ }
 }
@@ -724,9 +732,10 @@ function updateHUD() {
 
   for (var i = 0; i < state.feeders.length; i++) {
     var feeder = state.feeders[i];
-    fillEls[i].style.height = (feeder.amount / FEEDER_CAP * 100) + '%';
-    countEls[i].textContent = feeder.amount + '/' + FEEDER_CAP;
-    countEls[i].classList.toggle('full', feeder.amount >= FEEDER_CAP);
+    var cap = kitCapacity(i);
+    fillEls[i].style.height = (Math.min(feeder.amount / cap, 1) * 100) + '%';
+    countEls[i].textContent = feeder.amount + '/' + cap;
+    countEls[i].classList.toggle('full', feeder.amount >= cap);
 
     var target = lv.targets[i];
     var shown = Math.min(state.attracted[i], target);

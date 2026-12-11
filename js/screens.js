@@ -45,6 +45,78 @@ function feederPin(place, selected) {
 }
 
 
+/* ---- My Garden: choose what goes in each slot. One setup for every location. ---- */
+var gardenReturn = 'menu';    // 'level': opened from a level's intro card, so Back restarts that level
+var gardenOpenSlot = null;    // the slot whose choices are showing
+
+function perkLine(item) {
+  if (!item) { return ''; }
+  return item.effect || 'Just for looks';
+}
+
+function renderGarden() {
+  var html = '<p class="store-intro">Choose what goes in each spot. Your garden setup comes with you to every location.</p><div class="kit-list">';
+  for (var i = 0; i < KIT_SLOTS.length; i++) {
+    var s = KIT_SLOTS[i];
+    var open = kitSlotOpen(s);
+    var item = kitItem(s.key);
+    var art = item ? item.svg : '<span class="kit-emoji">' + s.icon + '</span>';
+    var sub = !open ? kitSlotOpensText(s) : item ? perkLine(item) : 'Standard';
+    html = html + '<button class="kit-row' + (open ? '' : ' locked') + (gardenOpenSlot === s.key ? ' open' : '') + '" type="button" data-slot="' + s.key + '"' + (open ? '' : ' disabled') + '>' +
+      '<span class="kit-art">' + art + '</span>' +
+      '<span class="kit-text"><small>' + s.name + '</small><b>' + (item ? item.name : s.standard) + '</b><em>' + sub + '</em></span>' +
+      '<span class="kit-chev">' + (open ? (gardenOpenSlot === s.key ? '▴' : 'Change') : '🔒') + '</span>' +
+    '</button>';
+    if (open && gardenOpenSlot === s.key) {
+      var choices = '<button class="kit-choice' + (item ? '' : ' on') + '" type="button" data-pick="" data-for="' + s.key + '"><span class="kit-emoji">' + s.icon + '</span><span>' + s.standard + '</span></button>';
+      var any = false;
+      for (var k = 0; k < STORE_ITEMS.length; k++) {
+        var it = STORE_ITEMS[k];
+        if (it.slot !== s.slot || !state.owned[it.id]) { continue; }
+        any = true;
+        var elsewhere = '';
+        for (var o = 0; o < KIT_SLOTS.length; o++) {
+          if (KIT_SLOTS[o].key !== s.key && state.equipped[KIT_SLOTS[o].key] === it.id) { elsewhere = ' (moves from ' + KIT_SLOTS[o].name + ')'; }
+        }
+        choices = choices + '<button class="kit-choice' + (item && item.id === it.id ? ' on' : '') + '" type="button" data-pick="' + it.id + '" data-for="' + s.key + '">' +
+          '<span class="kit-art small">' + it.svg + '</span><span>' + it.name + elsewhere + '</span></button>';
+      }
+      if (!any) { choices = choices + '<p class="kit-none">Nothing for this spot yet. <button type="button" class="kit-link" data-go="store">Visit the Store</button></p>'; }
+      html = html + '<div class="kit-choices">' + choices + '</div>';
+    }
+  }
+  byId('gardenBody').innerHTML = html + '</div>'; // built from constants in this file
+}
+
+function openGarden(from) {
+  gardenReturn = from;
+  gardenOpenSlot = null;
+  showScreen('garden');
+}
+
+byId('gardenBody').addEventListener('click', function (e) {
+  var go = e.target.closest('[data-go]');
+  if (go !== null) { showScreen('store'); return; }
+  var pick = e.target.closest('[data-pick]');
+  if (pick !== null) {
+    equipItem(pick.getAttribute('data-for'), pick.getAttribute('data-pick') || null);
+    gardenOpenSlot = null;
+    renderGarden();
+    return;
+  }
+  var row = e.target.closest('[data-slot]');
+  if (row !== null && !row.disabled) {
+    var key = row.getAttribute('data-slot');
+    gardenOpenSlot = gardenOpenSlot === key ? null : key;
+    renderGarden();
+  }
+});
+
+byId('gardenBack').addEventListener('click', function () {
+  if (gardenReturn === 'level') { showScreen(null); gameStarted = true; startLevel(); }   // back to the level, set up with the new kit
+  else { showScreen('menu'); }
+});
+
 var STORE_SECTIONS = [
   { id: 'feeders',   title: 'Feeders' },
   { id: 'water',     title: 'Water' },
@@ -58,7 +130,7 @@ function renderStore(keepScroll) {
   var scroll = body.scrollTop;
   byId('storeTokens').textContent = '🪶 ' + formatNumber(state.tokens);
   var html = '<p class="store-intro">Spend your feathers on feeders, water, planting and ornaments. More appear as you see more species. ' +
-    'Placing them in your garden comes next, in My Garden.</p>';
+    'New things go straight into your garden if there\'s a free spot; swap them around in My Garden.</p>';
   for (var s = 0; s < STORE_SECTIONS.length; s++) {
     var sec = STORE_SECTIONS[s];
     html = html + '<div class="store-section">' + sec.title + (sec.note ? ' <small>' + sec.note + '</small>' : '') + '</div><div class="store-grid">';
@@ -74,7 +146,9 @@ function renderStore(keepScroll) {
         : !onSale ? '<span class="store-tag">🔒 ' + item.unlock.species + ' species</span>' : '';
       var foot;
       if (owned) {
-        foot = '<div class="store-owned">In your shed</div>';
+        var where = null;
+      for (var ks = 0; ks < KIT_SLOTS.length; ks++) { if (state.equipped[KIT_SLOTS[ks].key] === item.id) { where = KIT_SLOTS[ks].name; } }
+      foot = '<div class="store-owned">' + (where ? 'In your garden: ' + where : 'In your shed') + '</div>';
       } else if (!onSale) {
         foot = '<div class="store-price"><span class="feather">🪶</span>' + formatNumber(item.price) + '</div>' +
                '<div class="store-need">See ' + (item.unlock.species - speciesSeen()) + ' more species</div>';
@@ -109,6 +183,7 @@ function buyItem(id) {
       state.tokens = state.tokens - item.price;
       state.owned[id] = true;
       state.storeAnnounced[id] = true;
+      var placed = kitAutoPlace(item);
       saveGame();
       renderStore(true);
       var card = byId('storeBody').querySelector('[data-item="' + id + '"]');
@@ -121,7 +196,7 @@ byId('storeBody').addEventListener('click', function (e) {
   if (btn !== null) { buyItem(btn.getAttribute('data-buy')); }
 });
 
-var screenEls = { splash: byId('screenSplash'), menu: byId('screenMenu'), map: byId('screenMap'), options: byId('screenOptions'), store: byId('screenStore') };
+var screenEls = { splash: byId('screenSplash'), menu: byId('screenMenu'), map: byId('screenMap'), options: byId('screenOptions'), store: byId('screenStore'), garden: byId('screenGarden') };
 var mapSvgEl = byId('mapSvg');
 var mapCardEl = byId('mapCard');
 var hudHomeEl = byId('hudHome');
@@ -138,6 +213,7 @@ function showScreen(name) {
   if (name === 'map') { renderMap(); }
   if (name === 'options') { renderOptions(); }
   if (name === 'store') { renderStore(); }
+  if (name === 'garden') { renderGarden(); }
 }
 
 function renderOptions() {
@@ -222,6 +298,7 @@ function clearEverything() {
   state.opened = {};
   state.slotsSeen = 0;
   state.owned = {};
+  state.equipped = freshEquipped();
   state.storeSeen = {};
   state.storeAnnounced = {};
   try { window.localStorage.removeItem(SAVE_KEY); } catch (err) { /* storage unavailable */ }
@@ -628,6 +705,7 @@ byId('mapBack').addEventListener('click', function () { showScreen('menu'); });
 byId('optionsBack').addEventListener('click', function () { showScreen('menu'); });
 byId('storeBack').addEventListener('click', function () { showScreen('menu'); });
 byId('menuStore').addEventListener('click', function () { showScreen('store'); });
+byId('menuGarden').addEventListener('click', function () { openGarden('menu'); });
 byId('menuOptions').addEventListener('click', function () { showScreen('options'); });
 byId('menuNewGame').addEventListener('click', function () {
   askConfirm('🌱', 'Start a new game?',

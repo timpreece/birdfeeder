@@ -92,7 +92,8 @@ function showIntro(lv, midLevel) {
     newSlot +
     '<div class="in-title" id="introTitle">' + title + '</div>' +
     '<div class="in-rows">' + rows + '</div>' +
-    '<div class="in-foot"><span class="in-moves">⏱ ' + (midLevel ? state.moves + ' moves left' : lv.moves + ' moves') + '</span></div>' +
+    '<div class="in-foot"><span class="in-moves">⏱ ' + (midLevel ? state.moves + ' moves left' : lv.moves + ' moves') + '</span>' +
+      (midLevel ? '' : '<button class="in-kit" type="button" id="introKit">🏡 My Garden</button>') + '</div>' +
     '<p class="in-tip">Keep matching a full feeder and the extra spills onto the ground, where ground-feeding birds come to eat.</p>' +
     '<button class="in-btn" type="button" id="introGo">' + (midLevel ? 'Back to it ▶' : 'Let\'s go ▶') + '</button>'; // built from constants in this file
   introEl.classList.remove('hidden');
@@ -110,6 +111,7 @@ function hideIntro() {
 
 introCardEl.addEventListener('click', function (e) {
   if (e.target.closest('#introGo') !== null) { hideIntro(); }
+  if (e.target.closest('#introKit') !== null) { introEl.classList.add('hidden'); introResolve = null; abandonGarden(); openGarden('level'); }
 });
 for (var chipLoop = 0; chipLoop < chipEls.length; chipLoop++) {
   chipEls[chipLoop].addEventListener('click', function () {
@@ -167,6 +169,7 @@ function setupSpawnWeights(lv) {
   for (var i = 0; i < TYPES.length; i++) {
     var w = lv.weights[TYPES[i].key];
     if (typeof w !== 'number') { w = 0; }
+    w = w * kitTileBoost(TYPES[i].key, lv);   // planting in season, or a feeder suited to its food
     state.spawnWeights.push(w);
     state.spawnTotal = state.spawnTotal + w;
   }
@@ -190,7 +193,7 @@ function launchFoodFlights(matches) {
       var tileEl = elementAt(matches[m]);
       if (tileEl === null) { continue; }
       var tr = tileEl.getBoundingClientRect();
-      var intoFeeder = planned[i] < FEEDER_CAP;
+      var intoFeeder = planned[i] < kitCapacity(i);
       planned[i] = planned[i] + 1;
       var target = intoFeeder ? feederEls[i].querySelector('.feed-target') : pileEls[PILE_SPOTS[i]];
       var gr = target.getBoundingClientRect();
@@ -246,7 +249,7 @@ function applyFood(counts) {
     var intoFeeder = 0;
     var spilled = 0;
     for (var n = 0; n < matched; n++) {
-      if (feeder.amount < FEEDER_CAP) {
+      if (feeder.amount < kitCapacity(i)) {
         feeder.amount = feeder.amount + 1;
         intoFeeder = intoFeeder + 1;
       } else {
@@ -413,7 +416,7 @@ function checkBirds() {
   for (var i = 0; i < FEEDER_SPOTS.length; i++) {
     var spot = FEEDER_SPOTS[i];
     var feeder = state.feeders[i];
-    if (feeder.amount >= FEEDER_ARRIVAL_LEVEL && !spotTaken(spot)) {
+    if (feeder.amount >= kitArrivalLevel(i) && !spotTaken(spot)) {
       var kind = pickSpecies(spot === 'feederC' ? ['feeder', 'ground'] : 'feeder', feeder.food, feeder.amount);
       if (kind !== null) { spawnBird(kind, spot); }
     }
@@ -579,7 +582,7 @@ function departBird(bird, fled) {
   var def = BIRDS[bird.kind];
   var multiplier = bondedMultiplier();
   var share = fled ? Math.min(bird.eaten / def.appetite, 1) : 1;
-  var reward = Math.round(def.reward * multiplier * share);
+  var reward = Math.round(def.reward * multiplier * share * kitFeatherMultiplier(bird.spot));
   var exitMs = FLIGHT_OUT_MS;
 
   bird.leaving = true;

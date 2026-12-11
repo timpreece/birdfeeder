@@ -101,6 +101,10 @@
           </div>
         </div>
 
+        <!-- Kit from My Garden: planting front-left, an ornament front-right (drawn by js/kit.js) -->
+        <div class="kit-planting" id="kitPlanting" aria-hidden="true"></div>
+        <div class="kit-ornament" id="kitOrnament" aria-hidden="true"></div>
+
         <!-- Spilled food piles on the lawn: one under each feeder, plus windfall apples -->
         <div class="spill-pile pile-a" id="pileA">
           <div class="pile-dots" id="pileDotsA"></div>
@@ -226,6 +230,10 @@
         <span class="mb-icon">📖</span>
         <span class="mb-text"><b>Bird Journal</b><small id="menuJournalSub"></small></span>
       </button>
+      <button class="menu-btn" id="menuGarden" type="button">
+        <span class="mb-icon">🏡</span>
+        <span class="mb-text"><b>My Garden</b><small id="menuGardenSub">Place your feeders and features</small></span>
+      </button>
       <button class="menu-btn" id="menuStore" type="button">
         <span class="mb-icon">🛒<i class="menu-dot" id="storeDot"></i></span>
         <span class="mb-text"><b>Store</b><small>Feeders and garden features</small></span>
@@ -264,6 +272,14 @@
         <button class="opt-danger" id="optReset" type="button">Clear everything</button>
       </div>
     </div>
+  </section>
+
+  <section class="screen store kitscreen hidden" id="screenGarden" aria-label="My Garden">
+    <div class="map-head">
+      <button class="back-btn" id="gardenBack" type="button">‹ Back</button>
+      <div class="map-title">My Garden</div>
+    </div>
+    <div class="store-body" id="gardenBody"></div>
   </section>
 
   <section class="screen store hidden" id="screenStore" aria-label="Store">
@@ -314,6 +330,7 @@
 <script src="js/engine.js"></script>
 <script src="js/garden.js"></script>
 <script src="js/play.js"></script>
+<script src="js/kit.js"></script>
 <script src="js/screens.js"></script>
 <script src="js/main.js"></script>
 </body>

@@ -35,13 +35,14 @@ js/regions/us.js      US edition placeholder (UK content with US labels)
 js/engine.js          region choice, game state and saving, the board, the HUD
 js/garden.js          seasons, feeders, birds, the event bird, binoculars
 js/play.js            matching, moves, hints, end screens, level set-up
+js/kit.js             My Garden: what's in each slot, its perks, and how it's drawn
 js/screens.js         splash, menu, map, store and options
 js/main.js            start-up
 tests/check.py        smoke test (see tests/README.md)
 ```
 
 - **Regions:** add `?region=us` to the address to load the US edition. Each region keeps its own save, and a new edition is a new file in `js/regions/`.
-- **Store:** items go on sale as you see more species and are bought with feathers. Placing them in the garden (My Garden) is the next stage.
+- **Store and My Garden:** items go on sale as you see more species and are bought with feathers. Each fills a garden spot (feeders, bird table, water, planting, ornament); swap them in My Garden. One setup applies everywhere.
 - Progress (journal, Feather Tokens, unlocks, purchases) is saved in each player's browser using `localStorage`.
 - **Options → Testing → Unlock all locations** opens every location for review.
 - The food-flight animation can be switched off by setting `FOOD_FLIGHT = false` in `js/settings.js`.

@@ -312,6 +312,36 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .pile-c { left: 71%; }
 .pile-fruit { left: 86%; }
 
+/* ---- Kit from My Garden ---- */
+.kit-planting { position: absolute; left: -1%; bottom: 0; width: 22%; height: 20%; z-index: 2; pointer-events: none; }
+.kit-ornament { position: absolute; right: 1.5%; bottom: 1%; width: 11%; height: 18%; z-index: 2; pointer-events: none; }
+.kit-ornament[data-kit="heron"] { height: 24%; }
+.kit-ornament[data-kit="hedgehog"] { width: 15%; height: 13%; }
+.kit-planting svg, .kit-ornament svg { display: block; width: 100%; height: 100%; }
+.scene[data-water]:not([data-water=""]) .water-dish { display: block; }
+.scene[data-water="fountain"] .water-dish, .scene[data-water="heatedbath"] .water-dish { background: none; box-shadow: none; width: 19%; height: 14%; }
+.scene[data-water="heatedbath"] .water-dish { height: 19%; }
+.water-dish svg { display: block; width: 100%; height: 100%; }
+.fountain-drops { animation: drops 1.6s ease-in-out infinite; }
+@keyframes drops { 50% { transform: translateY(-2px); opacity: 0.6; } }
+.bath-steam { opacity: 0; }
+.scene[data-season="winter"] .bath-steam { opacity: 0.8; animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { 50% { transform: translateY(-2px); opacity: 0.4; } }
+/* Hanging feeder styles */
+.hanger[data-kit="tubefeeder"] .feeder-cap, .hanger[data-kit="tubefeeder"] .feeder-base { background: linear-gradient(180deg, #c3cace, #939ca2); }
+.hanger[data-kit="nyjerfeeder"] .feeder-cap, .hanger[data-kit="nyjerfeeder"] .feeder-base { background: linear-gradient(180deg, #e2c35c, #c19a32); }
+.hanger[data-kit="nyjerfeeder"] .feeder-tube::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(45deg, rgba(120, 130, 120, 0.28) 0 1px, transparent 1px 5px), repeating-linear-gradient(-45deg, rgba(120, 130, 120, 0.28) 0 1px, transparent 1px 5px); }
+.hanger[data-kit="suetcage"] .feeder-cap, .hanger[data-kit="suetcage"] .feeder-base { background: linear-gradient(180deg, #4a5048, #2f342e); }
+.hanger[data-kit="suetcage"] .feeder-tube { border-radius: 4px; }
+.hanger[data-kit="suetcage"] .feeder-tube::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1.5px solid #3a4038;
+  background: repeating-linear-gradient(0deg, rgba(50, 56, 48, 0.5) 0 1.5px, transparent 1.5px 7px), repeating-linear-gradient(90deg, rgba(50, 56, 48, 0.5) 0 1.5px, transparent 1.5px 7px); }
+/* Rustic bird table: shingled roof, darker wood, deeper tray */
+.bird-table[data-kit="birdtable"] .bt-roof { background: repeating-linear-gradient(180deg, #6e4630 0 18%, #5a3826 18% 22%); }
+.bird-table[data-kit="birdtable"] .bt-board { background: linear-gradient(180deg, #8a5a3a, #5e3c26); height: 38%; }
+.bird-table[data-kit="birdtable"] .bt-board::before { border-color: #5e3c26; border-width: 0 0.9cqw; height: 70%; top: -70%; }
+.bird-table[data-kit="birdtable"] .bt-leg, .bird-table[data-kit="birdtable"] .bt-post { background: #5e3c26; }
+
 /* Feeder slots: 1 (first level), 2, or 3 with the bird table. The scene carries data-feeders. */
 .bird-table, .pile-c { display: none; }
 .scene[data-feeders="1"] .hanger-worm, .scene[data-feeders="1"] .pile-b { display: none; }
@@ -613,7 +643,7 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .scene[data-season="winter"] .feeder-cap { box-shadow: 0 -0.6cqw 0 #ffffff, 0 2px 0 rgba(0, 0, 0, 0.08); }
 
 .water-dish {
-  display: none; position: absolute; left: 12%; bottom: 9%; width: 12%; height: 5.5%; z-index: 2;
+  display: none; position: absolute; left: 16%; bottom: 9%; width: 12%; height: 5.5%; z-index: 2;
   border-radius: 50%; background: linear-gradient(180deg, #d08a62, #b56f4b); box-shadow: 0 2px 0 #9a5c3d;
 }
 .water-dish i { position: absolute; left: 12%; right: 12%; top: 12%; height: 46%; border-radius: 50%; background: linear-gradient(180deg, #bfe3f5, #8ec8e8); }
@@ -927,6 +957,7 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 .in-birds .robin-icon { display: block; filter: brightness(0); opacity: 0.22; }
 .in-birds .in-count { font-size: 3.6cqw; line-height: 1; font-weight: 900; color: var(--ink); margin-left: 0.6cqw; align-self: center; }
 .in-foot { margin-top: 4cqw; display: flex; align-items: center; justify-content: center; gap: 2.4cqw; flex-wrap: wrap; }
+.in-kit { border: 0; font: inherit; cursor: pointer; padding: 1.2cqw 3.4cqw; border-radius: 999px; background: #f3eee2; color: var(--ink); font-size: 3.2cqw; font-weight: 800; }
 .in-moves { display: inline-flex; align-items: center; gap: 1.2cqw; padding: 1.2cqw 3.4cqw; border-radius: 999px; background: #e8f0fa; color: #3f5e7e; font-size: 3.4cqw; font-weight: 900; }
 .in-tip { margin: 3cqw 2cqw 0; font-size: 2.9cqw; line-height: 1.45; font-weight: 600; color: var(--ink-soft); }
 .in-btn {
@@ -1155,6 +1186,29 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
   background: #efeadf; color: #a8a090; font-size: 3.2cqw; font-weight: 900;
 }
 .store-price .feather { filter: grayscale(1); opacity: 0.55; }
+/* My Garden: one row per slot, tap to see what you own for it */
+.kit-list { display: flex; flex-direction: column; gap: 2.4cqw; }
+.kit-row { display: flex; align-items: center; gap: 3cqw; width: 100%; padding: 2.6cqw 3.4cqw; border: 0; border-radius: 18px; background: #fffdf7; text-align: left; font: inherit; cursor: pointer;
+  box-shadow: 0 2px 0 rgba(61, 74, 58, 0.08), inset 0 0 0 1.5px #efe7d6; }
+.kit-row.open { box-shadow: 0 2px 0 rgba(61, 74, 58, 0.08), inset 0 0 0 2px #9cc48c; }
+.kit-row.locked { opacity: 0.55; cursor: default; }
+.kit-art { width: 12cqw; height: 12cqw; flex-shrink: 0; display: grid; place-items: center; border-radius: 14px; background: #f3eee2; color: #6f8a5e; }
+.kit-art svg { width: 82%; height: 82%; display: block; }
+.kit-art.small { width: 9cqw; height: 9cqw; border-radius: 10px; }
+.kit-emoji { font-size: 5.6cqw; line-height: 1; }
+.kit-choice .kit-emoji { font-size: 4.4cqw; width: 9cqw; text-align: center; }
+.kit-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.4cqw; }
+.kit-text small { font-size: 2.3cqw; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.kit-text b { font-size: 3.4cqw; color: var(--ink); line-height: 1.2; }
+.kit-text em { font-style: normal; font-size: 2.6cqw; font-weight: 600; color: var(--ink-soft); line-height: 1.3; }
+.kit-chev { flex-shrink: 0; font-size: 2.6cqw; font-weight: 800; color: var(--moss-deep); background: #eef5e6; padding: 1cqw 2.4cqw; border-radius: 999px; }
+.kit-row.locked .kit-chev { background: none; font-size: 3.6cqw; }
+.kit-choices { display: flex; flex-direction: column; gap: 1.4cqw; margin: -0.6cqw 0 1cqw 5cqw; }
+.kit-choice { display: flex; align-items: center; gap: 2.6cqw; padding: 1.6cqw 2.6cqw; border: 0; border-radius: 14px; background: #f6f2e8; font: inherit; font-size: 3cqw; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer; }
+.kit-choice.on { background: #e3f1d6; box-shadow: inset 0 0 0 2px #9cc48c; }
+.kit-none { margin: 0.6cqw 0; font-size: 2.8cqw; font-weight: 600; color: var(--ink-soft); }
+.kit-link { border: 0; background: none; font: inherit; font-weight: 800; color: var(--moss-deep); text-decoration: underline; cursor: pointer; padding: 0; }
+
 /* Store card states: locked (greyed), on sale (colour + Buy), owned */
 .store-section small { font-family: inherit; font-size: 2.5cqw; font-weight: 700; color: var(--ink-soft); margin-left: 1cqw; }
 .store-card.on-sale .store-art, .store-card.owned .store-art { color: #6f8a5e; }
