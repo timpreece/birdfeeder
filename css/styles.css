@@ -911,7 +911,7 @@ body { display: flex; align-items: center; justify-content: center; min-height: 
 @keyframes pop-in { from { transform: scale(0.6); opacity: 0; } }
 .in-title { margin-top: 2.6cqw; font-family: Georgia, "Times New Roman", serif; font-size: 5.9cqw; text-wrap: balance; font-weight: 700; color: var(--ink); line-height: 1.15; }
 .in-rows { margin-top: 4cqw; display: flex; flex-direction: column; gap: 3cqw; }
-.in-row { display: flex; align-items: center; justify-content: space-between; gap: 1.6cqw; padding: 3cqw 3.4cqw; border-radius: 22px; background: #f6f2e8; box-shadow: inset 0 0 0 1.5px #ece4d2; }
+.in-row { display: flex; align-items: center; justify-content: space-between; gap: 1.6cqw; padding: 2.2cqw 3.4cqw; border-radius: 22px; background: #f6f2e8; box-shadow: inset 0 0 0 1.5px #ece4d2; }
 .in-step { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; }
 .in-step small { font-size: 2.3cqw; font-weight: 800; color: var(--ink-soft); white-space: nowrap; text-align: center; line-height: 1.25; }
 .in-tiles { display: flex; gap: 0.6cqw; }

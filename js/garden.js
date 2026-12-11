@@ -57,10 +57,8 @@ function introRow(lv, i) {
   var food = lv.feeders[i];
   var info = foodInfo(food);
   var type = TYPE_INDEX[food];
-  var tiles = '';
-  for (var t = 0; t < 2; t++) { tiles = tiles + '<span class="mini t' + type + '"><span class="face">' + info.emoji + '</span></span>'; }
-  var birds = '';
-  for (var b = 0; b < Math.min(lv.targets[i], 3); b++) { birds = birds + BIRDS[REGION.introBird].svg; }
+  var tiles = '<span class="mini t' + type + '"><span class="face">' + info.emoji + '</span></span>';   // one tile, one bird: keeps the card compact
+  var birds = BIRDS[REGION.introBird].svg;
   return '<div class="in-row">' +
     '<div class="in-step"><span class="in-tiles">' + tiles + '</span><small>Match<br>' + info.name + '</small></div>' +
     '<span class="in-arrow">→</span>' +
@@ -83,7 +81,7 @@ function showIntro(lv, midLevel) {
   var newSlot = '';
   if (!midLevel && n > state.slotsSeen) {
     if (state.slotsSeen > 0) {
-      newSlot = '<div class="in-new">' + (n === 2 ? '✨ New: a second feeder!' : '✨ New: the bird table! Ground birds feed here too') + '</div>';
+      newSlot = '<div class="in-new">' + (n === 2 ? '✨ New: a second feeder!' : '✨ New: the bird table!') + '</div>';
     }
     state.slotsSeen = n;
     saveGame();
