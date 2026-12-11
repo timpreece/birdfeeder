@@ -595,13 +595,25 @@ function departBird(bird, fled) {
 /* =========================================================
    EVENT BIRD: a rare fly-over (UK: the Sparrowhawk) at locations that name one
    ========================================================= */
+function eventBirdsFor(loc) {
+  if (loc.eventBirds) { return loc.eventBirds; }
+  return loc.eventBird ? [{ id: loc.eventBird, weight: 1 }] : [];
+}
+
 function maybeEventBird() {
   var loc = currentLocation();
-  if (!loc.eventBird || state.hawkThisLevel || state.ended) { return; }
+  var options = eventBirdsFor(loc);
+  if (options.length === 0 || state.hawkThisLevel || state.ended) { return; }
   if (state.moves > currentLevel().moves - 4) { return; }     // not in the first few moves
   if (Math.random() >= 0.12) { return; }
   state.hawkThisLevel = true;
-  eventBirdFlyover(loc.eventBird);
+  var total = 0;
+  for (var i = 0; i < options.length; i++) { total = total + options[i].weight; }
+  var pick = Math.random() * total;
+  for (var j = 0; j < options.length; j++) {
+    pick = pick - options[j].weight;
+    if (pick < 0 || j === options.length - 1) { eventBirdFlyover(options[j].id); return; }
+  }
 }
 
 function eventBirdFlyover(kind) {
@@ -609,6 +621,7 @@ function eventBirdFlyover(kind) {
   var W = sceneEl.clientWidth;
   var hawk = document.createElement('div');
   hawk.className = 'hawk';
+  hawk.style.fontSize = (13 * def.size / 1.3).toFixed(2) + 'cqw';   // the Sparrowhawk (size 1.3) is the 13cqw reference
   hawk.innerHTML = def.svg; // built-in drawing
   var shadow = document.createElement('div');
   shadow.className = 'hawk-shadow';

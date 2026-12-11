@@ -590,3 +590,132 @@ var MARSHTIT_SVG = birdSvg(
   '<path d="M12.5 29 Q14.5 32.6 18.2 32.2 Q17.2 30 16 28.8 Z" fill="#1d1d1d"/>' +
   EYE(18.5, 23.2) +
   '<path d="M10.5 24.8 L5.5 26.1 L10.5 27.5 Z" fill="#222222"/>' + LEGS('#6f7a8a'));
+
+/* ---- Added Dec 2026: four Somerset and four Glen species ---- */
+
+// Yellowhammer (male): lemon-yellow head and belly, chestnut-streaked brown back, chestnut rump.
+var YELLOWHAMMER_SVG = birdSvg(
+  '<path d="M50 33 L63 28 L61 38 Z" fill="#6b4a2a"/>' +
+  '<ellipse cx="51" cy="35.5" rx="3.2" ry="3" fill="#b5652e"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#a8743d"/>' +
+  '<path d="M18 37 Q20 52 36 53 Q50 52 52 43 Q40 45 30 37 Z" fill="#f2d23a"/>' +
+  '<path d="M19 36 Q24 39.5 31 38.5" stroke="#c98a3a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.8"/>' +
+  '<path d="M36 44 L40 45.5 M41 47 L45 47.6 M33 48.5 L37 49.6" stroke="#b5652e" stroke-width="1.2" stroke-linecap="round"/>' +
+  '<path d="M42 30 Q57 31 55 43 Q46 41 39 34 Z" fill="#8a5a2e"/>' +
+  '<path d="M44 33 L51 35 M45 37 L53 39" stroke="#4a2f18" stroke-width="1.3" stroke-linecap="round"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#f5d63a"/>' +
+  '<path d="M13 17 Q21 13 30 17" stroke="#9a8a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+  '<path d="M21 28 Q26 30 30 26.5" stroke="#9a8a3a" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+  EYE(18.5, 23) +
+  '<path d="M10.5 24.5 L4.8 26 L10.5 27.8 Z" fill="#8f949a"/>' + LEGS('#c9a28a'));
+
+// Green Woodpecker (male): green back, yellow rump, red crown, black mask with red moustache, pale eye, long bill.
+var GREENWOODPECKER_SVG = birdSvg(
+  '<path d="M50 34 L64 37 L59 43 Z" fill="#4e6b2e"/>' +
+  '<ellipse cx="50" cy="36.5" rx="3.5" ry="3.2" fill="#d8d23a"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#6f9a3a"/>' +
+  '<path d="M18 37 Q20 52 36 53 Q50 52 52 43 Q40 45 30 37 Z" fill="#cfd8b0"/>' +
+  '<path d="M42 30 Q57 31 55 43 Q46 41 39 34 Z" fill="#5b8530"/>' +
+  '<g fill="#c8d48a"><circle cx="46" cy="34" r="0.9"/><circle cx="50" cy="36" r="0.9"/><circle cx="48" cy="39" r="0.9"/><circle cx="52" cy="40.5" r="0.9"/></g>' +
+  '<circle cx="22" cy="24" r="12" fill="#6f9a3a"/>' +
+  '<path d="M11 22 Q12 11 23 11.5 Q32 12.5 33.5 20 Q27 16.5 20 17.5 Q14 18.5 11 22 Z" fill="#d8342c"/>' +
+  '<path d="M12 20.5 Q18 19 23 22.5 Q21 26.5 15.5 26.5 Q12.5 25 12 20.5 Z" fill="#1d1d1d"/>' +
+  '<path d="M12.5 27.5 Q17 27 22 30.5 Q17.5 31.8 13 29.8 Z" fill="#1d1d1d"/>' +
+  '<path d="M14 28.4 Q17 28.4 19.5 30 Q16.8 30.4 14.6 29.4 Z" fill="#d8342c"/>' +
+  '<circle cx="18" cy="22.8" r="2.3" fill="#f4f1e6"/><circle cx="17.7" cy="22.8" r="1.1" fill="#111111"/>' +
+  '<path d="M11.5 23.5 L0.8 25.6 L11.5 27.4 Z" fill="#4a4a46"/>' + LEGS('#7d8a8a'));
+
+// Reed Bunting (male in spring): black head and bib, white moustache and collar, streaky brown back.
+var REEDBUNTING_SVG = birdSvg(
+  '<path d="M50 33 L64 29 L61 39 Z" fill="#3d3026"/>' +
+  '<path d="M52 37.5 L61 38.6" stroke="#f4f1ea" stroke-width="1.4" stroke-linecap="round"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#9b7a54"/>' +
+  '<path d="M18 37 Q20 52 36 53 Q50 52 52 43 Q40 45 30 37 Z" fill="#efebe3"/>' +
+  '<path d="M37 44 L41 45.4 M42 47.2 L46 47.6" stroke="#a89a88" stroke-width="1.1" stroke-linecap="round"/>' +
+  '<path d="M42 30 Q57 31 55 43 Q46 41 39 34 Z" fill="#7a5634"/>' +
+  '<path d="M44 33 L51 35 M45 37 L53 39" stroke="#3a2618" stroke-width="1.3" stroke-linecap="round"/>' +
+  '<path d="M43 31.5 L49 32.5" stroke="#b5703a" stroke-width="1.6" stroke-linecap="round"/>' +
+  '<path d="M27 31 Q33 29 34.5 35 Q30 37.5 25.5 35.5 Z" fill="#ffffff"/>' +
+  '<path d="M16 32 Q22 33 25 37.5 Q20.5 39.5 17.5 37 Z" fill="#1d1d1d"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#1d1d1d"/>' +
+  '<path d="M11.6 28 Q16 30.4 22 29.8 Q19 32.6 14.6 31.6 Q12.4 30.4 11.6 28 Z" fill="#ffffff"/>' +
+  '<circle cx="18.5" cy="23" r="2.7" fill="#4a3f36"/>' + EYE(18.5, 23) +
+  '<path d="M10.5 24.5 L5.2 25.9 L10.5 27.4 Z" fill="#6f6f70"/>' + LEGS('#7a5c4a'));
+
+// Spotted Flycatcher: grey-brown above, pale below with fine breast streaks, streaky crown, broad dark bill.
+var FLYCATCHER_SVG = birdSvg(
+  '<path d="M50 33 L64 31 L61 40 Z" fill="#7d7264"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#8e8476"/>' +
+  '<path d="M18 37 Q20 52 36 53 Q50 52 52 43 Q40 45 30 37 Z" fill="#f1ede4"/>' +
+  '<path d="M20 38.5 L22 41.5 M24 39 L25.6 42.6 M28 39.6 L29 43 M22 43.5 L23.6 46.4 M26.5 44.5 L27.6 47.4" stroke="#9a8f80" stroke-width="1.1" stroke-linecap="round"/>' +
+  '<path d="M42 30 Q57 31 55 43 Q46 41 39 34 Z" fill="#7a7062"/>' +
+  '<path d="M44 34.5 L52 36.5 M45 38.5 L53.5 40.5" stroke="#c9c0b0" stroke-width="1.1" stroke-linecap="round"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#8e8476"/>' +
+  '<path d="M16 16 L17 18.5 M20 14.6 L20.6 17.3 M24.4 14.6 L24.4 17.4 M28.4 16.2 L27.6 18.8" stroke="#5e564c" stroke-width="1.1" stroke-linecap="round"/>' +
+  '<path d="M12 27 Q17 30.5 24 29.6 Q19.5 33 14 31.4 Z" fill="#e6e0d4"/>' +
+  EYE(18.5, 23) +
+  '<path d="M11 23.2 Q6 24 4.4 25.8 Q6.5 27.4 11 27.4 Z" fill="#2e2e2e"/>' + LEGS('#3a3a3a'));
+
+// Crested Tit: speckled black-and-white crest, white face with a black C behind the eye, black bib and collar.
+var CRESTEDTIT_SVG = birdSvg(
+  '<path d="M50 33 L63 29 L61 38 Z" fill="#7a6650"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#8f7a62"/>' +
+  '<path d="M18 37 Q20 52 36 53 Q50 52 52 43 Q40 45 30 37 Z" fill="#efe5d4"/>' +
+  '<path d="M42 30 Q57 31 55 43 Q46 41 39 34 Z" fill="#7d6852"/>' +
+  '<path d="M28 33 Q32 31 35 34.5 Q31 37 27 35.6 Z" fill="#1d1d1d"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#f2ede4"/>' +
+  '<path d="M12.5 17 Q16 8 26 5 Q25.5 10.5 33 16.5 Q27 13 21 14 Q16 14.8 12.5 17 Z" fill="#efe8dc"/>' +
+  '<path d="M17 13.2 L18.4 14.4 M20.6 10.8 L22 12 M24.2 8.2 L25 9.8 M23.8 12.6 L25.2 13.6 M27.6 13.2 L28.6 14.4" stroke="#1d1d1d" stroke-width="1.2" stroke-linecap="round"/>' +
+  '<path d="M21.5 20 Q28 20.5 27.6 25.6 Q27 29.6 23.6 31" stroke="#1d1d1d" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+  '<path d="M12.6 28.6 Q15.4 33.4 20.6 33.2 Q19.6 30.6 17.6 28.6 Z" fill="#1d1d1d"/>' +
+  '<path d="M18 20.6 L22.6 20" stroke="#1d1d1d" stroke-width="1.2" stroke-linecap="round"/>' +
+  EYE(18, 23.4) +
+  '<path d="M10.5 24.8 L5.8 26 L10.5 27.4 Z" fill="#222222"/>' + LEGS('#6f7a8a'));
+
+// Scottish Crossbill (male): brick-red body, dark brown wings, crossed bill tips.
+var CROSSBILL_SVG = birdSvg(
+  '<path d="M50 33 L64 28 L60 34.5 L64 39 Z" fill="#5a3a30"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#c2453a"/>' +
+  '<path d="M18 37 Q20 52 36 53 Q50 52 52 43 Q40 45 30 37 Z" fill="#d36452"/>' +
+  '<path d="M42 30 Q57 31 55 43 Q46 41 39 34 Z" fill="#5c3d33"/>' +
+  '<path d="M45 35 L52 37" stroke="#7a5246" stroke-width="1.2" stroke-linecap="round"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#c8493c"/>' +
+  '<path d="M17 28.5 Q21 31 26 29" stroke="#a83a30" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+  EYE(18.5, 22.8) +
+  '<path d="M12 21.4 Q8 22.6 7.4 25 Q8 27.4 12 28.6 Z" fill="#4a3a32"/>' +
+  '<path d="M10.6 22.4 Q6.2 22.4 5.8 27.6" stroke="#33261f" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+  '<path d="M10.6 27.6 Q7 27.8 6.8 23.4" stroke="#8a7064" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + LEGS('#5a4a44'));
+
+// Lesser Redpoll (male): streaky brown, red forehead, small black chin, pink-flushed breast, tiny yellow bill.
+var REDPOLL_SVG = birdSvg(
+  '<path d="M50 33 L64 28 L60 34.5 L64 39 Z" fill="#5a4636"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#9b7e5e"/>' +
+  '<path d="M38 28.5 L42 30.5 M44 29.8 L48 32 M36 32 L40 34" stroke="#5e4834" stroke-width="1.2" stroke-linecap="round"/>' +
+  '<path d="M18 37 Q20 52 36 53 Q50 52 52 43 Q40 45 30 37 Z" fill="#f1e8dc"/>' +
+  '<path d="M18.5 37 Q21 45 29 46 Q33 42 31 38 Q25 35.5 18.5 37 Z" fill="#e9a0a0"/>' +
+  '<path d="M37 44 L41 45.6 M42 47.4 L46 47.8 M34 48.6 L38 49.6" stroke="#7a6450" stroke-width="1.1" stroke-linecap="round"/>' +
+  '<path d="M42 30 Q57 31 55 43 Q46 41 39 34 Z" fill="#6e5640"/>' +
+  '<path d="M43.5 35.5 L53 38" stroke="#e0caa2" stroke-width="1.5" stroke-linecap="round"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#a68a68"/>' +
+  '<path d="M17 28 L18.6 29.6 M22 29 L23 30.8 M26 27.4 L27.4 28.8 M28 21 L29.6 22" stroke="#6e5640" stroke-width="1.1" stroke-linecap="round"/>' +
+  '<path d="M11.4 19.6 Q13 14 19 13.6 Q21.4 16.6 19.6 19.4 Q15.4 18.8 11.4 19.6 Z" fill="#d8263a"/>' +
+  '<path d="M11.4 27.4 Q13.4 30.4 16.6 30.2 Q15.6 28.2 14.4 27.2 Z" fill="#1d1d1d"/>' +
+  EYE(18.5, 23) +
+  '<path d="M10.5 24.2 L6.4 25.6 L10.5 27 Z" fill="#e8c84a"/>' + LEGS('#3a3a3a'));
+
+// Golden Eagle: dark brown, golden nape, yellow cere and feet, hooked bill, feathered legs.
+var GOLDENEAGLE_SVG = birdSvg(
+  '<path d="M48 34 L69 33 L68 41 L49 42 Z" fill="#4a3424"/>' +
+  '<path d="M55 34 L55 41.5 M61 33.6 L61 41.2" stroke="#3a2618" stroke-width="1.2"/>' +
+  '<ellipse cx="36" cy="38" rx="20" ry="16" fill="#5b3e28"/>' +
+  '<path d="M18 36 Q20 52 36 53 Q50 52 52 43 Q40 45 30 36 Z" fill="#4e3522"/>' +
+  '<path d="M40 28 Q61 30 61 45 Q48 42 38 34 Z" fill="#4a3020"/>' +
+  '<path d="M44 32 Q52 33.5 55 38" stroke="#6e4e32" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+  '<circle cx="22" cy="24" r="12" fill="#6b4a2c"/>' +
+  '<path d="M23 12.2 Q33 13.5 33.6 24 Q33 30 29 33 Q28 25 24 18.5 Z" fill="#d8a84a"/>' +
+  '<path d="M14 19.8 Q18.5 18 22.6 19.8" stroke="#3a2618" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+  '<circle cx="18.5" cy="22.6" r="2.6" fill="#b07a2a"/><circle cx="18.3" cy="22.6" r="1.2" fill="#111111"/><circle cx="17.7" cy="22" r="0.5" fill="#ffffff"/>' +
+  '<path d="M12.5 21 Q4.4 21.2 5.2 28.2 Q7.8 25.2 12.5 26.8 Z" fill="#3a3a3a"/>' +
+  '<path d="M12.6 21 Q10 21.4 9.8 24.4 L13 24.6 Z" fill="#e8c032"/>' +
+  '<path d="M31 49 L30 57 M38 49 L38 57" stroke="#5b3e28" stroke-width="4.6" stroke-linecap="round"/>' +
+  '<path d="M27.6 60 L32.4 60 M35.6 60 L40.4 60" stroke="#e8c032" stroke-width="2.2" stroke-linecap="round"/>');

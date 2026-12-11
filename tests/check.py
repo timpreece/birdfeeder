@@ -33,7 +33,7 @@ DATA_CHECKS = r"""() => {
     for (const loc of L) {
       for (const b of loc.scenery || []) if (!(b in SCENERY_BLOCKS)) say(loc.id + ' uses unknown scenery block ' + b);
       if (loc.unlock && loc.unlock.after && !ids.includes(loc.unlock.after)) say(loc.id + ' unlocks after unknown location ' + loc.unlock.after);
-      if (loc.eventBird && !B[loc.eventBird]) say(loc.id + ' has unknown event bird ' + loc.eventBird);
+      for (const e of (loc.eventBirds || (loc.eventBird ? [{id: loc.eventBird}] : []))) if (!B[e.id] || B[e.id].where !== 'event') say(loc.id + ' has unknown event bird ' + e.id);
       for (const lv of loc.levels) lv.feeders.forEach(f => {
         const fits = Object.keys(B).filter(k => { const d = B[k];
           return d.where === 'feeder' && d.foods.includes(f) && d.seasons.includes(lv.season) && (R.birdLocations[k] || []).includes(loc.id); });

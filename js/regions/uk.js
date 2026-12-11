@@ -74,7 +74,7 @@ var GLEN_BACKDROP_SVG =
 // The five locations (design doc §6). Each spends one year (four seasons, one level each) in its garden.
 // unlock: thresholds only; nothing is spent. 'after' = the location whose year must be completed first.
 // scenery: SCENERY_BLOCKS names, back to front. backdropColour: tint of the distant backdrop (null = changes with the season).
-// eventBird: optional rare fly-over species (its bird has where: 'event').
+// eventBirds: optional rare fly-overs, [{ id, weight }] (each bird has where: 'event'); higher weight = more often.
 var UK_LOCATIONS = [
   { id: 'london', name: 'London Terrace', fullName: 'The London Terrace', short: 'London', region: 'Urban South-East England',
     lon: -0.12, lat: 51.5, labelSide: 'left', backdrop: LONDON_SKYLINE_SVG, backdropColour: null,
@@ -128,7 +128,7 @@ var UK_LOCATIONS = [
     lon: -2.85, lat: 51.1, labelSide: 'left', backdrop: SOMERSET_BACKDROP_SVG, backdropColour: '#b8c4a6',
     scenery: ['orchard', 'lawn-meadow', 'mown-path', 'tall-grass', 'brambles'],
     desc: 'Rows of mossy cider apple trees, wild brambles and tall grass pathways.',
-    birds: 'Fieldfares, redwings, waxwings and blackcaps',
+    birds: 'Yellowhammers, green woodpeckers, fieldfares and waxwings',
     unlock: { tokens: 7500, discoveries: 20, after: 'wales' },
     levels: [
       { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 22, feeders: ['seed', 'worm'], targets: [2, 2],
@@ -144,9 +144,9 @@ var UK_LOCATIONS = [
     lon: -4.7, lat: 57.05, labelSide: 'right', backdrop: GLEN_BACKDROP_SVG, backdropColour: '#b3b1c8',
     scenery: ['hedge-heather', 'lawn-moor', 'hide', 'granite'],
     desc: 'Sweeping highland views of purple heather, granite outcrops and a rustic timber hide.',
-    birds: 'Corvids, tree sparrows and the rare sparrowhawk',
+    birds: 'Crested tits, crossbills and the rare golden eagle',
     unlock: { tokens: 15000, residents: 5, after: 'somerset' },
-    eventBird: 'sparrowhawk',      // rare fly-over that scatters the garden
+    eventBirds: [{ id: 'sparrowhawk', weight: 4 }, { id: 'goldeneagle', weight: 1 }],   // rare fly-overs that scatter the garden
     levels: [
       { season: 'spring', subtitle: 'Nesting Season', moves: 26, sunPeak: 26, feeders: ['seed', 'worm'], targets: [2, 2],
         weights: { seed: 10, worm: 13.5, nyjer: 10, water: 10, peanut: 10, berry: 10 } },
@@ -377,6 +377,40 @@ addBird('treesparrow', { name: 'Tree Sparrow', latin: 'Passer montanus', svg: SP
   facts: ['Unlike the house sparrow, males and females look alike: a chestnut cap and a black spot on a white cheek.',
           'Red-listed after a dramatic decline on farmland since the 1970s.'] });
 
+// Added Dec 2026: four more for Somerset, four more for the Glen.
+addBird('yellowhammer', { name: 'Yellowhammer', latin: 'Emberiza citrinella', svg: YELLOWHAMMER_SVG, size: 1,
+  where: 'ground', foods: ['seed'], seasons: ALL_SEASONS, appetite: 5, biteMs: 800, reward: 120, weight: 7,
+  facts: ['Its song is often remembered as "a little bit of bread and no cheese".',
+          'A farmland bird that has declined steeply and is now red-listed in the UK.'] });
+addBird('greenwoodpecker', { name: 'Green Woodpecker', latin: 'Picus viridis', svg: GREENWOODPECKER_SVG, size: 1.25,
+  where: 'ground', foods: ['worm', 'apple'], seasons: ALL_SEASONS, appetite: 6, biteMs: 850, reward: 130, weight: 5,
+  facts: ['Spends much of its time on the ground, licking up ants with a tongue around 10 cm long.',
+          'Its loud, laughing call gives it the old country name "yaffle".'] });
+addBird('reedbunting', { name: 'Reed Bunting', latin: 'Emberiza schoeniclus', svg: REEDBUNTING_SVG, size: 0.95,
+  where: 'feeder', foods: ['seed'], seasons: ['autumn', 'winter'], appetite: 7, biteMs: 700, reward: 130, weight: 6,
+  facts: ['By spring the male\'s worn feather tips reveal a black head and bib with a white collar and moustache.',
+          'A bird of reedbeds and wet fields that comes into gardens for seed in autumn and winter.'] });
+addBird('flycatcher', { name: 'Spotted Flycatcher', latin: 'Muscicapa striata', svg: FLYCATCHER_SVG, size: 0.95,
+  where: 'ground', foods: ['worm'], seasons: ['spring', 'summer'], appetite: 5, biteMs: 650, reward: 160, weight: 4,
+  facts: ['One of the last summer migrants to arrive, often not until late May, after wintering in Africa.',
+          'Darts out from a perch to snatch flying insects, then often returns to the same spot.'] });
+addBird('crestedtit', { name: 'Crested Tit', latin: 'Lophophanes cristatus', svg: CRESTEDTIT_SVG, size: 0.85,
+  where: 'feeder', foods: ['peanut', 'suet'], seasons: ALL_SEASONS, appetite: 8, biteMs: 600, reward: 150, weight: 5,
+  facts: ['In the UK it lives only in the old Caledonian pine forests of the Scottish Highlands.',
+          'Digs its own nest hole in soft, rotten pine stumps.'] });
+addBird('crossbill', { name: 'Scottish Crossbill', latin: 'Loxia scotica', svg: CROSSBILL_SVG, size: 1.05,
+  where: 'feeder', foods: ['seed'], seasons: ALL_SEASONS, appetite: 7, biteMs: 700, reward: 160, weight: 5,
+  facts: ['Britain\'s only endemic bird: it breeds nowhere else in the world.',
+          'The crossed tips of its bill prise apart pine cone scales to reach the seeds inside.'] });
+addBird('redpoll', { name: 'Lesser Redpoll', latin: 'Acanthis cabaret', svg: REDPOLL_SVG, size: 0.85,
+  where: 'feeder', foods: ['nyjer', 'seed'], seasons: ['autumn', 'winter'], appetite: 8, biteMs: 600, reward: 120, weight: 6,
+  facts: ['A tiny streaky finch with a red forehead that often feeds upside down in birch trees.',
+          'In winter it often flocks with siskins, feeding on birch and alder seeds.'] });
+addBird('goldeneagle', { name: 'Golden Eagle', latin: 'Aquila chrysaetos', svg: GOLDENEAGLE_SVG, size: 1.6, scatters: true,
+  where: 'event', foods: [], seasons: ALL_SEASONS, appetite: 0, biteMs: 0, reward: 500, weight: 0,
+  facts: ['Its wingspan can reach well over two metres.',
+          'Most of the UK\'s golden eagles nest in the Scottish Highlands and islands.'] });
+
 // Where each species can turn up.
 var UK_BIRD_LOCATIONS = {
   housesparrow: ['london', 'norfolk', 'somerset'],
@@ -413,15 +447,24 @@ var UK_BIRD_LOCATIONS = {
   waxwing: ['somerset', 'glen'],
   marshtit: ['wales'],
   treesparrow: ['glen'],
-  parakeet: ['london']
+  parakeet: ['london'],
+  yellowhammer: ['somerset'],
+  greenwoodpecker: ['somerset'],
+  reedbunting: ['somerset'],
+  flycatcher: ['somerset'],
+  crestedtit: ['glen'],
+  crossbill: ['glen'],
+  redpoll: ['glen'],
+  goldeneagle: ['glen']
 };
 
-// Journal order follows the design doc's 35-bird table.
+// Journal order follows the design doc's 35-bird table, then the eight added later.
 var UK_BIRD_ORDER = ['housesparrow', 'bluetit', 'starling', 'woodpigeon', 'blackbird', 'goldfinch', 'greattit', 'robin',
                   'longtailedtit', 'magpie', 'chaffinch', 'dunnock', 'collareddove', 'coaltit', 'greenfinch', 'woodpecker',
                   'jay', 'songthrush', 'nuthatch', 'wren', 'goldcrest', 'bullfinch', 'siskin', 'treecreeper', 'blackcap',
                   'redwing', 'fieldfare', 'mistlethrush', 'piedwagtail', 'sparrowhawk', 'brambling', 'waxwing', 'marshtit',
-                  'treesparrow', 'parakeet'];
+                  'treesparrow', 'parakeet',
+                  'yellowhammer', 'greenwoodpecker', 'reedbunting', 'flycatcher', 'crestedtit', 'crossbill', 'redpoll', 'goldeneagle'];
 
 // Simplified coastlines as [longitude, latitude] points, clockwise.
 var UK_COAST_GB = [
